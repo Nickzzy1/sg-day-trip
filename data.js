@@ -72,7 +72,7 @@ window.SG_STOPS = [
       [103.7962, 1.3122],   // Holland Village MRT (CC21)
       [103.794207, 1.311065]
     ],
-    photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Kaya_toast_on_a_plate.jpg/800px-Kaya_toast_on_a_plate.jpg",
+    photo: "./images/stop-1.jpg",
     photoFallback: "linear-gradient(135deg,#0f766e,#1e3a5f)",
     badges: [
       { label: "EW Green", color: "#009645" },
@@ -145,7 +145,7 @@ window.SG_STOPS = [
       [103.8165, 1.3115],   // Symphony Lake
       [103.8178, 1.3075]    // Tanglin Gate (South)
     ],
-    photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Symphony_Lake%2C_Singapore_Botanic_Gardens_-_20041025.jpg/800px-Symphony_Lake%2C_Singapore_Botanic_Gardens_-_20041025.jpg",
+    photo: "./images/stop-2.jpg",
     photoFallback: "linear-gradient(135deg,#15803d,#064e3b)",
     badges: [
       { label: "CC Yellow · 2 stops", color: "#d97706" },
@@ -214,7 +214,7 @@ window.SG_STOPS = [
       [103.8445, 1.2995],   // Dhoby Ghaut / Penang Rd
       [103.846312, 1.297295]
     ],
-    photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Fort_Canning_Park_Tree_Tunnel.jpg/800px-Fort_Canning_Park_Tree_Tunnel.jpg",
+    photo: "./images/stop-3.jpg",
     photoFallback: "linear-gradient(135deg,#0f766e,#115e59)",
     badges: [
       { label: "Bus 123 Direct", color: "#0f766e" },
@@ -283,7 +283,7 @@ window.SG_STOPS = [
       [103.843525, 1.284166], // Chinatown MRT (DT19)
       [103.841171, 1.287459]  // 54 Chin Swee Rd
     ],
-    photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Chinese_DimSum_%289023590541%29.jpg/800px-Chinese_DimSum_%289023590541%29.jpg",
+    photo: "./images/stop-4.jpg",
     photoFallback: "linear-gradient(135deg,#b91c1c,#7f1d1d)",
     badges: [
       { label: "DT Blue · 1 stop", color: "#005ec4" },
@@ -354,7 +354,7 @@ window.SG_STOPS = [
       [103.830280, 1.286427], // 163009 Modern HDB
       [103.834289, 1.284089]  // 160056 Tiong Bahru Art Deco
     ],
-    photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Tiong_Bahru_Estate_flats.jpg/800px-Tiong_Bahru_Estate_flats.jpg",
+    photo: "./images/stop-5.jpg",
     photoFallback: "linear-gradient(135deg,#475569,#1e293b)",
     badges: [
       { label: "City Walk", color: "#475569" },
@@ -424,7 +424,7 @@ window.SG_STOPS = [
       [103.821573, 1.265499], // HarbourFront MRT (NE1)
       [103.822954, 1.264371]  // VivoCity
     ],
-    photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/VivoCity_Singapore_July_2026.jpg/800px-VivoCity_Singapore_July_2026.jpg",
+    photo: "./images/stop-6.jpg",
     photoFallback: "linear-gradient(135deg,#7e22ce,#3b0764)",
     badges: [
       { label: "TE Brown · 1 stop", color: "#9d5b25" },
@@ -494,7 +494,7 @@ window.SG_STOPS = [
       [103.8180, 1.2520],     // Beach Station
       [103.813328, 1.254367]  // Siloso Beach
     ],
-    photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Siloso_Beach%2C_Sentosa%2C_Singapur.jpg/800px-Siloso_Beach%2C_Sentosa%2C_Singapur.jpg",
+    photo: "./images/stop-7.jpg",
     photoFallback: "linear-gradient(135deg,#ea580c,#9a3412)",
     badges: [
       { label: "Sentosa Express", color: "#ea580c" },
@@ -566,7 +566,7 @@ window.SG_STOPS = [
       [103.822954, 1.264371], // Back to HarbourFront
       [103.803511, 1.291589]  // Return to 140161
     ],
-    photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Resorts_World_Sentosa_view.jpg/800px-Resorts_World_Sentosa_view.jpg",
+    photo: "./images/stop-8.jpg",
     photoFallback: "linear-gradient(135deg,#312e81,#1e1b4b)",
     badges: [
       { label: "Free Plaza Photo", color: "#6366f1" },
