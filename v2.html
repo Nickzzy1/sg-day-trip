@@ -212,8 +212,9 @@
       <button class="hud-btn" data-lang="id">ID</button>
     </div>
     <div class="hud-group">
-      <button class="hud-btn active" data-style="liberty" id="st3D">3D 矢量</button>
-      <button class="hud-btn" data-style="onemap" id="stOneMap">OneMap SG</button>
+      <button class="hud-btn active" data-style="voyager" id="stClean">精致街道</button>
+      <button class="hud-btn" data-style="onemap" id="stOneMap">新加坡官方图</button>
+      <button class="hud-btn" data-style="satellite" id="st3D">实景卫星</button>
       <button class="hud-btn" id="rainBtn">🌧️ <span id="rainText">雨天预案</span></button>
       <a class="hud-btn" href="./v1.html" style="background:rgba(94,234,212,0.18);color:#5eead4;">← V1 实战版</a>
     </div>
@@ -241,23 +242,23 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="./data.js?v=2"></script>
+  <script src="./data.js?v=3"></script>
   <script>
     let lang = SG_STORAGE.get("sg_v2_lang", "zh");
     if (!SG_UI[lang]) lang = "zh";
     let rainMode = SG_STORAGE.get("sg_v2_rain", "0") === "1";
-    let currentStyleKey = "liberty";
+    let currentStyleKey = "voyager";
     let activeStop = 0;
     let exploreMode = false;
     let userCoords = null;
 
     const map = new maplibregl.Map({
       container: "map",
-      style: SG_MAP_STYLES.liberty,
+      style: SG_MAP_STYLES.voyager,
       center: [103.822, 1.286],
       zoom: 12.2,
-      pitch: 42,
-      bearing: -12,
+      pitch: 36,
+      bearing: -10,
       minZoom: 11,
       maxZoom: 18.5
     });
@@ -395,9 +396,9 @@
       if (!s) return;
       map.flyTo({
         center: s.camera.center,
-        zoom: currentStyleKey === "liberty" ? s.camera.zoom : 15.6,
-        pitch: currentStyleKey === "liberty" ? s.camera.pitch : 0,
-        bearing: currentStyleKey === "liberty" ? s.camera.bearing : 0,
+        zoom: s.camera.zoom,
+        pitch: currentStyleKey === "onemap" ? 0 : s.camera.pitch,
+        bearing: currentStyleKey === "onemap" ? 0 : s.camera.bearing,
         speed: 0.9,
         curve: 1.35
       });
@@ -442,6 +443,7 @@
       document.getElementById("overviewText").textContent = t.overviewBtn;
       document.getElementById("st3D").textContent = t.style3D;
       document.getElementById("stOneMap").textContent = t.styleOneMap;
+      document.getElementById("stClean").textContent = t.styleClean;
       document.getElementById("sunsetPill").textContent = "🌅 " + t.sunsetIn(19 * 60 - sgGetSgtMinutes());
       document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
 
@@ -470,7 +472,7 @@
         return `
           <section class="chapter ${s.num === activeStop ? "active" : ""}" id="ch-${s.num}" data-chapter="${s.num}">
             <div class="ch-photo" style="background:${s.photoFallback}">
-              <img src="${s.photo}" alt="${si.name}" loading="lazy" onerror="this.style.display='none'" />
+              <img src="${s.photo}" alt="${si.name}" onerror="this.style.display='none'" />
               <div class="ch-photo-grad">
                 <div class="ch-top">
                   <span class="ch-step">STOP ${s.num} · ${s.time}</span>

@@ -35,8 +35,49 @@ window.SG_MAP_STYLES = {
       { id: "onemap-base", type: "raster", source: "onemap" }
     ]
   },
-  liberty: "https://tiles.openfreemap.org/styles/liberty",
-  voyager: "https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json"
+  voyager: {
+    version: 8,
+    name: "CARTO Voyager Retina",
+    sources: {
+      voyager: {
+        type: "raster",
+        tiles: [
+          "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
+          "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
+          "https://c.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png"
+        ],
+        tileSize: 256,
+        maxzoom: 19,
+        attribution: "© OpenStreetMap © CARTO"
+      }
+    },
+    layers: [
+      { id: "voyager-base", type: "raster", source: "voyager" }
+    ]
+  },
+  satellite: {
+    version: 8,
+    name: "Satellite Hybrid",
+    sources: {
+      esri: {
+        type: "raster",
+        tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+        tileSize: 256,
+        maxzoom: 19,
+        attribution: "© Esri World Imagery"
+      },
+      labels: {
+        type: "raster",
+        tiles: ["https://a.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png"],
+        tileSize: 256,
+        maxzoom: 19
+      }
+    },
+    layers: [
+      { id: "esri-sat", type: "raster", source: "esri" },
+      { id: "sat-labels", type: "raster", source: "labels", paint: { "raster-opacity": 0.9 } }
+    ]
+  }
 };
 
 window.SG_START = {
@@ -646,8 +687,8 @@ window.SG_UI = {
     visited: "Visited",
     markVisited: "Mark done",
     styleOneMap: "OneMap SG",
-    style3D: "3D Vector",
-    styleClean: "Clean"
+    style3D: "Satellite",
+    styleClean: "Street"
   },
   vi: {
     title: "Hành Trình 1 Ngày Singapore",
@@ -677,8 +718,8 @@ window.SG_UI = {
     visited: "Đã đi",
     markVisited: "Đánh dấu",
     styleOneMap: "OneMap SG",
-    style3D: "3D Vector",
-    styleClean: "Sáng gọn"
+    style3D: "Vệ tinh",
+    styleClean: "Đường phố"
   },
   id: {
     title: "Rute 1 Hari Singapura",
@@ -708,8 +749,8 @@ window.SG_UI = {
     visited: "Selesai",
     markVisited: "Tandai",
     styleOneMap: "OneMap SG",
-    style3D: "3D Vektor",
-    styleClean: "Ringkas"
+    style3D: "Satelit",
+    styleClean: "Jalan"
   },
   zh: {
     title: "新加坡一日实景导览",
@@ -739,8 +780,8 @@ window.SG_UI = {
     visited: "已打卡",
     markVisited: "打卡",
     styleOneMap: "新加坡官方图",
-    style3D: "3D 矢量",
-    styleClean: "极简亮色"
+    style3D: "实景卫星",
+    styleClean: "精致街道"
   }
 };
 

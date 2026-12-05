@@ -304,9 +304,9 @@
     <div class="map-pane" id="mapPane">
       <div id="map"></div>
       <div class="map-top-left" role="group" aria-label="Map style">
-        <button class="style-btn active" data-style="onemap" id="stOneMap">OneMap SG</button>
-        <button class="style-btn" data-style="liberty" id="st3D">3D Vector</button>
-        <button class="style-btn" data-style="voyager" id="stClean">Clean</button>
+        <button class="style-btn active" data-style="onemap" id="stOneMap">新加坡官方图</button>
+        <button class="style-btn" data-style="voyager" id="stClean">精致街道</button>
+        <button class="style-btn" data-style="satellite" id="st3D">实景卫星</button>
       </div>
       <div class="map-bottom-bar">
         <button class="map-pill-btn" id="gpsBtn">📍 <span id="gpsText">Locate Me</span></button>
@@ -357,7 +357,7 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="./data.js?v=2"></script>
+  <script src="./data.js?v=3"></script>
   <script>
     let lang = SG_STORAGE.get("sg_v1_lang", "zh");
     if (!SG_UI[lang]) lang = "zh";
@@ -546,7 +546,7 @@
       const bounds = new maplibregl.LngLatBounds();
       bounds.extend(SG_START.coords);
       SG_STOPS.forEach(s => bounds.extend(s.coords));
-      map.fitBounds(bounds, { padding: 48, pitch: 0, bearing: 0, duration: 900 });
+      map.fitBounds(bounds, { padding: { top: 56, bottom: 56, left: 48, right: 48 }, pitch: 0, bearing: 0, duration: 800 });
     }
 
     function selectStop(num, fly = true, scrollCard = true) {
@@ -559,9 +559,9 @@
       if (fly) {
         map.flyTo({
           center: s.coords,
-          zoom: currentStyleKey === "liberty" ? s.camera.zoom : 15.6,
-          pitch: currentStyleKey === "liberty" ? s.camera.pitch : 0,
-          bearing: currentStyleKey === "liberty" ? s.camera.bearing : 0,
+          zoom: currentStyleKey === "satellite" ? 16.2 : 15.6,
+          pitch: currentStyleKey === "satellite" ? 42 : 0,
+          bearing: 0,
           duration: 850
         });
         openStopPopup(s);
@@ -629,7 +629,7 @@
         return `
           <article class="card ${s.num === activeStop ? "active" : ""} ${isDone ? "visited" : ""}" id="card-${s.num}" data-stop="${s.num}">
             <div class="card-hero" style="background:${s.photoFallback}" onclick="selectStop(${s.num}, true, false)">
-              <img src="${s.photo}" alt="${si.name}" loading="lazy" onerror="this.style.display='none'" />
+              <img src="${s.photo}" alt="${si.name}" onerror="this.style.display='none'" />
               <div class="card-hero-overlay">
                 <div class="hero-top">
                   <span class="stop-num-pill">#${s.num} · ${s.time}</span>
@@ -722,8 +722,8 @@
         didInitialFit = true;
         fitOverview();
       }
-      if (currentStyleKey === "liberty") {
-        map.easeTo({ pitch: 45, duration: 500 });
+      if (currentStyleKey === "satellite") {
+        map.easeTo({ pitch: 38, duration: 500 });
       } else {
         map.easeTo({ pitch: 0, bearing: 0, duration: 400 });
       }
