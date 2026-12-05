@@ -95,20 +95,41 @@
       .hide-xs { display: none; }
     }
 
-    /* Map Layers Popover */
+    /* Single Collapsed Top-Right Menu Button */
+    .menu-fab {
+      pointer-events: auto; position: relative;
+      width: 38px; height: 38px; border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px);
+      color: var(--ink); box-shadow: var(--shadow-float);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.15s, border-color 0.15s;
+    }
+    .menu-fab:hover { background: var(--stone); }
+    .menu-fab.rain-active { border-color: var(--rain-ink); color: var(--rain-ink); }
+    .menu-dot {
+      display: none; position: absolute; top: 6px; right: 6px;
+      width: 7px; height: 7px; border-radius: 50%; background: var(--rain-ink);
+      border: 1.5px solid #fff;
+    }
+    .menu-fab.rain-active .menu-dot { display: block; }
+
+    /* Unified Top-Right Concierge Menu Popover */
     .layers-pop {
-      display: none; position: fixed; top: calc(54px + env(safe-area-inset-top)); right: 12px; z-index: 40;
-      width: 220px; background: rgba(255,255,255,0.98); backdrop-filter: blur(16px);
-      border: 1px solid var(--line-strong); border-radius: 12px; padding: 12px;
+      display: none; position: fixed; top: calc(56px + env(safe-area-inset-top)); right: 12px; z-index: 40;
+      width: 236px; background: rgba(255,255,255,0.98); backdrop-filter: blur(16px);
+      border: 1px solid var(--line-strong); border-radius: 13px; padding: 12px;
       box-shadow: var(--shadow-card);
     }
-    @media (min-width: 960px) { .layers-pop { top: 60px; right: 18px; } }
+    @media (min-width: 960px) { .layers-pop { top: 62px; right: 18px; } }
     .layers-pop.open { display: block; }
+    .lp-sec { padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .lp-sec:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
     .lp-label {
       font-size: 10.5px; font-weight: 600; color: var(--subtle);
-      text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 8px;
+      text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 7px;
     }
-    .lp-styles { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .lp-styles { display: flex; flex-direction: column; gap: 3px; }
     .lp-style-btn {
       width: 100%; border: 1px solid transparent; background: transparent; color: var(--ink);
       font-family: inherit; font-size: 12.5px; font-weight: 500;
@@ -117,13 +138,16 @@
     }
     .lp-style-btn:hover { background: var(--stone); }
     .lp-style-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; border-color: rgba(27,77,62,0.2); }
-    .lp-toggle {
+    .lp-row {
+      width: 100%; border: none; background: transparent; padding: 6px 4px; border-radius: 8px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding-top: 10px; border-top: 1px solid var(--line);
-      font-size: 12px; font-weight: 500; color: var(--ink); cursor: pointer;
+      font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--ink); cursor: pointer;
     }
-    .lp-toggle input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
-    .lp-hint { font-size: 11px; color: var(--muted); line-height: 1.45; margin: 6px 0 0; }
+    .lp-row:hover { background: var(--stone); }
+    .lp-row-left { display: inline-flex; align-items: center; gap: 7px; }
+    .lp-row input { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; margin: 0; }
+    .lp-row.rain-row input { accent-color: var(--rain-ink); }
+    .lp-hint { font-size: 11px; color: var(--muted); line-height: 1.42; margin: 5px 4px 0; }
 
     /* MapLibre Control Positioning */
     .maplibregl-ctrl-top-right { top: calc(56px + env(safe-area-inset-top)) !important; right: 12px !important; }
@@ -625,38 +649,48 @@
       <button class="hud-btn" data-lang="id">ID</button>
       <button class="hud-btn" data-lang="zh">中文</button>
     </div>
-    <div class="hud-pill" role="group" aria-label="Map tools">
-      <button class="hud-btn" id="layersBtn" aria-label="Map Style" title="Map Style">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-        <span class="hide-xs" id="layersBtnText">Map</span>
-      </button>
-      <span class="hud-sep"></span>
-      <button class="hud-btn" id="rainBtn" aria-label="Rain Plan B" title="Rain Plan B">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 19v2"/><path d="M12 17v4"/><path d="M16 19v2"/></svg>
-        <span id="rainBtnText">Rain</span>
-      </button>
-      <span class="hud-sep"></span>
-      <button class="hud-btn" id="tipsBtn" aria-label="Essentials" title="Essentials">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-        <span class="hide-xs" id="tipsBtnText">Essentials</span>
-      </button>
-    </div>
+    <button class="menu-fab" id="layersBtn" aria-label="Menu" title="Menu">
+      <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+      <span class="menu-dot"></span>
+    </button>
   </div>
 
-  <!-- Map Style & Route Layers Popover -->
-  <div class="layers-pop" id="layersPop">
-    <div class="lp-label" id="lpTitle">Map Style</div>
-    <div class="lp-styles">
-      <button class="lp-style-btn active" data-style="minimal" id="stMinimal"></button>
-      <button class="lp-style-btn" data-style="onemap" id="stOneMap"></button>
-      <button class="lp-style-btn" data-style="voyager" id="stNight"></button>
-      <button class="lp-style-btn" data-style="satellite" id="stSat"></button>
+  <!-- Unified Collapsed Menu Popover (Rain Plan B + Map Style + Route Toggle + Essentials) -->
+  <div class="layers-pop" id="layersPop" role="menu">
+    <div class="lp-sec">
+      <label class="lp-row rain-row">
+        <span class="lp-row-left">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 19v2"/><path d="M12 17v4"/><path d="M16 19v2"/></svg>
+          <span id="rainBtnText">Rain Plan B</span>
+        </span>
+        <input type="checkbox" id="rainToggle" />
+      </label>
     </div>
-    <label class="lp-toggle">
-      <span id="lpShowRoutesText">Show Route Path</span>
-      <input type="checkbox" id="routeToggle" checked />
-    </label>
-    <p class="lp-hint" id="lpHint"></p>
+    <div class="lp-sec">
+      <div class="lp-label" id="lpTitle">Map Style</div>
+      <div class="lp-styles">
+        <button class="lp-style-btn active" data-style="minimal" id="stMinimal"></button>
+        <button class="lp-style-btn" data-style="onemap" id="stOneMap"></button>
+        <button class="lp-style-btn" data-style="voyager" id="stNight"></button>
+        <button class="lp-style-btn" data-style="satellite" id="stSat"></button>
+      </div>
+    </div>
+    <div class="lp-sec">
+      <label class="lp-row">
+        <span class="lp-row-left" id="lpShowRoutesText">Show Route Path</span>
+        <input type="checkbox" id="routeToggle" checked />
+      </label>
+      <p class="lp-hint" id="lpHint"></p>
+    </div>
+    <div class="lp-sec">
+      <button class="lp-row" id="tipsBtn" type="button">
+        <span class="lp-row-left">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span id="tipsBtnText">Essentials</span>
+        </span>
+        <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
   </div>
 
   <!-- Desktop Re-open Button -->
@@ -1291,7 +1325,6 @@
       document.body.classList.toggle("rain-mode", rainMode);
 
       document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
-      document.getElementById("layersBtnText").textContent = t.layersBtn;
       document.getElementById("lpTitle").textContent = t.layersTitle;
       document.getElementById("lpShowRoutesText").textContent = t.showRoutes;
       document.getElementById("lpHint").textContent = t.routeHint;
@@ -1309,14 +1342,12 @@
         el.innerHTML = `<span>${label}</span><span>${isAct ? ICONS.check : ""}</span>`;
       });
 
-      document.getElementById("layersBtn").setAttribute("aria-label", t.layersTitle);
-      document.getElementById("layersBtn").title = t.layersTitle;
-      document.getElementById("rainBtn").classList.toggle("rain-on", rainMode);
-      document.getElementById("rainBtn").setAttribute("aria-label", t.rainBtn);
-      document.getElementById("rainBtn").title = t.rainBtn;
-      document.getElementById("rainBtnText").textContent = rainMode ? t.rainOn : t.rainBtn;
-      document.getElementById("tipsBtn").setAttribute("aria-label", t.tipsBtn);
-      document.getElementById("tipsBtn").title = t.tipsBtn;
+      const menuBtn = document.getElementById("layersBtn");
+      menuBtn.classList.toggle("rain-active", rainMode);
+      menuBtn.setAttribute("aria-label", t.layersTitle);
+      menuBtn.title = t.layersTitle;
+      document.getElementById("rainToggle").checked = rainMode;
+      document.getElementById("rainBtnText").textContent = t.rainBtn;
       document.getElementById("tipsBtnText").textContent = t.tipsBtn;
 
       document.getElementById("railTitle").textContent = t.title;
@@ -1435,8 +1466,8 @@
       });
     });
 
-    document.getElementById("rainBtn").addEventListener("click", () => {
-      rainMode = !rainMode;
+    document.getElementById("rainToggle").addEventListener("change", (e) => {
+      rainMode = e.target.checked;
       SG_STORAGE.set("sg_rain_v4", rainMode ? "1" : "0");
       renderAll();
     });
@@ -1521,7 +1552,10 @@
       if (e.target.id === "timelineModal") closeModal("timelineModal");
     });
 
-    document.getElementById("tipsBtn").addEventListener("click", () => openModal("tipsModal", "closeTipsBtn"));
+    document.getElementById("tipsBtn").addEventListener("click", () => {
+      layersPop.classList.remove("open");
+      openModal("tipsModal", "closeTipsBtn");
+    });
     document.getElementById("closeTipsBtn").addEventListener("click", () => closeModal("tipsModal"));
     document.getElementById("tipsModal").addEventListener("click", (e) => {
       if (e.target.id === "tipsModal") closeModal("tipsModal");
