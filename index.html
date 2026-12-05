@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新加坡一日游实景地图 · 双版本对比</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px 16px 40px; min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", sans-serif;
+      background: #f8fafc; color: #0f172a;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .wrap { max-width: 760px; width: 100%; }
+    .kicker {
+      font-size: 12px; font-weight: 800; color: #0f766e; letter-spacing: 0.6px; text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 24px; font-weight: 800; margin: 0 0 8px; line-height: 1.25; }
+    .sub { font-size: 14px; color: #475569; margin: 0 0 22px; line-height: 1.55; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 680px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px;
+      box-shadow: 0 6px 24px rgba(15,23,42,0.06);
+      display: flex; flex-direction: column; justify-content: space-between;
+      text-decoration: none; color: inherit; transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #0f766e; box-shadow: 0 12px 30px rgba(15,23,42,0.1); }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .tag-v1 { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+    .tag-v2 { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+    .card h2 { font-size: 18px; font-weight: 800; margin: 0 0 8px; }
+    .card p { font-size: 13px; color: #475569; line-height: 1.55; margin: 0 0 12px; }
+    ul { margin: 0 0 18px; padding-left: 18px; font-size: 12.5px; color: #334155; line-height: 1.65; }
+    .cta {
+      display: block; text-align: center; font-size: 13.5px; font-weight: 800;
+      padding: 11px 14px; border-radius: 11px; background: #0f172a; color: #fff;
+    }
+    .card.v1 .cta { background: #0f766e; }
+    .note {
+      margin-top: 18px; font-size: 12px; color: #64748b; text-align: center; line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="kicker">SINGAPORE ONE-DAY TRAIL · 2026-12-06</div>
+    <h1>两个真实地图原型，先体验再选主力方向</h1>
+    <p class="sub">两个版本均已接入真实可缩放新加坡地图（OneMap 官方详图 + OpenFreeMap 3D 矢量）、手机 GPS 实时定位、实景照片、四语切换与一键 Google Maps 导航。你在手机上分别点开感受一下，告诉我选哪一版来深度打磨。</p>
+
+    <div class="grid">
+      <a class="card v1" href="./v1.html">
+        <div>
+          <span class="tag tag-v1">版本 1 · 推荐现场实战</span>
+          <h2>实用导航地图风（Wanderlog / Apple Maps）</h2>
+          <p>适合拿在手里边走边看：上半屏常驻真实交互地图（可一键放大全屏），下半屏紧凑列出 8 站路线与打卡。</p>
+          <ul>
+            <li>默认 <b>Singapore OneMap 官方详图</b>（带组屋楼号、公交站、MRT 出口），可切 3D 矢量</li>
+            <li>一键开启手机 <b>GPS 蓝点</b>，每站实时显示「距你多少米」</li>
+            <li>顶部横向站点快跳条 + 邮编一键复制 + 底部打卡进度条</li>
+          </ul>
+        </div>
+        <span class="cta">打开版本 1（实战导航地图）→</span>
+      </a>
+
+      <a class="card v2" href="./v2.html">
+        <div>
+          <span class="tag tag-v2">版本 2 · 沉浸视觉展示</span>
+          <h2>3D 叙事飞行地图风（Story Map）</h2>
+          <p>适合发给同事预热种草：全屏真实 3D 新加坡建筑底图，往下滑行程时镜头自动平滑飞向下一站。</p>
+          <ul>
+            <li>默认 <b>OpenFreeMap 3D 矢量建筑</b>，滚动章节触发丝滑 <code>flyTo</code> 飞行</li>
+            <li>底部「自由缩放地图」一键收起卡片，全屏拖动 + 切换 OneMap 官方图</li>
+            <li>同样支持手机 GPS 实时定位、四语切换、雨天 Plan B 与实景大图</li>
+          </ul>
+        </div>
+        <span class="cta">打开版本 2（3D 叙事飞行地图）→</span>
+      </a>
+    </div>
+
+    <div class="note">托管于 GitHub Pages（独立 HTTPS，无沙盒 iframe 限制，原生支持手机 GPS 定位与本地进度保存）。两个页面右上角也可随时互切。</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>V2 · Singapore One-Day Trail (3D Story Map)</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --orange: #ea580c;
+      --rain: #1d4ed8;
+      --glass: rgba(255, 255, 255, 0.92);
+      --border: rgba(15, 23, 42, 0.1);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Segoe UI", sans-serif;
+      color: var(--ink); background: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Fullscreen fixed 3D Map */
+    #map {
+      position: fixed; inset: 0; width: 100%; height: 100dvh; z-index: 1;
+    }
+
+    /* Fixed Floating Top Bar */
+    .hud-top {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+      padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      pointer-events: none;
+    }
+    .hud-group {
+      pointer-events: auto;
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(15, 23, 42, 0.82); backdrop-filter: blur(12px);
+      padding: 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+    }
+    .hud-btn {
+      border: none; background: transparent; color: rgba(255,255,255,0.82);
+      font-size: 11.5px; font-weight: 700; padding: 5px 9px; border-radius: 8px;
+      cursor: pointer; text-decoration: none; white-space: nowrap;
+    }
+    .hud-btn.active { background: #fff; color: var(--ink); }
+    .hud-btn.rain-on { background: #2563eb; color: #fff; }
+    .hud-btn.gps-on { background: #2563eb; color: #fff; }
+
+    /* Story Overlay Column */
+    .story-wrap {
+      position: relative; z-index: 10; pointer-events: none;
+      max-width: 440px; margin: 0 auto; padding: 72px 14px 120px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    @media (min-width: 960px) {
+      .story-wrap { margin: 0 0 0 32px; max-width: 430px; }
+    }
+    body.explore-mode .story-wrap {
+      opacity: 0; transform: translateY(20px); pointer-events: none;
+    }
+    body.explore-mode .chapter, body.explore-mode .intro-card {
+      pointer-events: none !important;
+    }
+
+    /* Intro Cover Card */
+    .intro-card {
+      pointer-events: auto;
+      background: rgba(15, 23, 42, 0.84); backdrop-filter: blur(14px);
+      color: #fff; border-radius: 20px; padding: 20px 18px;
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.32);
+      margin-bottom: 42vh;
+    }
+    .intro-kicker {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;
+      color: #5eead4; margin-bottom: 6px;
+    }
+    .intro-title { font-size: 24px; font-weight: 800; margin: 0 0 8px; line-height: 1.2; }
+    .intro-sub { font-size: 13px; color: rgba(255,255,255,0.82); line-height: 1.5; margin: 0 0 14px; }
+    .intro-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .intro-pill {
+      font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+      background: rgba(255,255,255,0.12); color: #f8fafc;
+    }
+    .start-scroll-btn {
+      width: 100%; border: none; background: #fff; color: var(--ink);
+      font-size: 13px; font-weight: 800; padding: 11px 14px; border-radius: 12px; cursor: pointer;
+    }
+
+    /* Story Chapter Cards */
+    .chapter {
+      pointer-events: auto;
+      background: var(--glass); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.75);
+      border-radius: 18px; overflow: hidden;
+      box-shadow: 0 14px 36px rgba(15,23,42,0.22);
+      margin-bottom: 48vh;
+      opacity: 0.76; transform: scale(0.985);
+      transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+    }
+    .chapter:last-child { margin-bottom: 18vh; }
+    .chapter.active {
+      opacity: 1; transform: scale(1);
+      border-color: var(--orange);
+      box-shadow: 0 18px 44px rgba(15,23,42,0.3);
+    }
+
+    .ch-photo {
+      position: relative; height: 164px; width: 100%; overflow: hidden; background: #1e293b;
+    }
+    .ch-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ch-photo-grad {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.08) 60%, transparent 100%);
+      padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .ch-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .ch-step {
+      background: var(--orange); color: #fff; font-size: 11px; font-weight: 800;
+      padding: 4px 9px; border-radius: 999px;
+    }
+    .ch-dist {
+      background: rgba(37,99,235,0.92); color: #fff; font-size: 11px; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px;
+    }
+    .ch-title { color: #fff; font-size: 17px; font-weight: 800; line-height: 1.25; }
+
+    .ch-body { padding: 13px 14px 14px; }
+    .ch-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .postal-btn {
+      border: 1px dashed #94a3b8; background: rgba(248,250,252,0.9); color: var(--ink);
+      font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; cursor: pointer;
+    }
+    .postal-btn.copied { background: #dcfce7; border-color: #22c55e; color: #166534; }
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .badge { font-size: 10.5px; font-weight: 700; color: #fff; padding: 2px 7px; border-radius: 5px; }
+
+    .transit-box {
+      background: rgba(241,245,249,0.9); border-left: 3px solid var(--accent);
+      padding: 8px 10px; border-radius: 0 8px 8px 0;
+      font-size: 12.5px; line-height: 1.5; color: #1e293b; margin-bottom: 8px;
+    }
+    .why-text { font-size: 13px; line-height: 1.52; color: #334155; margin: 0 0 8px; }
+    .tip-box {
+      font-size: 12px; line-height: 1.45; padding: 8px 10px; border-radius: 9px;
+      background: #fffbeb; color: #92400e; border: 1px solid #fde68a; margin-bottom: 8px;
+    }
+    .tip-box.warn { background: #fef2f2; color: #991b1b; border-color: #fecaca; font-weight: 600; }
+    .rain-box {
+      display: none; font-size: 12px; line-height: 1.45; padding: 8px 10px; border-radius: 9px;
+      background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; margin-bottom: 8px;
+    }
+    body.rain-mode .rain-box { display: block; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      font-size: 12px; font-weight: 700; padding: 9px 12px; border-radius: 10px;
+      text-decoration: none; cursor: pointer; border: 1px solid #cbd5e1;
+      background: #fff; color: var(--ink);
+    }
+    .btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); flex: 1; min-width: 120px; }
+
+    /* Bottom Floating Action Pill */
+    .hud-bottom {
+      position: fixed; bottom: calc(14px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+      z-index: 35; display: flex; gap: 8px; align-items: center;
+      background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(12px);
+      padding: 6px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.34);
+    }
+    .fab-btn {
+      border: none; background: transparent; color: #fff;
+      font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 999px;
+      cursor: pointer; white-space: nowrap;
+    }
+    .fab-btn.primary { background: #fff; color: var(--ink); }
+    .fab-btn.gps-on { background: #2563eb; color: #fff; }
+
+    /* Markers */
+    .pin-marker {
+      width: 30px; height: 30px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; color: #fff;
+      background: #0f766e; border: 2.5px solid #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35); cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .pin-marker.active {
+      background: var(--orange); transform: scale(1.28);
+      box-shadow: 0 0 0 6px rgba(234,88,12,0.32), 0 4px 14px rgba(0,0,0,0.4);
+    }
+    .pin-marker.start-pin { width: 26px; height: 26px; background: #0f172a; font-size: 12px; }
+
+    /* Move maplibre controls below top HUD */
+    .maplibregl-ctrl-top-right { top: 56px !important; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <div class="hud-top">
+    <div class="hud-group">
+      <button class="hud-btn" data-lang="zh">中文</button>
+      <button class="hud-btn" data-lang="en">EN</button>
+      <button class="hud-btn" data-lang="vi">VI</button>
+      <button class="hud-btn" data-lang="id">ID</button>
+    </div>
+    <div class="hud-group">
+      <button class="hud-btn active" data-style="liberty" id="st3D">3D 矢量</button>
+      <button class="hud-btn" data-style="onemap" id="stOneMap">OneMap SG</button>
+      <button class="hud-btn" id="rainBtn">🌧️ <span id="rainText">雨天预案</span></button>
+      <a class="hud-btn" href="./v1.html" style="background:rgba(94,234,212,0.18);color:#5eead4;">← V1 实战版</a>
+    </div>
+  </div>
+
+  <main class="story-wrap" id="storyWrap">
+    <section class="intro-card" data-chapter="0">
+      <div class="intro-kicker">V2 · 3D STORY MAP PROTOTYPE</div>
+      <h1 class="intro-title" id="introTitle">新加坡一日实景导览</h1>
+      <p class="intro-sub" id="introSub">往下滑动浏览每一站，背后真实 3D 新加坡地图将自动飞行聚焦；随时点击底部「自由缩放地图」可全屏拖动与开启 GPS 实时定位。</p>
+      <div class="intro-pills">
+        <span class="intro-pill">🗺️ MapLibre 3D + OneMap SG</span>
+        <span class="intro-pill">📍 实时 GPS 定位</span>
+        <span class="intro-pill" id="sunsetPill">🌅 日落倒计时</span>
+      </div>
+      <button class="start-scroll-btn" id="startBtn">↓ 开始第一站 · 亚坤早餐</button>
+    </section>
+    <div id="chapters"></div>
+  </main>
+
+  <div class="hud-bottom">
+    <button class="fab-btn primary" id="exploreBtn">🗺️ <span id="exploreText">自由缩放地图</span></button>
+    <button class="fab-btn" id="gpsBtn">📍 <span id="gpsText">我的位置</span></button>
+    <button class="fab-btn" id="overviewBtn">🔭 <span id="overviewText">看全程</span></button>
+  </div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="./data.js"></script>
+  <script>
+    let lang = SG_STORAGE.get("sg_v2_lang", "zh");
+    if (!SG_UI[lang]) lang = "zh";
+    let rainMode = SG_STORAGE.get("sg_v2_rain", "0") === "1";
+    let currentStyleKey = "liberty";
+    let activeStop = 0;
+    let exploreMode = false;
+    let userCoords = null;
+
+    const map = new maplibregl.Map({
+      container: "map",
+      style: SG_MAP_STYLES.liberty,
+      center: [103.822, 1.286],
+      zoom: 12.2,
+      pitch: 42,
+      bearing: -12,
+      minZoom: 11,
+      maxZoom: 18.5
+    });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-right");
+
+    const geolocate = new maplibregl.GeolocateControl({
+      positionOptions: { enableHighAccuracy: true },
+      trackUserLocation: true,
+      showUserHeading: true
+    });
+    map.addControl(geolocate, "top-right");
+
+    geolocate.on("geolocate", (pos) => {
+      userCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+      document.getElementById("gpsBtn").classList.add("gps-on");
+      document.getElementById("gpsText").textContent = SG_UI[lang].gpsActive;
+      renderChapters();
+    });
+    geolocate.on("error", () => {
+      document.getElementById("gpsBtn").classList.remove("gps-on");
+      document.getElementById("gpsText").textContent = SG_UI[lang].gpsDenied;
+    });
+
+    const markers = {};
+
+    function buildGeoJSON() {
+      return {
+        type: "FeatureCollection",
+        features: SG_STOPS.map(s => ({
+          type: "Feature",
+          properties: {
+            num: s.num,
+            color: s.legColor,
+            dashed: s.legDashed ? 1 : 0,
+            active: s.num === activeStop ? 1 : 0
+          },
+          geometry: { type: "LineString", coordinates: s.routeCoords }
+        }))
+      };
+    }
+
+    function setupLayers() {
+      if (map.getSource("sg-routes")) {
+        map.getSource("sg-routes").setData(buildGeoJSON());
+      } else {
+        map.addSource("sg-routes", { type: "geojson", data: buildGeoJSON() });
+        map.addLayer({
+          id: "sg-routes-casing",
+          type: "line",
+          source: "sg-routes",
+          layout: { "line-join": "round", "line-cap": "round" },
+          paint: { "line-color": "#ffffff", "line-width": ["case", ["==", ["get", "active"], 1], 9, 5], "line-opacity": 0.9 }
+        });
+        map.addLayer({
+          id: "sg-routes-line",
+          type: "line",
+          source: "sg-routes",
+          filter: ["==", ["get", "dashed"], 0],
+          layout: { "line-join": "round", "line-cap": "round" },
+          paint: {
+            "line-color": ["get", "color"],
+            "line-width": ["case", ["==", ["get", "active"], 1], 5.5, 3],
+            "line-opacity": ["case", ["==", ["get", "active"], 1], 1, 0.72]
+          }
+        });
+        map.addLayer({
+          id: "sg-routes-walk",
+          type: "line",
+          source: "sg-routes",
+          filter: ["==", ["get", "dashed"], 1],
+          layout: { "line-join": "round", "line-cap": "round" },
+          paint: { "line-color": ["get", "color"], "line-width": 4, "line-dasharray": [2, 2] }
+        });
+      }
+
+      if (currentStyleKey === "liberty" && map.getSource("openmaptiles") && !map.getLayer("sg-3d-buildings")) {
+        map.addLayer({
+          id: "sg-3d-buildings",
+          source: "openmaptiles",
+          "source-layer": "building",
+          type: "fill-extrusion",
+          minzoom: 14,
+          paint: {
+            "fill-extrusion-color": "#cbd5e1",
+            "fill-extrusion-height": ["coalesce", ["get", "render_height"], 14],
+            "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
+            "fill-extrusion-opacity": 0.7
+          }
+        });
+      }
+    }
+
+    function createMarkers() {
+      const startEl = document.createElement("div");
+      startEl.className = "pin-marker start-pin";
+      startEl.textContent = "🏠";
+      new maplibregl.Marker({ element: startEl }).setLngLat(SG_START.coords).addTo(map);
+
+      SG_STOPS.forEach(s => {
+        const el = document.createElement("div");
+        el.className = "pin-marker";
+        el.textContent = String(s.num);
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          flyToStop(s.num);
+          if (!exploreMode) {
+            const card = document.getElementById("ch-" + s.num);
+            if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+          } else {
+            const t = SG_UI[lang];
+            new maplibregl.Popup({ offset: 18 })
+              .setLngLat(s.coords)
+              .setHTML(`<div style="font-weight:800;font-size:13px;margin-bottom:4px">#${s.num} ${s.i18n[lang].name}</div><a href="${sgNavUrl(s)}" target="_blank" rel="noopener" style="display:inline-block;background:#0f172a;color:#fff;padding:5px 9px;border-radius:7px;font-size:11px;font-weight:700;text-decoration:none;">🧭 ${t.navBtn}</a>`)
+              .addTo(map);
+          }
+        });
+        const m = new maplibregl.Marker({ element: el }).setLngLat(s.coords).addTo(map);
+        markers[s.num] = { m, el };
+      });
+    }
+
+    function flyToStop(num) {
+      activeStop = num;
+      SG_STOPS.forEach(s => {
+        if (markers[s.num]) markers[s.num].el.classList.toggle("active", s.num === num);
+      });
+      document.querySelectorAll(".chapter").forEach(c => c.classList.toggle("active", Number(c.dataset.chapter) === num));
+      if (map.getSource("sg-routes")) map.getSource("sg-routes").setData(buildGeoJSON());
+
+      if (num === 0) {
+        fitOverview();
+        return;
+      }
+      const s = SG_STOPS.find(x => x.num === num);
+      if (!s) return;
+      map.flyTo({
+        center: s.camera.center,
+        zoom: currentStyleKey === "liberty" ? s.camera.zoom : 15.6,
+        pitch: currentStyleKey === "liberty" ? s.camera.pitch : 0,
+        bearing: currentStyleKey === "liberty" ? s.camera.bearing : 0,
+        speed: 0.9,
+        curve: 1.35
+      });
+    }
+
+    function fitOverview() {
+      const bounds = new maplibregl.LngLatBounds();
+      bounds.extend(SG_START.coords);
+      SG_STOPS.forEach(s => bounds.extend(s.coords));
+      map.fitBounds(bounds, {
+        padding: window.innerWidth >= 960 ? { top: 80, bottom: 80, left: 480, right: 60 } : 50,
+        pitch: currentStyleKey === "liberty" ? 32 : 0,
+        bearing: 0,
+        duration: 950
+      });
+    }
+
+    let observer = null;
+    function setupScrollObserver() {
+      if (observer) observer.disconnect();
+      observer = new IntersectionObserver((entries) => {
+        if (exploreMode) return;
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const ch = Number(entry.target.dataset.chapter);
+            if (ch !== activeStop) flyToStop(ch);
+          }
+        });
+      }, { rootMargin: "-38% 0px -38% 0px", threshold: 0.1 });
+
+      document.querySelectorAll("[data-chapter]").forEach(el => observer.observe(el));
+    }
+
+    function renderChapters() {
+      const t = SG_UI[lang];
+      document.body.classList.toggle("rain-mode", rainMode);
+      document.getElementById("introTitle").textContent = t.title;
+      document.getElementById("rainText").textContent = rainMode ? t.rainOn : t.rainBtn;
+      document.getElementById("rainBtn").classList.toggle("rain-on", rainMode);
+      document.getElementById("exploreText").textContent = exploreMode ? t.backStory : t.exploreMap;
+      document.getElementById("gpsText").textContent = userCoords ? t.gpsActive : t.gpsBtn;
+      document.getElementById("overviewText").textContent = t.overviewBtn;
+      document.getElementById("st3D").textContent = t.style3D;
+      document.getElementById("stOneMap").textContent = t.styleOneMap;
+      document.getElementById("sunsetPill").textContent = "🌅 " + t.sunsetIn(19 * 60 - sgGetSgtMinutes());
+      document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+
+      const introDesc = {
+        zh: "往下滑动浏览每一站，背后真实 3D 新加坡地图将自动飞行聚焦；随时点击底部「自由缩放地图」可全屏拖动、看 OneMap 详图与开启手机 GPS 定位。",
+        en: "Scroll through each stop as the real 3D Singapore map smoothly flies with you. Tap 'Explore Map' anytime for full-screen zoom & live GPS.",
+        vi: "Cuộn xuống từng điểm dừng, bản đồ 3D Singapore thật sẽ tự động bay theo bạn. Nhấn 'Xem bản đồ tự do' bất cứ lúc nào để phóng to & bật GPS.",
+        id: "Gulir tiap destinasi sambil peta 3D Singapura terbang mengikuti rute Anda. Ketuk 'Jelajah Peta' kapan saja untuk zoom penuh & GPS."
+      };
+      document.getElementById("introSub").textContent = introDesc[lang];
+      document.getElementById("startBtn").textContent = `↓ #1 · ${SG_STOPS[0].i18n[lang].short}`;
+
+      document.getElementById("chapters").innerHTML = SG_STOPS.map(s => {
+        const si = s.i18n[lang];
+        const firstPostal = s.postal.split(" ")[0];
+        const distHtml = userCoords
+          ? `<span class="ch-dist">📍 ${t.away(sgHaversineKm(userCoords.lat, userCoords.lon, s.coords[1], s.coords[0]))}</span>`
+          : "";
+        const badgesHtml = s.badges.map(b => `<span class="badge" style="background:${b.color}">${b.label}</span>`).join("");
+        const extraBtn = s.extraWalkUrl
+          ? `<a class="btn" href="${s.extraWalkUrl}" target="_blank" rel="noopener">🚶 ${t.walkBtn}</a>`
+          : s.extraHomeUrl
+          ? `<a class="btn" href="${s.extraHomeUrl}" target="_blank" rel="noopener">🏠 ${t.returnBtn}</a>`
+          : "";
+
+        return `
+          <section class="chapter ${s.num === activeStop ? "active" : ""}" id="ch-${s.num}" data-chapter="${s.num}">
+            <div class="ch-photo" style="background:${s.photoFallback}">
+              <img src="${s.photo}" alt="${si.name}" loading="lazy" onerror="this.style.display='none'" />
+              <div class="ch-photo-grad">
+                <div class="ch-top">
+                  <span class="ch-step">STOP ${s.num} · ${s.time}</span>
+                  ${distHtml}
+                </div>
+                <div class="ch-title">${si.name}</div>
+              </div>
+            </div>
+            <div class="ch-body">
+              <div class="ch-meta">
+                <button class="postal-btn" type="button" onclick="sgCopyText('${firstPostal}', this)">📋 SG ${s.postal}</button>
+              </div>
+              <div class="badges">${badgesHtml}</div>
+              <div class="transit-box">${si.transit}</div>
+              <p class="why-text">${si.why}</p>
+              ${si.tip ? `<div class="tip-box ${si.warn ? "warn" : ""}">💡 ${si.tip}</div>` : ""}
+              <div class="rain-box"><strong>${t.rainPrefix}</strong>${si.rain}</div>
+              <div class="actions">
+                <a class="btn btn-primary" href="${sgNavUrl(s)}" target="_blank" rel="noopener">🧭 ${t.navBtn}</a>
+                ${extraBtn}
+              </div>
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      setupScrollObserver();
+    }
+
+    document.querySelectorAll("[data-lang]").forEach(b => {
+      b.addEventListener("click", () => {
+        lang = b.dataset.lang;
+        SG_STORAGE.set("sg_v2_lang", lang);
+        renderChapters();
+      });
+    });
+
+    document.querySelectorAll("[data-style]").forEach(b => {
+      b.addEventListener("click", () => {
+        const key = b.dataset.style;
+        if (key === currentStyleKey) return;
+        currentStyleKey = key;
+        document.querySelectorAll("[data-style]").forEach(x => x.classList.toggle("active", x.dataset.style === key));
+        map.setStyle(SG_MAP_STYLES[key]);
+      });
+    });
+
+    document.getElementById("rainBtn").addEventListener("click", () => {
+      rainMode = !rainMode;
+      SG_STORAGE.set("sg_v2_rain", rainMode ? "1" : "0");
+      renderChapters();
+    });
+
+    document.getElementById("exploreBtn").addEventListener("click", () => {
+      exploreMode = !exploreMode;
+      document.body.classList.toggle("explore-mode", exploreMode);
+      document.getElementById("exploreText").textContent = exploreMode ? SG_UI[lang].backStory : SG_UI[lang].exploreMap;
+    });
+
+    document.getElementById("gpsBtn").addEventListener("click", () => {
+      if (!exploreMode) {
+        exploreMode = true;
+        document.body.classList.add("explore-mode");
+        document.getElementById("exploreText").textContent = SG_UI[lang].backStory;
+      }
+      geolocate.trigger();
+    });
+
+    document.getElementById("overviewBtn").addEventListener("click", () => {
+      if (!exploreMode) {
+        exploreMode = true;
+        document.body.classList.add("explore-mode");
+        document.getElementById("exploreText").textContent = SG_UI[lang].backStory;
+      }
+      fitOverview();
+    });
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      const first = document.getElementById("ch-1");
+      if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    map.on("style.load", () => {
+      setupLayers();
+      if (currentStyleKey === "onemap") map.easeTo({ pitch: 0, bearing: 0, duration: 400 });
+      else map.easeTo({ pitch: 45, duration: 400 });
+    });
+
+    map.on("load", () => {
+      createMarkers();
+      setupLayers();
+      fitOverview();
+    });
+
+    renderChapters();
+  </script>
+</body>
+</html>
