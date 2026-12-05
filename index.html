@@ -205,7 +205,96 @@
     .icon-btn:hover { background: #e2e8f0; }
 
     .rail-tools {
-      display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap;
+      display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    }
+    .rail-tabs {
+      display: inline-flex; background: #f1f5f9; border-radius: 9px; padding: 2px;
+    }
+    .rail-tab {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+    }
+    .rail-tab.active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+    /* Inter-stop Commute Connector Strip (Cards view & Timeline) */
+    .leg-connector {
+      display: flex; align-items: center; gap: 7px;
+      margin: 2px 0 8px 14px; padding: 5px 10px;
+      border-left: 2.5px dashed #cbd5e1;
+      font-size: 11.5px; font-weight: 700; color: #334155;
+    }
+    .leg-dot-line {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #f1f5f9; border: 1px solid #e2e8f0;
+      padding: 3px 9px; border-radius: 999px;
+    }
+
+    /* Compact Timing Pills on Cards & Mobile Peek */
+    .timing-row {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 4px;
+    }
+    .time-pill {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0;
+    }
+    .time-pill.commute { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .time-pill.stay { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
+
+    /* Vertical Full-Day Timeline Styling (Desktop Tab + Mobile Drawer) */
+    .tl-list { display: flex; flex-direction: column; gap: 0; }
+    .tl-endpoint {
+      display: flex; align-items: center; gap: 9px; padding: 8px 10px;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 11px;
+      font-size: 12px; font-weight: 700; color: #334155;
+    }
+    .tl-leg {
+      display: flex; align-items: center; gap: 8px;
+      margin-left: 16px; padding: 7px 0 7px 14px;
+      border-left: 2.5px dashed #cbd5e1;
+      font-size: 11.5px; font-weight: 700; color: #475569;
+    }
+    .tl-leg-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #f1f5f9; border: 1px solid #e2e8f0; padding: 3px 9px; border-radius: 999px;
+    }
+    .tl-node {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: #fff; border: 1.5px solid #e2e8f0; border-radius: 13px;
+      padding: 10px 11px; cursor: pointer; text-align: left; width: 100%;
+      transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+    }
+    .tl-node:hover { border-color: #94a3b8; }
+    .tl-node.active { border-color: var(--orange); background: #fffbf7; box-shadow: 0 4px 14px rgba(234,88,12,0.12); }
+    .tl-node.visited { opacity: 0.8; }
+    .tl-num {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12.5px; font-weight: 800; color: #fff; background: var(--accent);
+      margin-top: 1px;
+    }
+    .tl-node.active .tl-num { background: var(--orange); }
+    .tl-node.visited .tl-num { background: #16a34a; }
+    .tl-content { min-width: 0; flex: 1; }
+    .tl-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .tl-time { font-size: 11.5px; font-weight: 800; color: var(--accent); }
+    .tl-title { font-size: 13.5px; font-weight: 800; color: var(--ink); margin: 2px 0 4px; line-height: 1.3; }
+    .tl-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+
+    /* Timeline Modal Sheet (Mobile) */
+    .tl-modal-card {
+      background: #fff; border-radius: 20px; max-width: 480px; width: 100%;
+      max-height: 84dvh; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .tl-modal-head {
+      padding: 14px 16px 10px; border-bottom: 1px solid #e2e8f0;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    }
+    .tl-modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+    .tl-modal-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .tl-modal-body {
+      flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 14px 18px;
     }
     .tool-chip {
       border: 1px solid var(--border); background: #fff; color: var(--ink);
@@ -287,6 +376,19 @@
       background: var(--rain-soft); color: #1e40af; border: 1px solid #bfdbfe; margin-bottom: 8px;
     }
     body.rain-mode .rain-box { display: block; }
+    .peek-rain {
+      display: none; margin-top: 8px; padding: 7px 9px; border-radius: 9px;
+      background: var(--rain-soft); color: #1e40af; border: 1px solid #93c5fd;
+      font-size: 11.5px; line-height: 1.42;
+    }
+    body.rain-mode .peek-rain { display: block; }
+    body.rain-mode .mobile-sheet { border-color: #60a5fa; box-shadow: 0 12px 32px rgba(29,78,216,0.22); }
+    .tl-rain {
+      display: none; margin-top: 5px; padding: 5px 8px; border-radius: 7px;
+      background: var(--rain-soft); color: #1e40af; border: 1px solid #bfdbfe;
+      font-size: 11px; line-height: 1.4;
+    }
+    body.rain-mode .tl-rain { display: block; }
 
     .actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px; }
     .btn {
@@ -488,6 +590,10 @@
         <button class="icon-btn" id="closeRailBtn" title="Hide guide panel">« Map</button>
       </div>
       <div class="rail-tools">
+        <div class="rail-tabs" role="tablist">
+          <button class="rail-tab active" id="tabCardsBtn" data-view="cards">Cards</button>
+          <button class="rail-tab" id="tabTimelineBtn" data-view="timeline">📅 Timeline</button>
+        </div>
         <button class="tool-chip" id="dOverviewBtn">🗺️ <span id="dOverviewText">Overview</span></button>
       </div>
       <div class="rail-progress">
@@ -514,6 +620,7 @@
   <div class="mobile-dock-wrap" id="mobileDockWrap">
     <div class="mobile-map-tools" style="padding-right:52px;">
       <div class="m-tool-group">
+        <button class="m-fab" id="mTimelineBtn">📅 <span id="mTimelineText">Timeline</span></button>
         <button class="m-fab" id="mOverviewBtn">🗺️ <span id="mOverviewText">Overview</span></button>
         <button class="m-fab dark" id="mMapOnlyBtn"><span id="mMapOnlyText">⤢ Map Only</span></button>
       </div>
@@ -534,9 +641,10 @@
           <div class="peek-info">
             <div class="peek-meta" id="mPeekMeta"></div>
             <div class="peek-title" id="mPeekTitle"></div>
-            <div class="peek-vibe" id="mPeekVibe"></div>
+            <div class="timing-row" id="mPeekTiming"></div>
           </div>
         </div>
+        <div class="peek-rain" id="mPeekRain"></div>
         <div class="peek-actions">
           <button class="step-arrow" id="mPrevBtn" aria-label="Previous stop">‹</button>
           <a class="peek-nav" id="mNavBtn" href="#" target="_blank" rel="noopener">🧭 Navigate Here</a>
@@ -557,6 +665,20 @@
     </section>
   </div>
 
+  <!-- Full-Day Timeline Modal (Mobile) -->
+  <div class="modal-backdrop" id="timelineModal">
+    <div class="tl-modal-card">
+      <div class="tl-modal-head">
+        <div>
+          <h3 id="tlModalTitle">Full Day Timeline</h3>
+          <div class="tl-modal-sub" id="tlModalSub"></div>
+        </div>
+        <button class="icon-btn" id="closeTimelineBtn">✕</button>
+      </div>
+      <div class="tl-modal-body" id="tlModalBody"></div>
+    </div>
+  </div>
+
   <!-- Tips Modal -->
   <div class="modal-backdrop" id="tipsModal">
     <div class="modal-card">
@@ -569,7 +691,7 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="./data.js?v=6"></script>
+  <script src="./data.js?v=7"></script>
   <script>
     // Default language = English ("en")
     let lang = SG_STORAGE.get("sg_lang_v3", "en");
@@ -579,6 +701,7 @@
     let activeStop = 1;
     let currentStyleKey = "onemap";
     let showRoutes = true;
+    let railView = "cards"; // "cards" | "timeline"
     let userCoords = null;
     let mobileExpanded = false;
     let mapOnlyMode = false;
@@ -853,7 +976,13 @@
         ? `<a class="btn" href="${s.extraHomeUrl}" target="_blank" rel="noopener">🏠 ${t.returnBtn}</a>`
         : "";
 
-      return `
+      const tm = SG_TIMING[s.num];
+      const tmi = tm[lang];
+      const legBanner = prefix === "rail"
+        ? `<div class="leg-connector"><span class="leg-dot-line" style="border-left:3px solid ${s.legColor}">${tm.icon} ${tmi.leg}</span></div>`
+        : "";
+
+      return `${legBanner}
         <article class="story-card ${s.num === activeStop ? "active" : ""} ${isDone ? "visited" : ""}" id="${prefix}-card-${s.num}" data-stop="${s.num}">
           <div class="sc-photo" style="background:${s.photoFallback}" onclick="focusStopFromCard(${s.num})">
             <img src="${s.photo}" alt="${si.name}" onerror="this.style.display='none'" />
@@ -868,7 +997,11 @@
           <div class="sc-body">
             <div class="meta-row">
               <button class="postal-btn" type="button" onclick="sgCopyText('${firstPostal}', this)">📋 SG ${s.postal}</button>
-              ${isNow ? `<span class="now-badge">${t.nowTag}</span>` : ""}
+              <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
+                <span class="time-pill commute">${tm.icon} ${tmi.commute}</span>
+                <span class="time-pill stay">⏱️ ${tmi.stay}</span>
+                ${isNow ? `<span class="now-badge">${t.nowTag}</span>` : ""}
+              </div>
             </div>
             <div class="badges">${badgesHtml}</div>
             <div class="transit-box">${si.transit}</div>
@@ -918,7 +1051,13 @@
       const warnTag = si.warn ? `<span style="color:#dc2626;">· ⚠️</span>` : "";
       document.getElementById("mPeekMeta").innerHTML = `<span>#${s.num} · ${s.time}</span> ${distTag} ${warnTag}`;
       document.getElementById("mPeekTitle").textContent = si.name;
-      document.getElementById("mPeekVibe").textContent = si.vibe;
+      const tm = SG_TIMING[s.num];
+      const tmi = tm[lang];
+      document.getElementById("mPeekTiming").innerHTML = `
+        <span class="time-pill commute">${tm.icon} ${tmi.commute}</span>
+        <span class="time-pill stay">⏱️ ${tmi.stay}</span>
+      `;
+      document.getElementById("mPeekRain").innerHTML = `<strong>${t.rainPrefix}</strong>${si.rain}`;
 
       const navBtn = document.getElementById("mNavBtn");
       navBtn.href = sgLiveNavUrl(s);
@@ -953,9 +1092,63 @@
       rootEl.querySelectorAll(".story-card").forEach(el => railObserver.observe(el));
     }
 
+    function buildTimelineHtml() {
+      const t = SG_UI[lang];
+      const tl = SG_TL_UI[lang];
+      const mins = sgGetSgtMinutes();
+      let html = `<div class="tl-list">`;
+      html += `<div class="tl-endpoint">🏠 <span>${tl.startNode}</span></div>`;
+      SG_STOPS.forEach(s => {
+        const si = s.i18n[lang];
+        const tm = SG_TIMING[s.num];
+        const tmi = tm[lang];
+        const isNow = mins >= s.startMin && mins < s.endMin;
+        const isDone = doneSet.has(s.num);
+        const distPill = userCoords
+          ? `<span class="time-pill" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;">📍 ${t.away(sgHaversineKm(userCoords.lat, userCoords.lon, s.coords[1], s.coords[0]))}</span>`
+          : "";
+        html += `
+          <div class="tl-leg">
+            <span class="tl-leg-pill" style="border-left:3px solid ${s.legColor}">${tm.icon} ${tmi.leg}</span>
+          </div>
+          <button type="button" class="tl-node ${s.num === activeStop ? "active" : ""} ${isDone ? "visited" : ""}" onclick="pickFromTimeline(${s.num})">
+            <span class="tl-num">${isDone ? "✓" : s.num}</span>
+            <span class="tl-content">
+              <span class="tl-head">
+                <span class="tl-time">${s.time}</span>
+                ${isNow ? `<span class="now-badge">${t.nowTag}</span>` : ""}
+              </span>
+              <div class="tl-title">${si.name}</div>
+              <div class="tl-tags">
+                <span class="time-pill stay">⏱️ ${tmi.stay}</span>
+                <span class="time-pill">📮 ${s.postal.split(" ")[0]}</span>
+                ${si.warn ? `<span class="time-pill" style="background:#fef2f2;color:#b91c1c;border-color:#fecaca;">⚠️</span>` : ""}
+                ${distPill}
+              </div>
+              <div class="tl-rain"><strong>${t.rainPrefix}</strong>${si.rain}</div>
+            </span>
+          </button>
+        `;
+      });
+      html += `<div class="tl-leg"><span class="tl-leg-pill">🏠 ${tl.endNode}</span></div>`;
+      html += `</div>`;
+      return html;
+    }
+
+    window.pickFromTimeline = (num) => {
+      document.getElementById("timelineModal").classList.remove("open");
+      if (mapOnlyMode) toggleMapOnly(false);
+      setMobileExpanded(false);
+      selectStop(num, { fly: true, scrollRail: railView === "cards", showPopup: true });
+      if (railView === "timeline") {
+        document.getElementById("railList").innerHTML = buildTimelineHtml();
+      }
+    };
+
     function renderAll() {
       const t = SG_UI[lang];
       const ex = SG_EXTRA_UI[lang];
+      const tl = SG_TL_UI[lang];
       document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
       document.body.classList.toggle("rain-mode", rainMode);
 
@@ -978,12 +1171,17 @@
       document.getElementById("rainBtnText").textContent = rainMode ? t.rainOn : t.rainBtn;
       document.getElementById("tipsBtnText").textContent = t.tipsBtn;
 
-      // Desktop rail
+      // Desktop rail & Timeline labels
       document.getElementById("railTitle").textContent = t.title;
       document.getElementById("railSub").textContent = t.sub;
       document.getElementById("railSunset").textContent = "🌅 " + t.sunsetIn(19 * 60 - sgGetSgtMinutes());
       document.getElementById("closeRailBtn").textContent = "« " + ex.hideGuide;
       document.getElementById("openRailText").textContent = ex.guideBtn;
+      document.getElementById("tabCardsBtn").textContent = tl.cardsBtn;
+      document.getElementById("tabTimelineBtn").textContent = "📅 " + tl.timelineBtn;
+      document.getElementById("tabCardsBtn").classList.toggle("active", railView === "cards");
+      document.getElementById("tabTimelineBtn").classList.toggle("active", railView === "timeline");
+      document.getElementById("mTimelineText").textContent = tl.timelineBtn;
       document.getElementById("dOverviewText").textContent = t.overviewBtn;
       document.getElementById("mOverviewText").textContent = t.overviewBtn;
       document.getElementById("mMapOnlyText").textContent = mapOnlyMode ? ("📖 " + t.backStory) : ("⤢ " + ex.mapOnly);
@@ -997,8 +1195,18 @@
       document.getElementById("dProgText").textContent = doneCount === SG_STOPS.length ? t.allDone : `${doneCount} / ${SG_STOPS.length} ${t.visited}`;
       document.getElementById("dProgFill").style.width = `${(doneCount / SG_STOPS.length) * 100}%`;
 
-      document.getElementById("railList").innerHTML = SG_STOPS.map(s => buildFullCardHtml(s, "rail")).join("");
-      setupRailScrollSync();
+      if (railView === "timeline") {
+        if (railObserver) railObserver.disconnect();
+        document.getElementById("railList").innerHTML = buildTimelineHtml();
+      } else {
+        document.getElementById("railList").innerHTML = SG_STOPS.map(s => buildFullCardHtml(s, "rail")).join("");
+        setupRailScrollSync();
+      }
+
+      // Mobile Timeline Modal content
+      document.getElementById("tlModalTitle").textContent = tl.timelineTitle;
+      document.getElementById("tlModalSub").textContent = tl.timelineSub;
+      document.getElementById("tlModalBody").innerHTML = buildTimelineHtml();
 
       // Mobile sheet
       renderMobileSheet();
@@ -1140,6 +1348,25 @@
     // Tapping open map collapses expanded mobile sheet
     map.on("click", () => {
       if (mobileExpanded) setMobileExpanded(false);
+    });
+
+    // Desktop Cards / Timeline switcher
+    document.querySelectorAll(".rail-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        railView = tab.dataset.view;
+        renderAll();
+      });
+    });
+
+    // Mobile Timeline modal
+    document.getElementById("mTimelineBtn").addEventListener("click", () => {
+      document.getElementById("timelineModal").classList.add("open");
+    });
+    document.getElementById("closeTimelineBtn").addEventListener("click", () => {
+      document.getElementById("timelineModal").classList.remove("open");
+    });
+    document.getElementById("timelineModal").addEventListener("click", (e) => {
+      if (e.target.id === "timelineModal") document.getElementById("timelineModal").classList.remove("open");
     });
 
     // Tips modal

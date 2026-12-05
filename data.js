@@ -967,3 +967,102 @@ window.SG_EXTRA_UI = {
     exitPinTitle: "植物园南门出口 Tanglin Gate (259569)"
   }
 };
+
+
+window.SG_TIMING = {
+  1: {
+    icon: "🚇",
+    en: { commute: "30m transit", stay: "35m stay", leg: "Walk 11m + EW→CC MRT · 30 min" },
+    vi: { commute: "30p đi chuyển", stay: "35p ăn sáng", leg: "Đi bộ 11p + MRT EW→CC · 30 phút" },
+    id: { commute: "30m perjalanan", stay: "35m santai", leg: "Jalan 11m + MRT EW→CC · 30 mnt" },
+    zh: { commute: "通勤 30 分钟", stay: "停留 35 分钟", leg: "步行 11 分 + 绿线换黄线 · 30 分钟" }
+  },
+  2: {
+    icon: "🚇",
+    en: { commute: "10m transit", stay: "90m walk", leg: "CC Yellow 2 stops · 10 min" },
+    vi: { commute: "10p tàu MRT", stay: "90p dạo vườn", leg: "Tuyến Vàng CC 2 trạm · 10 phút" },
+    id: { commute: "10m MRT", stay: "90m jalan", leg: "Kuning CC 2 stop · 10 mnt" },
+    zh: { commute: "通勤 10 分钟", stay: "穿园 90 分钟", leg: "黄线 CC 2 站直达北门 · 10 分钟" }
+  },
+  3: {
+    icon: "🚌",
+    en: { commute: "26m bus", stay: "45m visit", leg: "Walk 4m + Bus 123 direct · 26 min" },
+    vi: { commute: "26p xe buýt", stay: "45p tham quan", leg: "Đi bộ 4p + Xe buýt 123 · 26 phút" },
+    id: { commute: "26m bus", stay: "45m kunjungan", leg: "Jalan 4m + Bus 123 · 26 mnt" },
+    zh: { commute: "通勤 26 分钟", stay: "游玩 45 分钟", leg: "步行 4 分 + 123 路巴士直达 · 26 分钟" }
+  },
+  4: {
+    icon: "🚇",
+    en: { commute: "18m transit", stay: "70m lunch", leg: "Walk 7m + DT Blue 1 stop · 18 min" },
+    vi: { commute: "18p tàu MRT", stay: "70p ăn trưa", leg: "Đi bộ 7p + Tuyến Xanh DT · 18 phút" },
+    id: { commute: "18m MRT", stay: "70m makan", leg: "Jalan 7m + Biru DT 1 stop · 18 mnt" },
+    zh: { commute: "通勤 18 分钟", stay: "用餐 70 分钟", leg: "步行 7 分 + 蓝线 DT 1 站 · 18 分钟" }
+  },
+  5: {
+    icon: "🚶",
+    en: { commute: "22m walk", stay: "68m explore", leg: "Walk 10m coffee + 12m Tiong Bahru · 22 min" },
+    vi: { commute: "22p đi bộ", stay: "68p dạo phố", leg: "Đi bộ 10p cà phê + 12p phố cổ · 22 phút" },
+    id: { commute: "22m jalan", stay: "68m jelajah", leg: "Jalan 10m kopi + 12m Tiong Bahru · 22 mnt" },
+    zh: { commute: "步行 22 分钟", stay: "逛拍 68 分钟", leg: "步行 10 分咖啡 + 12 分进中峇鲁 · 22 分钟" }
+  },
+  6: {
+    icon: "🚇",
+    en: { commute: "26m transit", stay: "50m shop", leg: "TE Brown 1 stop → NE Purple 1 stop · 26 min" },
+    vi: { commute: "26p tàu MRT", stay: "50p mua đồ", leg: "Nâu TE → Tím NE · 26 phút" },
+    id: { commute: "26m MRT", stay: "50m belanja", leg: "Cokelat TE → Ungu NE · 26 mnt" },
+    zh: { commute: "通勤 26 分钟", stay: "采购 50 分钟", leg: "棕线 TE → 紫线 NE 直通商场 · 26 分钟" }
+  },
+  7: {
+    icon: "🚝",
+    en: { commute: "20m monorail", stay: "75m sunset", leg: "Sentosa Express + Free Beach Shuttle · 20 min" },
+    vi: { commute: "20p tàu đảo", stay: "75p hoàng hôn", leg: "Sentosa Express + Xe miễn phí · 20 phút" },
+    id: { commute: "20m monorel", stay: "75m sunset", leg: "Sentosa Express + Shuttle gratis · 20 mnt" },
+    zh: { commute: "进岛 20 分钟", stay: "日落 75 分钟", leg: "圣淘沙捷运 + 免费海滩接驳车 · 20 分钟" }
+  },
+  8: {
+    icon: "🚝",
+    en: { commute: "20m + 45m home", stay: "40m photos", leg: "Shuttle + Express 1 stop · 20 min (Return 45m)" },
+    vi: { commute: "20p + 45p về", stay: "40p chụp đêm", leg: "Xe trung chuyển + 1 trạm · 20p (Về 45p)" },
+    id: { commute: "20m + 45m pulang", stay: "40m foto", leg: "Shuttle + 1 stop · 20 mnt (Pulang 45m)" },
+    zh: { commute: "20 分 + 返程 45 分", stay: "夜景 40 分钟", leg: "接驳车 + 捷运 1 站 · 20 分钟（返程 45 分）" }
+  }
+};
+
+window.SG_TL_UI = {
+  en: {
+    timelineBtn: "Timeline",
+    cardsBtn: "Cards",
+    timelineTitle: "Full Day Timeline",
+    timelineSub: "09:30 – 21:05 · Total transit ~3h 15m across 8 stops",
+    startNode: "09:30 · Depart Queenstown (140161)",
+    endNode: "20:20 → 21:05 · Return to 140161 (~45 min via Sentosa Express + Bus 61/100 or MRT)",
+    tapHint: "Tap any stop to fly there on the map"
+  },
+  vi: {
+    timelineBtn: "Lịch trình",
+    cardsBtn: "Thẻ chi tiết",
+    timelineTitle: "Lịch Trình Cả Ngày",
+    timelineSub: "09:30 – 21:05 · Tổng di chuyển ~3g 15p qua 8 điểm",
+    startNode: "09:30 · Xuất phát từ Queenstown (140161)",
+    endNode: "20:20 → 21:05 · Về lại 140161 (~45 phút qua Sentosa Express + Bus/MRT)",
+    tapHint: "Chạm bất kỳ điểm nào để bản đồ bay tới"
+  },
+  id: {
+    timelineBtn: "Timeline",
+    cardsBtn: "Kartu",
+    timelineTitle: "Timeline Seharian",
+    timelineSub: "09:30 – 21:05 · Total perjalanan ~3j 15m (8 stop)",
+    startNode: "09:30 · Berangkat dari Queenstown (140161)",
+    endNode: "20:20 → 21:05 · Pulang ke 140161 (~45 mnt via Sentosa Express + Bus/MRT)",
+    tapHint: "Ketuk destinasi mana saja untuk melihat di peta"
+  },
+  zh: {
+    timelineBtn: "时间轴",
+    cardsBtn: "卡片视图",
+    timelineTitle: "全天完整时间轴",
+    timelineSub: "09:30 – 21:05 · 8 站累计通行约 3 小时 15 分钟",
+    startNode: "09:30 · 从女皇镇出发（140161）",
+    endNode: "20:20 → 21:05 · 返程回 140161（圣淘沙捷运 + 61/100 巴士或地铁，约 45 分钟）",
+    tapHint: "点任意一站即可在地图上飞行聚焦"
+  }
+};
