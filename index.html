@@ -93,6 +93,29 @@
     }
     .lp-hint { font-size: 11px; color: var(--muted); line-height: 1.4; margin: 6px 0 0; }
 
+    /* Native-style Circular GPS Crosshair Icon Button (Bottom-Right of Map) */
+    .gps-icon-fab {
+      position: fixed; right: 12px; bottom: calc(204px + env(safe-area-inset-bottom)); z-index: 29;
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid rgba(15,23,42,0.12); background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px); color: #334155;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.18);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.18s, color 0.18s, transform 0.15s, bottom 0.25s ease;
+    }
+    .gps-icon-fab:active { transform: scale(0.94); }
+    .gps-icon-fab.gps-on {
+      background: #2563eb; color: #fff; border-color: #1d4ed8;
+      box-shadow: 0 0 0 5px rgba(37,99,235,0.22), 0 4px 14px rgba(15,23,42,0.2);
+    }
+    body.map-only .gps-icon-fab { bottom: calc(64px + env(safe-area-inset-bottom)); }
+    body.sheet-expanded .gps-icon-fab { opacity: 0; pointer-events: none; }
+    @media (min-width: 960px) {
+      .gps-icon-fab { right: 16px; bottom: 42px; }
+      body.map-only .gps-icon-fab { bottom: 42px; }
+      body.sheet-expanded .gps-icon-fab { opacity: 1; pointer-events: auto; }
+    }
+
     /* Move MapLibre built-in controls nicely below top HUD */
     .maplibregl-ctrl-top-right { top: calc(52px + env(safe-area-inset-top)) !important; right: 10px !important; }
     @media (min-width: 960px) {
@@ -465,7 +488,6 @@
         <button class="icon-btn" id="closeRailBtn" title="Hide guide panel">« Map</button>
       </div>
       <div class="rail-tools">
-        <button class="tool-chip" id="dGpsBtn">📍 <span id="dGpsText">Locate Me</span></button>
         <button class="tool-chip" id="dOverviewBtn">🗺️ <span id="dOverviewText">Overview</span></button>
       </div>
       <div class="rail-progress">
@@ -476,14 +498,23 @@
     <div class="rail-list" id="railList"></div>
   </aside>
 
+  <!-- Native-style Circular GPS Crosshair Icon Button (Bottom-Right) -->
+  <button class="gps-icon-fab" id="gpsFab" aria-label="Locate Me" title="Locate Me">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3.5"></circle>
+      <circle cx="12" cy="12" r="7.5"></circle>
+      <line x1="12" y1="2" x2="12" y2="4.5"></line>
+      <line x1="12" y1="19.5" x2="12" y2="22"></line>
+      <line x1="2" y1="12" x2="4.5" y2="12"></line>
+      <line x1="19.5" y1="12" x2="22" y2="12"></line>
+    </svg>
+  </button>
+
   <!-- Mobile Bottom Unobstructed Peek Card + Expandable Drawer -->
   <div class="mobile-dock-wrap" id="mobileDockWrap">
-    <div class="mobile-map-tools">
+    <div class="mobile-map-tools" style="padding-right:52px;">
       <div class="m-tool-group">
-        <button class="m-fab" id="mGpsBtn">📍 <span id="mGpsText">Locate Me</span></button>
         <button class="m-fab" id="mOverviewBtn">🗺️ <span id="mOverviewText">Overview</span></button>
-      </div>
-      <div class="m-tool-group">
         <button class="m-fab dark" id="mMapOnlyBtn"><span id="mMapOnlyText">⤢ Map Only</span></button>
       </div>
     </div>
@@ -609,8 +640,12 @@
     function updateGpsButtons(on, denied = false) {
       const t = SG_UI[lang];
       const txt = on ? t.gpsActive : (denied ? t.gpsDenied : t.gpsBtn);
-      ["dGpsBtn", "mGpsBtn"].forEach(id => document.getElementById(id).classList.toggle("gps-on", on));
-      ["dGpsText", "mGpsText"].forEach(id => document.getElementById(id).textContent = txt);
+      const fab = document.getElementById("gpsFab");
+      if (fab) {
+        fab.classList.toggle("gps-on", on);
+        fab.title = txt;
+        fab.setAttribute("aria-label", txt);
+      }
     }
 
     const markers = {};
@@ -995,6 +1030,7 @@
     function setMobileExpanded(exp) {
       mobileExpanded = exp;
       document.getElementById("mobileSheet").classList.toggle("expanded", exp);
+      document.body.classList.toggle("sheet-expanded", exp);
     }
 
     function toggleMapOnly(forceVal) {
@@ -1048,10 +1084,8 @@
       renderAll();
     });
 
-    // GPS buttons
-    ["dGpsBtn", "mGpsBtn"].forEach(id => {
-      document.getElementById(id).addEventListener("click", () => geolocate.trigger());
-    });
+    // Native circular GPS icon button
+    document.getElementById("gpsFab").addEventListener("click", () => geolocate.trigger());
 
     // Overview buttons
     ["dOverviewBtn", "mOverviewBtn"].forEach(id => {
