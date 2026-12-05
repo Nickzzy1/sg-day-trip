@@ -212,8 +212,8 @@
       <button class="hud-btn" data-lang="id">ID</button>
     </div>
     <div class="hud-group">
-      <button class="hud-btn active" data-style="voyager" id="stClean">精致街道</button>
-      <button class="hud-btn" data-style="onemap" id="stOneMap">新加坡官方图</button>
+      <button class="hud-btn active" data-style="onemap" id="stOneMap">新加坡官方图</button>
+      <button class="hud-btn" data-style="voyager" id="stClean">暗夜官方图</button>
       <button class="hud-btn" data-style="satellite" id="st3D">实景卫星</button>
       <button class="hud-btn" id="rainBtn">🌧️ <span id="rainText">雨天预案</span></button>
       <a class="hud-btn" href="./v1.html" style="background:rgba(94,234,212,0.18);color:#5eead4;">← V1 实战版</a>
@@ -247,18 +247,18 @@
     let lang = SG_STORAGE.get("sg_v2_lang", "zh");
     if (!SG_UI[lang]) lang = "zh";
     let rainMode = SG_STORAGE.get("sg_v2_rain", "0") === "1";
-    let currentStyleKey = "voyager";
+    let currentStyleKey = "onemap";
     let activeStop = 0;
     let exploreMode = false;
     let userCoords = null;
 
     const map = new maplibregl.Map({
       container: "map",
-      style: SG_MAP_STYLES.voyager,
+      style: SG_MAP_STYLES.onemap,
       center: [103.819, 1.288],
-      zoom: 11.8,
-      pitch: 28,
-      bearing: -8,
+      zoom: 12.2,
+      pitch: 24,
+      bearing: 0,
       minZoom: 11,
       maxZoom: 18.5
     });
@@ -397,8 +397,8 @@
       map.flyTo({
         center: s.camera.center,
         zoom: s.camera.zoom,
-        pitch: currentStyleKey === "onemap" ? 0 : s.camera.pitch,
-        bearing: currentStyleKey === "onemap" ? 0 : s.camera.bearing,
+        pitch: 32,
+        bearing: s.camera.bearing,
         speed: 0.9,
         curve: 1.35
       });
