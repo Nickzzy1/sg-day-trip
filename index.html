@@ -130,6 +130,22 @@
     .lang-opt:hover { background: var(--stone); }
     .lang-opt.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; border-color: rgba(27,77,62,0.2); }
 
+    /* Subtle Rain Plan B Active Pill (ONLY visible when Plan B is active!) */
+    .rain-active-pill {
+      display: none; pointer-events: auto;
+      height: 34px; padding: 0 10px 0 11px; border-radius: 999px;
+      background: var(--rain-ink); color: #fff; border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: var(--shadow-float);
+      font-family: inherit; font-size: 11.5px; font-weight: 600;
+      align-items: center; gap: 6px; cursor: pointer; white-space: nowrap;
+    }
+    body.rain-mode .rain-active-pill { display: inline-flex; }
+    body.rain-mode .pin-marker.active { background: var(--rain-ink); box-shadow: 0 0 0 5px rgba(30,58,138,0.22), 0 4px 14px rgba(20,24,31,0.34); }
+    body.rain-mode .num-dot.active { background: var(--rain-ink); border-color: var(--rain-ink); }
+    body.rain-mode .tl-node.active .tl-num { background: var(--rain-ink); }
+    body.rain-mode .stop-article.active { border-color: rgba(30,58,138,0.42); }
+    body.rain-mode .stop-article.active .art-num-dot { background: var(--rain-ink); }
+
     /* Single Collapsed Top-Right Menu Button */
     .menu-fab {
       pointer-events: auto; position: relative;
@@ -683,6 +699,11 @@
       <span id="langCurrentLabel">EN</span>
       <svg class="ico-sm chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
     </button>
+    <button class="rain-active-pill" id="rainExitPill" type="button" title="Switch back to Sunny Plan A">
+      <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 19v2"/><path d="M12 17v4"/><path d="M16 19v2"/></svg>
+      <span id="rainBannerText">Rain Plan B · All-Indoor</span>
+      <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
     <button class="menu-fab" id="layersBtn" aria-label="Menu" title="Menu">
       <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
       <span class="menu-dot"></span>
@@ -880,7 +901,8 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="./data.js?v=9"></script>
+  <script src="./data.js?v=10"></script>
+  <script src="./rain-data.js?v=1"></script>
   <script>
     // Uniform monochrome inline SVG icon system (zero emoji icon soup)
     const ICONS = {
@@ -904,7 +926,10 @@
     if (!SG_UI[lang]) lang = "en";
     window.__SG_LANG = lang;
     let rainMode = SG_STORAGE.get("sg_rain_v4", "0") === "1";
-    let doneSet = new Set(JSON.parse(SG_STORAGE.get("sg_done_v4", "[]")));
+    let doneSetSunny = new Set(JSON.parse(SG_STORAGE.get("sg_done_v4", "[]")));
+    let doneSetRain = new Set(JSON.parse(SG_STORAGE.get("sg_done_rain_v4", "[]")));
+    const getStops = () => rainMode ? SG_RAIN_STOPS : SG_STOPS;
+    const getDoneSet = () => rainMode ? doneSetRain : doneSetSunny;
     let activeStop = 1;
     let currentStyleKey = "minimal";
     let showRoutes = true;
@@ -970,7 +995,8 @@
       });
     }
 
-    const markers = {};
+    let markers = {};
+    let extraMarkers = [];
     let startMarkerEl = null;
     let exitMarkerEl = null;
     let activePopup = null;
@@ -978,7 +1004,7 @@
     function buildGeoJSON() {
       return {
         type: "FeatureCollection",
-        features: SG_STOPS.map(s => ({
+        features: getStops().map(s => ({
           type: "Feature",
           properties: {
             num: s.num,
@@ -992,16 +1018,23 @@
 
     function setupLayers() {
       const vis = showRoutes ? "visible" : "none";
+      const activeColor = rainMode ? "#1e3a8a" : "#1b4d3e";
       if (map.getSource("sg-routes")) {
         map.getSource("sg-routes").setData(buildGeoJSON());
         ["sg-routes-casing", "sg-routes-line", "sg-routes-walk"].forEach(id => {
           if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", vis);
         });
+        if (map.getLayer("sg-routes-line")) {
+          map.setPaintProperty("sg-routes-line", "line-color", ["case", ["==", ["get", "active"], 1], activeColor, "#64748b"]);
+        }
+        if (map.getLayer("sg-routes-walk")) {
+          map.setPaintProperty("sg-routes-walk", "line-color", ["case", ["==", ["get", "active"], 1], activeColor, "#64748b"]);
+        }
         return;
       }
       map.addSource("sg-routes", { type: "geojson", data: buildGeoJSON() });
 
-      // Restrained architectural route styling: neutral stone-slate trail + single Botanical Forest active leg
+      // Restrained architectural route styling: neutral stone-slate trail + single active leg
       map.addLayer({
         id: "sg-routes-casing",
         type: "line",
@@ -1020,7 +1053,7 @@
         filter: ["==", ["get", "dashed"], 0],
         layout: { "line-join": "round", "line-cap": "round", "visibility": vis },
         paint: {
-          "line-color": ["case", ["==", ["get", "active"], 1], "#1b4d3e", "#64748b"],
+          "line-color": ["case", ["==", ["get", "active"], 1], activeColor, "#64748b"],
           "line-width": ["case", ["==", ["get", "active"], 1], 4.5, 2],
           "line-opacity": ["case", ["==", ["get", "active"], 1], 0.96, 0.36]
         }
@@ -1032,7 +1065,7 @@
         filter: ["==", ["get", "dashed"], 1],
         layout: { "line-join": "round", "line-cap": "round", "visibility": vis },
         paint: {
-          "line-color": ["case", ["==", ["get", "active"], 1], "#1b4d3e", "#64748b"],
+          "line-color": ["case", ["==", ["get", "active"], 1], activeColor, "#64748b"],
           "line-width": ["case", ["==", ["get", "active"], 1], 4, 2],
           "line-opacity": ["case", ["==", ["get", "active"], 1], 0.96, 0.42],
           "line-dasharray": [2, 2]
@@ -1040,20 +1073,34 @@
       });
     }
 
+    function clearAllMarkers() {
+      Object.values(markers).forEach(entry => entry.m.remove());
+      markers = {};
+      extraMarkers.forEach(m => m.remove());
+      extraMarkers = [];
+      startMarkerEl = null;
+      exitMarkerEl = null;
+    }
+
     function createMarkers() {
+      clearAllMarkers();
+
       startMarkerEl = document.createElement("div");
       startMarkerEl.className = "pin-marker start-pin";
       startMarkerEl.innerHTML = ICONS.home;
       startMarkerEl.title = SG_START.label[lang];
-      new maplibregl.Marker({ element: startMarkerEl }).setLngLat(SG_START.coords).addTo(map);
+      extraMarkers.push(new maplibregl.Marker({ element: startMarkerEl }).setLngLat(SG_START.coords).addTo(map));
 
-      exitMarkerEl = document.createElement("div");
-      exitMarkerEl.className = "pin-marker exit-pin";
-      exitMarkerEl.innerHTML = ICONS.leaf;
-      exitMarkerEl.title = SG_UI[lang].exitPinTitle;
-      new maplibregl.Marker({ element: exitMarkerEl }).setLngLat([103.8178, 1.3075]).addTo(map);
+      // Only show Botanic Gardens Tanglin Gate south exit on Sunny Plan A
+      if (!rainMode) {
+        exitMarkerEl = document.createElement("div");
+        exitMarkerEl.className = "pin-marker exit-pin";
+        exitMarkerEl.innerHTML = ICONS.leaf;
+        exitMarkerEl.title = SG_UI[lang].exitPinTitle;
+        extraMarkers.push(new maplibregl.Marker({ element: exitMarkerEl }).setLngLat([103.8178, 1.3075]).addTo(map));
+      }
 
-      SG_STOPS.forEach(s => {
+      getStops().forEach(s => {
         const el = document.createElement("div");
         el.className = "pin-marker";
         el.textContent = String(s.num);
@@ -1069,27 +1116,28 @@
     }
 
     function updateMarkerStates() {
-      SG_STOPS.forEach(s => {
+      const ds = getDoneSet();
+      getStops().forEach(s => {
         const entry = markers[s.num];
         if (!entry) return;
-        const isDone = doneSet.has(s.num);
+        const isDone = ds.has(s.num);
         entry.el.classList.toggle("active", s.num === activeStop);
         entry.el.classList.toggle("visited", isDone && s.num !== activeStop);
         entry.el.innerHTML = isDone ? ICONS.check : String(s.num);
       });
-      if (map.getSource("sg-routes")) map.getSource("sg-routes").setData(buildGeoJSON());
+      if (map.getSource("sg-routes")) setupLayers();
     }
 
     function fitOverview(instant = false) {
       if (activePopup) { activePopup.remove(); activePopup = null; }
       const bounds = new maplibregl.LngLatBounds();
       bounds.extend(SG_START.coords);
-      SG_STOPS.forEach(s => bounds.extend(s.coords));
+      getStops().forEach(s => bounds.extend(s.coords));
       map.fitBounds(bounds, {
         padding: getMapPadding(),
         pitch: 0,
         bearing: 0,
-        maxZoom: 12.6,
+        maxZoom: 12.8,
         duration: instant ? 0 : 750
       });
     }
@@ -1115,8 +1163,9 @@
 
     function selectStop(num, opts = {}) {
       const { fly = true, scrollRail = false, showPopup = false } = opts;
+      const stops = getStops();
       activeStop = num;
-      const s = SG_STOPS.find(x => x.num === num) || SG_STOPS[0];
+      const s = stops.find(x => x.num === num) || stops[0];
 
       // Always clear any stale popup from a previously clicked pin
       if (!showPopup && activePopup) {
@@ -1166,7 +1215,7 @@
       const tm = s.timing[lang];
       const mins = sgGetSgtMinutes();
       const isNow = mins >= s.startMin && mins < s.endMin;
-      const isDone = doneSet.has(s.num);
+      const isDone = getDoneSet().has(s.num);
       const firstPostal = s.postal.split(" ")[0];
       const distHtml = userCoords
         ? `<span class="art-dist">${t.away(sgHaversineKm(userCoords.lat, userCoords.lon, s.coords[1], s.coords[0]))}</span>`
@@ -1225,11 +1274,6 @@
               <div class="host-note ${si.warn ? "warn" : ""}">${si.note}</div>
             </div>
 
-            <div class="rain-panel">
-              <strong>${t.rainPrefix}</strong>
-              ${si.rain}
-            </div>
-
             <div class="art-actions">
               <a class="btn btn-primary" href="${sgLiveNavUrl(s)}" target="_blank" rel="noopener">${ICONS.nav} ${t.navBtn}</a>
               <a class="btn" href="${sgNavUrl(s)}" target="_blank" rel="noopener">${ICONS.route} ${t.planRouteBtn}</a>
@@ -1245,14 +1289,16 @@
 
     function buildTimelineHtml() {
       const t = SG_UI[lang];
+      const stops = getStops();
+      const ds = getDoneSet();
       const mins = sgGetSgtMinutes();
       let html = `<div class="tl-list">`;
       html += `<div class="tl-endpoint">${ICONS.home} <span>${t.startNode}</span></div>`;
-      SG_STOPS.forEach(s => {
+      stops.forEach(s => {
         const si = s.i18n[lang];
         const tm = s.timing[lang];
         const isNow = mins >= s.startMin && mins < s.endMin;
-        const isDone = doneSet.has(s.num);
+        const isDone = ds.has(s.num);
         const distStr = userCoords
           ? `<span>· ${t.away(sgHaversineKm(userCoords.lat, userCoords.lon, s.coords[1], s.coords[0]))}</span>`
           : "";
@@ -1272,26 +1318,28 @@
               ${si.warn ? `<span class="tl-warn-dot">· ${warnText}</span>` : ""}
               ${distStr}
             </div>
-            <div class="tl-rain"><strong>${t.rainPrefix}:</strong> ${si.rain}</div>
           </button>
         `;
       });
-      html += `<div class="tl-endpoint" style="border-top:1px solid var(--line);padding-top:12px;">${ICONS.home} <span>${t.endNode}</span></div>`;
+      html += `<div class="tl-endpoint" style="border-top:1px solid var(--line);padding-top:12px;">${ICONS.home} <span>${rainMode ? t.rainEndNode : t.endNode}</span></div>`;
       html += `</div>`;
       return html;
     }
 
     function renderMobileSheet() {
       const t = SG_UI[lang];
-      const s = SG_STOPS.find(x => x.num === activeStop) || SG_STOPS[0];
+      const stops = getStops();
+      const ds = getDoneSet();
+      const s = stops.find(x => x.num === activeStop) || stops[0];
+      activeStop = s.num;
       const si = s.i18n[lang];
       const tm = s.timing[lang];
-      const isDone = doneSet.has(s.num);
+      const isDone = ds.has(s.num);
       const mins = sgGetSgtMinutes();
 
-      document.getElementById("mNumDots").innerHTML = SG_STOPS.map(st => `
-        <button class="num-dot ${st.num === activeStop ? "active" : ""} ${doneSet.has(st.num) && st.num !== activeStop ? "visited" : ""}" data-stop="${st.num}">
-          ${doneSet.has(st.num) ? ICONS.check : st.num}
+      document.getElementById("mNumDots").innerHTML = stops.map(st => `
+        <button class="num-dot ${st.num === activeStop ? "active" : ""} ${ds.has(st.num) && st.num !== activeStop ? "visited" : ""}" data-stop="${st.num}">
+          ${ds.has(st.num) ? ICONS.check : st.num}
         </button>
       `).join("");
       document.querySelectorAll("#mNumDots .num-dot").forEach(dot => {
@@ -1311,14 +1359,14 @@
       const distTag = userCoords
         ? `<span style="color:var(--ink);">· ${t.away(sgHaversineKm(userCoords.lat, userCoords.lon, s.coords[1], s.coords[0]))}</span>`
         : "";
-      document.getElementById("mPeekMeta").innerHTML = `<span>${s.num} / 8 · ${s.time}</span> ${distTag}`;
+      document.getElementById("mPeekMeta").innerHTML = `<span>${s.num} / ${stops.length} · ${s.time}</span> ${distTag}`;
       document.getElementById("mPeekTitle").textContent = si.name;
       document.getElementById("mPeekTiming").innerHTML = `
         <span style="display:inline-flex;align-items:center;gap:4px;">${modeIcon(s)} ${tm.commute}</span>
         <span>·</span>
         <span style="display:inline-flex;align-items:center;gap:4px;">${ICONS.clock} ${tm.stay}</span>
       `;
-      document.getElementById("mPeekRain").innerHTML = `<strong style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-right:4px;">${t.rainPrefix}:</strong> ${si.rain}`;
+      document.getElementById("mPeekRain").style.display = "none";
 
       const navBtn = document.getElementById("mNavBtn");
       navBtn.href = sgLiveNavUrl(s);
@@ -1399,8 +1447,10 @@
       document.getElementById("rainBtnText").textContent = t.rainBtn;
       document.getElementById("tipsBtnText").textContent = t.tipsBtn;
 
+      document.getElementById("rainBannerText").textContent = t.rainBanner;
+
       document.getElementById("railTitle").textContent = t.title;
-      document.getElementById("railSub").textContent = t.sub;
+      document.getElementById("railSub").textContent = rainMode ? t.rainSub : t.sub;
       document.getElementById("railSunset").textContent = t.sunsetIn(19 * 60 - sgGetSgtMinutes());
       document.getElementById("closeRailText").textContent = t.hideGuide;
       document.getElementById("openRailText").textContent = t.guideBtn;
@@ -1417,26 +1467,28 @@
       if (startMarkerEl) startMarkerEl.title = SG_START.label[lang];
       if (exitMarkerEl) exitMarkerEl.title = t.exitPinTitle;
 
-      const doneCount = doneSet.size;
-      document.getElementById("dProgText").textContent = doneCount === SG_STOPS.length ? t.allDone : `${doneCount} / ${SG_STOPS.length} ${t.visited}`;
-      document.getElementById("dProgFill").style.width = `${(doneCount / SG_STOPS.length) * 100}%`;
+      const stops = getStops();
+      const ds = getDoneSet();
+      const doneCount = ds.size;
+      document.getElementById("dProgText").textContent = doneCount === stops.length ? t.allDone : `${doneCount} / ${stops.length} ${t.visited}`;
+      document.getElementById("dProgFill").style.width = `${(doneCount / stops.length) * 100}%`;
 
       if (railView === "timeline") {
         if (railObserver) railObserver.disconnect();
         document.getElementById("railList").innerHTML = buildTimelineHtml();
       } else {
-        document.getElementById("railList").innerHTML = SG_STOPS.map(s => buildEditorialArticle(s, "rail")).join("");
+        document.getElementById("railList").innerHTML = stops.map(s => buildEditorialArticle(s, "rail")).join("");
         setupRailScrollSync();
       }
 
       document.getElementById("tlModalTitle").textContent = t.timelineTitle;
-      document.getElementById("tlModalSub").textContent = t.timelineSub;
+      document.getElementById("tlModalSub").textContent = rainMode ? t.rainTimelineSub : t.timelineSub;
       document.getElementById("tlModalBody").innerHTML = buildTimelineHtml();
 
       renderMobileSheet();
 
       if (activePopup) {
-        const cur = SG_STOPS.find(x => x.num === activeStop);
+        const cur = stops.find(x => x.num === activeStop);
         if (cur) showStopPopup(cur);
       }
 
@@ -1453,9 +1505,10 @@
 
     window.focusStopFromCard = (num) => selectStop(num, { fly: true, scrollRail: false, showPopup: true });
     window.toggleDone = (num) => {
-      if (doneSet.has(num)) doneSet.delete(num);
-      else doneSet.add(num);
-      SG_STORAGE.set("sg_done_v4", JSON.stringify([...doneSet]));
+      const ds = getDoneSet();
+      if (ds.has(num)) ds.delete(num);
+      else ds.add(num);
+      SG_STORAGE.set(rainMode ? "sg_done_rain_v4" : "sg_done_v4", JSON.stringify([...ds]));
       renderAll();
     };
     window.pickFromTimeline = (num) => {
@@ -1539,10 +1592,23 @@
       });
     });
 
-    document.getElementById("rainToggle").addEventListener("change", (e) => {
-      rainMode = e.target.checked;
+    function setRainMode(enabled) {
+      rainMode = enabled;
       SG_STORAGE.set("sg_rain_v4", rainMode ? "1" : "0");
+      activeStop = 1;
+      setMobileExpanded(false);
+      closePopovers();
+      createMarkers();
+      setupLayers();
       renderAll();
+      fitOverview(false);
+    }
+
+    document.getElementById("rainToggle").addEventListener("change", (e) => {
+      setRainMode(e.target.checked);
+    });
+    document.getElementById("rainExitPill").addEventListener("click", () => {
+      setRainMode(false);
     });
 
     ["gpsFab", "gpsFabDesktop"].forEach(id => {
@@ -1581,11 +1647,13 @@
     document.getElementById("mMapOnlyBtn").addEventListener("click", () => toggleMapOnly());
     document.getElementById("mCheckBtn").addEventListener("click", () => window.toggleDone(activeStop));
     document.getElementById("mPrevBtn").addEventListener("click", () => {
-      const prev = activeStop > 1 ? activeStop - 1 : SG_STOPS.length;
+      const len = getStops().length;
+      const prev = activeStop > 1 ? activeStop - 1 : len;
       selectStop(prev, { fly: true, showPopup: false });
     });
     document.getElementById("mNextBtn").addEventListener("click", () => {
-      const next = activeStop < SG_STOPS.length ? activeStop + 1 : 1;
+      const len = getStops().length;
+      const next = activeStop < len ? activeStop + 1 : 1;
       selectStop(next, { fly: true, showPopup: false });
     });
 

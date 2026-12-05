@@ -851,6 +851,10 @@ window.SG_UI = {
   en: {
     title: "Singapore One-Day Guide",
     sub: "Sunday, 6 Dec · 8 Curated Stops",
+    rainSub: "Sunday, 6 Dec · 7 All-Indoor Stops (Rain Plan B)",
+    rainBanner: "Rain Plan B · All-Indoor Route",
+    rainTimelineSub: "09:30 – 21:00 · 7 rainproof indoor stops · ~2h 15m total transit",
+    rainEndNode: "20:25 → 21:00 · Return to 140161 (~35 min via underground Bayfront MRT)",
     layersBtn: "Map",
     layersTitle: "Map Style",
     showRoutes: "Show Route Path",
@@ -908,6 +912,10 @@ window.SG_UI = {
   vi: {
     title: "Cẩm Nang 1 Ngày Singapore",
     sub: "Chủ Nhật 06/12 · 8 Điểm Tuyển Chọn",
+    rainSub: "Chủ Nhật 06/12 · 7 Điểm Trong Nhà (Phương án Mưa)",
+    rainBanner: "Phương án Mưa · 7 Điểm Trong Nhà",
+    rainTimelineSub: "09:30 – 21:00 · 7 điểm trú mưa 100% trong nhà · ~2g 15p di chuyển",
+    rainEndNode: "20:25 → 21:00 · Về lại 140161 (~35 phút từ ga ngầm Bayfront MRT)",
     layersBtn: "Bản đồ",
     layersTitle: "Chế độ bản đồ",
     showRoutes: "Hiện tuyến đường",
@@ -965,6 +973,10 @@ window.SG_UI = {
   id: {
     title: "Panduan Sehari Singapura",
     sub: "Minggu, 6 Des · 8 Destinasi Pilihan",
+    rainSub: "Minggu, 6 Des · 7 Destinasi Indoor (Opsi Hujan)",
+    rainBanner: "Opsi Hujan · 7 Stop Indoor",
+    rainTimelineSub: "09:30 – 21:00 · 7 destinasi 100% indoor · ~2j 15m perjalanan",
+    rainEndNode: "20:25 → 21:00 · Pulang ke 140161 (~35 mnt via stasiun bawah tanah Bayfront)",
     layersBtn: "Peta",
     layersTitle: "Gaya Peta",
     showRoutes: "Tampilkan Rute",
@@ -1022,6 +1034,10 @@ window.SG_UI = {
   zh: {
     title: "新加坡一日私享导览",
     sub: "12月6日 周日 · 8 站精选路线",
+    rainSub: "12月6日 周日 · 7 站全室内避雨路线（Plan B）",
+    rainBanner: "雨天 Plan B · 全室内路线",
+    rainTimelineSub: "09:30 – 21:00 · 7 站全室内/地铁直达 · 累计通行约 2 小时 15 分钟",
+    rainEndNode: "20:25 → 21:00 · 返程回 140161（从 Bayfront 站室内直乘地铁，约 35 分钟）",
     layersBtn: "图层",
     layersTitle: "切换底图",
     showRoutes: "显示路线轨迹",
