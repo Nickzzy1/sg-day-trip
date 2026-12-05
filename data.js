@@ -37,22 +37,19 @@ window.SG_MAP_STYLES = {
   },
   voyager: {
     version: 8,
-    name: "CARTO Voyager Retina",
+    name: "Singapore OneMap Night",
     sources: {
-      voyager: {
+      onemapNight: {
         type: "raster",
-        tiles: [
-          "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
-          "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
-          "https://c.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png"
-        ],
+        tiles: ["https://www.onemap.gov.sg/maps/tiles/Night/{z}/{x}/{y}.png"],
         tileSize: 256,
+        minzoom: 11,
         maxzoom: 19,
-        attribution: "© OpenStreetMap © CARTO"
+        attribution: "© Singapore Land Authority (OneMap)"
       }
     },
     layers: [
-      { id: "voyager-base", type: "raster", source: "voyager" }
+      { id: "onemap-night", type: "raster", source: "onemapNight" }
     ]
   },
   satellite: {
@@ -68,7 +65,7 @@ window.SG_MAP_STYLES = {
       },
       labels: {
         type: "raster",
-        tiles: ["https://a.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png"],
+        tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"],
         tileSize: 256,
         maxzoom: 19
       }
@@ -688,7 +685,7 @@ window.SG_UI = {
     markVisited: "Mark done",
     styleOneMap: "OneMap SG",
     style3D: "Satellite",
-    styleClean: "Street"
+    styleClean: "Night Map"
   },
   vi: {
     title: "Hành Trình 1 Ngày Singapore",
@@ -719,7 +716,7 @@ window.SG_UI = {
     markVisited: "Đánh dấu",
     styleOneMap: "OneMap SG",
     style3D: "Vệ tinh",
-    styleClean: "Đường phố"
+    styleClean: "Bản đồ đêm"
   },
   id: {
     title: "Rute 1 Hari Singapura",
@@ -750,7 +747,7 @@ window.SG_UI = {
     markVisited: "Tandai",
     styleOneMap: "OneMap SG",
     style3D: "Satelit",
-    styleClean: "Jalan"
+    styleClean: "Peta Malam"
   },
   zh: {
     title: "新加坡一日实景导览",
@@ -781,7 +778,7 @@ window.SG_UI = {
     markVisited: "打卡",
     styleOneMap: "新加坡官方图",
     style3D: "实景卫星",
-    styleClean: "精致街道"
+    styleClean: "暗夜官方图"
   }
 };
 
