@@ -67,6 +67,32 @@
       .hide-xs { display: none; }
     }
 
+    /* Compact Layers Popover under top-right HUD */
+    .layers-pop {
+      display: none; position: fixed; top: calc(50px + env(safe-area-inset-top)); right: 10px; z-index: 40;
+      width: 224px; background: rgba(255,255,255,0.97); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 14px; padding: 10px;
+      box-shadow: var(--shadow-lg);
+    }
+    @media (min-width: 960px) {
+      .layers-pop { top: 56px; right: 16px; }
+    }
+    .layers-pop.open { display: block; }
+    .lp-title { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; margin: 0 0 7px; }
+    .lp-styles { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .lp-style-btn {
+      width: 100%; text-align: left; border: 1px solid #e2e8f0; background: #f8fafc; color: var(--ink);
+      font-size: 12.5px; font-weight: 700; padding: 7px 10px; border-radius: 9px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .lp-style-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .lp-toggle {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-top: 8px; border-top: 1px solid #e2e8f0; font-size: 12px; font-weight: 700; color: var(--ink);
+      cursor: pointer;
+    }
+    .lp-hint { font-size: 11px; color: var(--muted); line-height: 1.4; margin: 6px 0 0; }
+
     /* Move MapLibre built-in controls nicely below top HUD */
     .maplibregl-ctrl-top-right { top: calc(52px + env(safe-area-inset-top)) !important; right: 10px !important; }
     @media (min-width: 960px) {
@@ -392,7 +418,7 @@
 <body>
   <div id="map"></div>
 
-  <!-- Top Floating Controls (Slim Single-Row, Unobstructive) -->
+  <!-- Top Floating Controls (Slim Single-Row, Collapsed Map Layers) -->
   <div class="hud-top">
     <div class="hud-pill" role="group" aria-label="Language">
       <button class="hud-btn active" data-lang="en">EN</button>
@@ -400,13 +426,26 @@
       <button class="hud-btn" data-lang="id">ID</button>
       <button class="hud-btn" data-lang="zh">中文</button>
     </div>
-    <div class="hud-pill" role="group" aria-label="Map style and controls">
-      <button class="hud-btn active" data-style="onemap" id="stOneMap">OneMap</button>
-      <button class="hud-btn" data-style="voyager" id="stClean">Night</button>
-      <button class="hud-btn" data-style="satellite" id="st3D">Sat</button>
-      <button class="hud-btn" id="rainBtn" title="Rain Plan B">🌧️<span class="hide-xs"> <span id="rainBtnText">Rain B</span></span></button>
-      <button class="hud-btn" id="tipsBtn" title="Singapore Tips">ℹ️<span class="hide-xs"> <span id="tipsBtnText">Tips</span></span></button>
+    <div class="hud-pill" role="group" aria-label="Map tools">
+      <button class="hud-btn" id="layersBtn" title="Map Style">🗺️<span class="hide-xs"> <span id="layersBtnText">Map</span></span> ▾</button>
+      <button class="hud-btn" id="rainBtn" title="Rain Plan B">🌧️<span class="hide-xs"> <span id="rainBtnText">Rain Plan B</span></span></button>
+      <button class="hud-btn" id="tipsBtn" title="Singapore Tips">ℹ️<span class="hide-xs"> <span id="tipsBtnText">SG Tips</span></span></button>
     </div>
+  </div>
+
+  <!-- Collapsed Map Style & Route Layers Popover -->
+  <div class="layers-pop" id="layersPop">
+    <div class="lp-title" id="lpTitle">Map Style</div>
+    <div class="lp-styles">
+      <button class="lp-style-btn active" data-style="onemap" id="stOneMap"><span>OneMap SG</span><span>✓</span></button>
+      <button class="lp-style-btn" data-style="voyager" id="stClean"><span>Night</span><span></span></button>
+      <button class="lp-style-btn" data-style="satellite" id="st3D"><span>Satellite</span><span></span></button>
+    </div>
+    <label class="lp-toggle">
+      <span id="lpShowRoutesText">Show Route Path</span>
+      <input type="checkbox" id="routeToggle" checked />
+    </label>
+    <p class="lp-hint" id="lpHint">Highlighted line = current stop's MRT/bus/walk leg</p>
   </div>
 
   <!-- Desktop Re-open Rail Button -->
@@ -499,7 +538,7 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="./data.js?v=5"></script>
+  <script src="./data.js?v=6"></script>
   <script>
     // Default language = English ("en")
     let lang = SG_STORAGE.get("sg_lang_v3", "en");
@@ -508,6 +547,7 @@
     let doneSet = new Set(JSON.parse(SG_STORAGE.get("sg_done_v3", "[]")));
     let activeStop = 1;
     let currentStyleKey = "onemap";
+    let showRoutes = true;
     let userCoords = null;
     let mobileExpanded = false;
     let mapOnlyMode = false;
@@ -593,65 +633,76 @@
     }
 
     function setupLayers() {
+      const vis = showRoutes ? "visible" : "none";
       if (map.getSource("sg-routes")) {
         map.getSource("sg-routes").setData(buildGeoJSON());
+        ["sg-routes-casing", "sg-routes-line", "sg-routes-walk"].forEach(id => {
+          if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", vis);
+        });
         return;
       }
       map.addSource("sg-routes", { type: "geojson", data: buildGeoJSON() });
 
+      // Subtle white halo ONLY on active leg (keeps map clean!)
       map.addLayer({
         id: "sg-routes-casing",
         type: "line",
         source: "sg-routes",
-        layout: { "line-join": "round", "line-cap": "round" },
+        layout: { "line-join": "round", "line-cap": "round", "visibility": vis },
         paint: {
           "line-color": "#ffffff",
-          "line-width": ["case", ["==", ["get", "active"], 1], 8.5, 5],
-          "line-opacity": 0.92
+          "line-width": ["case", ["==", ["get", "active"], 1], 8.5, 4],
+          "line-opacity": ["case", ["==", ["get", "active"], 1], 0.95, 0.5]
         }
       });
 
+      // Inactive legs = clean neutral slate; active leg = vivid MRT color
       map.addLayer({
         id: "sg-routes-line",
         type: "line",
         source: "sg-routes",
         filter: ["==", ["get", "dashed"], 0],
-        layout: { "line-join": "round", "line-cap": "round" },
+        layout: { "line-join": "round", "line-cap": "round", "visibility": vis },
         paint: {
-          "line-color": ["get", "color"],
-          "line-width": ["case", ["==", ["get", "active"], 1], 5, 3],
-          "line-opacity": ["case", ["==", ["get", "active"], 1], 1, 0.7]
+          "line-color": ["case", ["==", ["get", "active"], 1], ["get", "color"], "#64748b"],
+          "line-width": ["case", ["==", ["get", "active"], 1], 5, 2.2],
+          "line-opacity": ["case", ["==", ["get", "active"], 1], 0.98, 0.38]
         }
       });
 
+      // Walking segment dashed
       map.addLayer({
         id: "sg-routes-walk",
         type: "line",
         source: "sg-routes",
         filter: ["==", ["get", "dashed"], 1],
-        layout: { "line-join": "round", "line-cap": "round" },
+        layout: { "line-join": "round", "line-cap": "round", "visibility": vis },
         paint: {
-          "line-color": ["get", "color"],
-          "line-width": ["case", ["==", ["get", "active"], 1], 4.5, 3],
+          "line-color": ["case", ["==", ["get", "active"], 1], "#0f766e", "#64748b"],
+          "line-width": ["case", ["==", ["get", "active"], 1], 4.5, 2.2],
+          "line-opacity": ["case", ["==", ["get", "active"], 1], 0.98, 0.45],
           "line-dasharray": [2, 2]
         }
       });
     }
 
+    let startMarkerEl = null;
+    let exitMarkerEl = null;
+
     function createMarkers() {
       // Start Home pin
-      const startEl = document.createElement("div");
-      startEl.className = "pin-marker start-pin";
-      startEl.textContent = "🏠";
-      startEl.title = SG_START.label[lang];
-      new maplibregl.Marker({ element: startEl }).setLngLat(SG_START.coords).addTo(map);
+      startMarkerEl = document.createElement("div");
+      startMarkerEl.className = "pin-marker start-pin";
+      startMarkerEl.textContent = "🏠";
+      startMarkerEl.title = SG_START.label[lang];
+      new maplibregl.Marker({ element: startMarkerEl }).setLngLat(SG_START.coords).addTo(map);
 
       // Botanic Gardens Tanglin Gate south exit marker
-      const exitEl = document.createElement("div");
-      exitEl.className = "pin-marker exit-pin";
-      exitEl.textContent = "🌿";
-      exitEl.title = "Tanglin Gate South Exit (259569)";
-      new maplibregl.Marker({ element: exitEl }).setLngLat([103.8178, 1.3075]).addTo(map);
+      exitMarkerEl = document.createElement("div");
+      exitMarkerEl.className = "pin-marker exit-pin";
+      exitMarkerEl.textContent = "🌿";
+      exitMarkerEl.title = SG_EXTRA_UI[lang].exitPinTitle;
+      new maplibregl.Marker({ element: exitMarkerEl }).setLngLat([103.8178, 1.3075]).addTo(map);
 
       // 8 Stops
       SG_STOPS.forEach(s => {
@@ -759,7 +810,8 @@
       const distHtml = userCoords
         ? `<span class="dist-badge">📍 ${t.away(sgHaversineKm(userCoords.lat, userCoords.lon, s.coords[1], s.coords[0]))}</span>`
         : "";
-      const badgesHtml = s.badges.map(b => `<span class="badge" style="background:${b.color}">${b.label}</span>`).join("");
+      const locBadges = (SG_BADGES_I18N[s.num] && SG_BADGES_I18N[s.num][lang]) || s.badges.map(b => [b.label, b.color]);
+      const badgesHtml = locBadges.map(([label, color]) => `<span class="badge" style="background:${color}">${label}</span>`).join("");
       const extraBtn = s.extraWalkUrl
         ? `<a class="btn" href="${s.extraWalkUrl}" target="_blank" rel="noopener">🚶 ${t.walkBtn}</a>`
         : s.extraHomeUrl
@@ -868,14 +920,25 @@
 
     function renderAll() {
       const t = SG_UI[lang];
+      const ex = SG_EXTRA_UI[lang];
       document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
       document.body.classList.toggle("rain-mode", rainMode);
 
-      // Top HUD labels
+      // Top HUD & Layers Popover (100% localized!)
       document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
-      document.getElementById("stOneMap").textContent = t.styleOneMap;
-      document.getElementById("stClean").textContent = t.styleClean;
-      document.getElementById("st3D").textContent = t.style3D;
+      document.getElementById("layersBtnText").textContent = ex.layersBtn;
+      document.getElementById("lpTitle").textContent = ex.layersTitle;
+      document.getElementById("lpShowRoutesText").textContent = ex.showRoutes;
+      document.getElementById("lpHint").textContent = ex.routeHint;
+
+      const styleLabels = { stOneMap: t.styleOneMap, stClean: t.styleClean, st3D: t.style3D };
+      Object.entries(styleLabels).forEach(([id, label]) => {
+        const el = document.getElementById(id);
+        const isAct = el.dataset.style === currentStyleKey;
+        el.classList.toggle("active", isAct);
+        el.innerHTML = `<span>${label}</span><span>${isAct ? "✓" : ""}</span>`;
+      });
+
       document.getElementById("rainBtn").classList.toggle("rain-on", rainMode);
       document.getElementById("rainBtnText").textContent = rainMode ? t.rainOn : t.rainBtn;
       document.getElementById("tipsBtnText").textContent = t.tipsBtn;
@@ -884,9 +947,16 @@
       document.getElementById("railTitle").textContent = t.title;
       document.getElementById("railSub").textContent = t.sub;
       document.getElementById("railSunset").textContent = "🌅 " + t.sunsetIn(19 * 60 - sgGetSgtMinutes());
+      document.getElementById("closeRailBtn").textContent = "« " + ex.hideGuide;
+      document.getElementById("openRailText").textContent = ex.guideBtn;
       document.getElementById("dOverviewText").textContent = t.overviewBtn;
       document.getElementById("mOverviewText").textContent = t.overviewBtn;
+      document.getElementById("mMapOnlyText").textContent = mapOnlyMode ? ("📖 " + t.backStory) : ("⤢ " + ex.mapOnly);
       updateGpsButtons(!!userCoords);
+
+      // Pin tooltips
+      if (startMarkerEl) startMarkerEl.title = SG_START.label[lang];
+      if (exitMarkerEl) exitMarkerEl.title = ex.exitPinTitle;
 
       const doneCount = doneSet.size;
       document.getElementById("dProgText").textContent = doneCount === SG_STOPS.length ? t.allDone : `${doneCount} / ${SG_STOPS.length} ${t.visited}`;
@@ -897,6 +967,12 @@
 
       // Mobile sheet
       renderMobileSheet();
+
+      // Re-translate open popup if any
+      if (activePopup) {
+        const cur = SG_STOPS.find(x => x.num === activeStop);
+        if (cur) showStopPopup(cur);
+      }
 
       // Tips modal
       document.getElementById("tipsModalTitle").textContent = t.tipsTitle;
@@ -926,8 +1002,25 @@
       if (mapOnlyMode) setMobileExpanded(false);
       document.body.classList.toggle("map-only", mapOnlyMode);
       const t = SG_UI[lang];
-      document.getElementById("mMapOnlyText").textContent = mapOnlyMode ? ("📖 " + t.backStory) : ("⤢ " + t.exploreMap);
+      const ex = SG_EXTRA_UI[lang];
+      document.getElementById("mMapOnlyText").textContent = mapOnlyMode ? ("📖 " + t.backStory) : ("⤢ " + ex.mapOnly);
     }
+
+    // Layers popover toggle
+    const layersPop = document.getElementById("layersPop");
+    document.getElementById("layersBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      layersPop.classList.toggle("open");
+    });
+    document.addEventListener("click", (e) => {
+      if (!layersPop.contains(e.target) && e.target.id !== "layersBtn") {
+        layersPop.classList.remove("open");
+      }
+    });
+    document.getElementById("routeToggle").addEventListener("change", (e) => {
+      showRoutes = e.target.checked;
+      setupLayers();
+    });
 
     // Event bindings
     document.querySelectorAll("[data-lang]").forEach(btn => {
@@ -941,9 +1034,10 @@
     document.querySelectorAll("[data-style]").forEach(btn => {
       btn.addEventListener("click", () => {
         const key = btn.dataset.style;
+        layersPop.classList.remove("open");
         if (key === currentStyleKey) return;
         currentStyleKey = key;
-        document.querySelectorAll("[data-style]").forEach(b => b.classList.toggle("active", b.dataset.style === key));
+        renderAll();
         map.setStyle(SG_MAP_STYLES[key]);
       });
     });

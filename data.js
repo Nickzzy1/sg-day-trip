@@ -600,9 +600,7 @@ window.SG_STOPS = [
     routeCoords: [
       [103.813328, 1.254367], // Siloso
       [103.8180, 1.2520],     // Beach Station
-      [103.822667, 1.254201], // USS Globe
-      [103.822954, 1.264371], // Back to HarbourFront
-      [103.803511, 1.291589]  // Return to 140161
+      [103.822667, 1.254201]  // USS Globe
     ],
     photo: "./images/stop-8.jpg",
     photoFallback: "linear-gradient(135deg,#312e81,#1e1b4b)",
@@ -873,4 +871,99 @@ window.sgCopyText = async (text, btn) => {
     btn.classList.remove("copied");
     btn.textContent = orig;
   }, 1500);
+};
+
+
+window.SG_BADGES_I18N = {
+  1: {
+    en: [["EW Green","#009645"],["CC Yellow","#d97706"],["30 min","#475569"]],
+    vi: [["Tuyến Xanh EW","#009645"],["Tuyến Vàng CC","#d97706"],["30 phút","#475569"]],
+    id: [["Hijau EW","#009645"],["Kuning CC","#d97706"],["30 mnt","#475569"]],
+    zh: [["绿线 EW","#009645"],["黄线 CC","#d97706"],["约 30 分钟","#475569"]]
+  },
+  2: {
+    en: [["CC Yellow · 2 stops","#d97706"],["North → South Walk","#15803d"]],
+    vi: [["Tuyến Vàng CC · 2 trạm","#d97706"],["Đi bộ Bắc → Nam","#15803d"]],
+    id: [["Kuning CC · 2 stop","#d97706"],["Jalan Utara → Selatan","#15803d"]],
+    zh: [["黄线 CC · 2 站","#d97706"],["北进南出不走回头路","#15803d"]]
+  },
+  3: {
+    en: [["Bus 123 Direct","#0f766e"],["26 min","#475569"]],
+    vi: [["Xe buýt 123 thẳng","#0f766e"],["26 phút","#475569"]],
+    id: [["Bus 123 Langsung","#0f766e"],["26 mnt","#475569"]],
+    zh: [["123 路巴士直达","#0f766e"],["约 26 分钟","#475569"]]
+  },
+  4: {
+    en: [["DT Blue · 1 stop","#005ec4"],["18 min","#475569"],["⚠️ 14:00 Cart Cutoff","#dc2626"]],
+    vi: [["Tuyến Xanh DT · 1 trạm","#005ec4"],["18 phút","#475569"],["⚠️ Xe đẩy nghỉ 14:00","#dc2626"]],
+    id: [["Biru DT · 1 stop","#005ec4"],["18 mnt","#475569"],["⚠️ Kereta tutup 14:00","#dc2626"]],
+    zh: [["蓝线 DT · 1 站","#005ec4"],["约 18 分钟","#475569"],["⚠️ 推车 14:00 收车","#dc2626"]]
+  },
+  5: {
+    en: [["City Walk","#475569"],["Coffee + HDB + Art Deco","#9d5b25"]],
+    vi: [["Đi bộ dạo phố","#475569"],["Cà phê + HDB + Phố cổ","#9d5b25"]],
+    id: [["Jalan Santai","#475569"],["Kopi + HDB + Art Deco","#9d5b25"]],
+    zh: [["城市漫步","#475569"],["咖啡 + 组屋 + 老建筑","#9d5b25"]]
+  },
+  6: {
+    en: [["TE Brown · 1 stop","#9d5b25"],["NE Purple · 1 stop","#9900aa"],["26 min","#475569"]],
+    vi: [["Tuyến Nâu TE · 1 trạm","#9d5b25"],["Tuyến Tím NE · 1 trạm","#9900aa"],["26 phút","#475569"]],
+    id: [["Cokelat TE · 1 stop","#9d5b25"],["Ungu NE · 1 stop","#9900aa"],["26 mnt","#475569"]],
+    zh: [["棕线 TE · 1 站","#9d5b25"],["紫线 NE · 1 站","#9900aa"],["约 26 分钟","#475569"]]
+  },
+  7: {
+    en: [["Sentosa Express","#ea580c"],["Free Beach Shuttle","#0284c7"],["🌅 Sunset ~19:00","#d97706"]],
+    vi: [["Tàu Sentosa Express","#ea580c"],["Xe bãi biển miễn phí","#0284c7"],["🌅 Hoàng hôn ~19:00","#d97706"]],
+    id: [["Sentosa Express","#ea580c"],["Shuttle Pantai Gratis","#0284c7"],["🌅 Sunset ~19:00","#d97706"]],
+    zh: [["圣淘沙捷运","#ea580c"],["免费海滩接驳车","#0284c7"],["🌅 日落约 19:00","#d97706"]]
+  },
+  8: {
+    en: [["Free Plaza Photo","#6366f1"],["Return ~45m","#475569"]],
+    vi: [["Quảng trường miễn phí","#6366f1"],["Về nhà ~45p","#475569"]],
+    id: [["Plaza Gratis","#6366f1"],["Pulang ~45 mnt","#475569"]],
+    zh: [["外广场免费打卡","#6366f1"],["返程约 45 分钟","#475569"]]
+  }
+};
+
+window.SG_EXTRA_UI = {
+  en: {
+    layersBtn: "Map",
+    layersTitle: "Map Style",
+    showRoutes: "Show Route Path",
+    routeHint: "Highlighted line = current stop's MRT/bus/walk leg",
+    mapOnly: "Map Only",
+    guideBtn: "Guide",
+    hideGuide: "Map",
+    exitPinTitle: "Tanglin Gate South Exit (259569)"
+  },
+  vi: {
+    layersBtn: "Bản đồ",
+    layersTitle: "Chế độ bản đồ",
+    showRoutes: "Hiện tuyến đường",
+    routeHint: "Đường tô đậm = chặng MRT/xe buýt/đi bộ tới điểm đang chọn",
+    mapOnly: "Chỉ bản đồ",
+    guideBtn: "Lịch trình",
+    hideGuide: "Bản đồ",
+    exitPinTitle: "Cổng Nam Tanglin Gate (259569)"
+  },
+  id: {
+    layersBtn: "Peta",
+    layersTitle: "Tampilan Peta",
+    showRoutes: "Tampilkan Rute",
+    routeHint: "Garis terang = rute MRT/bus/jalan menuju stop aktif",
+    mapOnly: "Peta Saja",
+    guideBtn: "Panduan",
+    hideGuide: "Peta",
+    exitPinTitle: "Pintu Selatan Tanglin Gate (259569)"
+  },
+  zh: {
+    layersBtn: "图层",
+    layersTitle: "切换底图",
+    showRoutes: "显示路线轨迹",
+    routeHint: "高亮彩线 = 当前这一站的地铁/公交/步行段（按新加坡地铁线路配色）",
+    mapOnly: "全屏看图",
+    guideBtn: "行程",
+    hideGuide: "看地图",
+    exitPinTitle: "植物园南门出口 Tanglin Gate (259569)"
+  }
 };
