@@ -95,25 +95,22 @@
 
     /* Native-style Circular GPS Crosshair Icon Button (Bottom-Right of Map) */
     .gps-icon-fab {
-      position: fixed; right: 12px; bottom: calc(204px + env(safe-area-inset-bottom)); z-index: 29;
-      width: 42px; height: 42px; border-radius: 50%;
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
       border: 1px solid rgba(15,23,42,0.12); background: rgba(255,255,255,0.96);
       backdrop-filter: blur(10px); color: #334155;
       box-shadow: 0 4px 14px rgba(15,23,42,0.18);
       display: flex; align-items: center; justify-content: center;
-      cursor: pointer; transition: background 0.18s, color 0.18s, transform 0.15s, bottom 0.25s ease;
+      cursor: pointer; transition: background 0.18s, color 0.18s, transform 0.15s;
+      pointer-events: auto;
     }
     .gps-icon-fab:active { transform: scale(0.94); }
     .gps-icon-fab.gps-on {
       background: #2563eb; color: #fff; border-color: #1d4ed8;
       box-shadow: 0 0 0 5px rgba(37,99,235,0.22), 0 4px 14px rgba(15,23,42,0.2);
     }
-    body.map-only .gps-icon-fab { bottom: calc(64px + env(safe-area-inset-bottom)); }
-    body.sheet-expanded .gps-icon-fab { opacity: 0; pointer-events: none; }
+    #gpsFabDesktop { display: none; }
     @media (min-width: 960px) {
-      .gps-icon-fab { right: 16px; bottom: 42px; }
-      body.map-only .gps-icon-fab { bottom: 42px; }
-      body.sheet-expanded .gps-icon-fab { opacity: 1; pointer-events: auto; }
+      #gpsFabDesktop { display: flex; position: fixed; right: 16px; bottom: 42px; z-index: 29; }
     }
 
     /* Move MapLibre built-in controls nicely below top HUD */
@@ -604,8 +601,8 @@
     <div class="rail-list" id="railList"></div>
   </aside>
 
-  <!-- Native-style Circular GPS Crosshair Icon Button (Bottom-Right) -->
-  <button class="gps-icon-fab" id="gpsFab" aria-label="Locate Me" title="Locate Me">
+  <!-- Desktop Circular GPS Crosshair Icon Button (Bottom-Right) -->
+  <button class="gps-icon-fab" id="gpsFabDesktop" aria-label="Locate Me" title="Locate Me">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="3.5"></circle>
       <circle cx="12" cy="12" r="7.5"></circle>
@@ -618,12 +615,22 @@
 
   <!-- Mobile Bottom Unobstructed Peek Card + Expandable Drawer -->
   <div class="mobile-dock-wrap" id="mobileDockWrap">
-    <div class="mobile-map-tools" style="padding-right:52px;">
+    <div class="mobile-map-tools">
       <div class="m-tool-group">
         <button class="m-fab" id="mTimelineBtn">📅 <span id="mTimelineText">Timeline</span></button>
         <button class="m-fab" id="mOverviewBtn">🗺️ <span id="mOverviewText">Overview</span></button>
         <button class="m-fab dark" id="mMapOnlyBtn"><span id="mMapOnlyText">⤢ Map Only</span></button>
       </div>
+      <button class="gps-icon-fab" id="gpsFab" aria-label="Locate Me" title="Locate Me">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3.5"></circle>
+          <circle cx="12" cy="12" r="7.5"></circle>
+          <line x1="12" y1="2" x2="12" y2="4.5"></line>
+          <line x1="12" y1="19.5" x2="12" y2="22"></line>
+          <line x1="2" y1="12" x2="4.5" y2="12"></line>
+          <line x1="19.5" y1="12" x2="22" y2="12"></line>
+        </svg>
+      </button>
     </div>
 
     <section class="mobile-sheet" id="mobileSheet">
@@ -763,12 +770,14 @@
     function updateGpsButtons(on, denied = false) {
       const t = SG_UI[lang];
       const txt = on ? t.gpsActive : (denied ? t.gpsDenied : t.gpsBtn);
-      const fab = document.getElementById("gpsFab");
-      if (fab) {
-        fab.classList.toggle("gps-on", on);
-        fab.title = txt;
-        fab.setAttribute("aria-label", txt);
-      }
+      ["gpsFab", "gpsFabDesktop"].forEach(id => {
+        const fab = document.getElementById(id);
+        if (fab) {
+          fab.classList.toggle("gps-on", on);
+          fab.title = txt;
+          fab.setAttribute("aria-label", txt);
+        }
+      });
     }
 
     const markers = {};
@@ -1292,8 +1301,11 @@
       renderAll();
     });
 
-    // Native circular GPS icon button
-    document.getElementById("gpsFab").addEventListener("click", () => geolocate.trigger());
+    // Native circular GPS icon buttons (mobile + desktop)
+    ["gpsFab", "gpsFabDesktop"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", () => geolocate.trigger());
+    });
 
     // Overview buttons
     ["dOverviewBtn", "mOverviewBtn"].forEach(id => {
