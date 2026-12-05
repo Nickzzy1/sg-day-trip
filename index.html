@@ -934,7 +934,7 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="./data.js?v=12"></script>
+  <script src="./data.js?v=13"></script>
   <script src="./rain-data.js?v=1"></script>
   <script>
     // Uniform monochrome inline SVG icon system (zero emoji icon soup)
@@ -1139,22 +1139,7 @@
     function createMarkers() {
       clearAllMarkers();
 
-      // Start Departure Pin (140161 Queenstown)
-      startMarkerEl = document.createElement("div");
-      startMarkerEl.className = "pin-marker start-pin";
-      startMarkerEl.innerHTML = ICONS.flag;
-      startMarkerEl.title = SG_START.label[lang];
-      startMarkerEl.addEventListener("click", (e) => {
-        e.stopPropagation();
-        if (activePopup) activePopup.remove();
-        activePopup = new maplibregl.Popup({ offset: 14, closeButton: true })
-          .setLngLat(SG_START.coords)
-          .setHTML(`<div class="pop-meta">09:30</div><div class="pop-title">${SG_START.label[lang]}</div>`)
-          .addTo(map);
-      });
-      extraMarkers.push(new maplibregl.Marker({ element: startMarkerEl }).setLngLat(SG_START.coords).addTo(map));
-
-      // Personal Reference Anchors: Home (Emerald Park 169588) & Company (Grab HQ one-north 138498)
+      // Reference Anchors: Guests' Home/Start (140161 Queenstown) & Company (Grab HQ one-north 138498)
       (window.SG_ANCHORS || []).forEach(anchor => {
         const el = document.createElement("div");
         el.className = `anchor-pin ${anchor.kind}`;

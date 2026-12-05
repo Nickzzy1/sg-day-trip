@@ -113,21 +113,21 @@ window.SG_ANCHORS = [
   {
     id: "home",
     kind: "home",
-    postal: "169588",
-    coords: [103.830071, 1.289610],
-    destQuery: "Emerald Park Singapore 169588",
-    chip: { en: "Home", vi: "Nhà", id: "Rumah", zh: "住处" },
+    postal: "140161",
+    coords: [103.803511, 1.291589],
+    destQuery: "Singapore 140161",
+    chip: { en: "Home", vi: "Nhà nghỉ", id: "Penginapan", zh: "住处" },
     title: {
-      en: "Home · Emerald Park",
-      vi: "Chỗ ở · Emerald Park",
-      id: "Tempat Tinggal · Emerald Park",
-      zh: "住处 · Emerald Park"
+      en: "Your Stay · Queenstown",
+      vi: "Chỗ ở · Queenstown",
+      id: "Tempat Menginap · Queenstown",
+      zh: "住处 · 女皇镇"
     },
     meta: {
-      en: "SG 169588 · Indus Road",
-      vi: "SG 169588 · Indus Road",
-      id: "SG 169588 · Indus Road",
-      zh: "SG 169588 · Indus Road"
+      en: "SG 140161 · Start 09:30 & Return",
+      vi: "SG 140161 · Xuất phát 09:30 & Về",
+      id: "SG 140161 · Mulai 09:30 & Pulang",
+      zh: "SG 140161 · 09:30 出发 & 返程终点"
     }
   },
   {
