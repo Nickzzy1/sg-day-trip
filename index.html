@@ -95,6 +95,41 @@
       .hide-xs { display: none; }
     }
 
+    /* Compact Top-Left Language Trigger (Globe + Current Lang + Chevron) */
+    .lang-fab {
+      pointer-events: auto;
+      height: 38px; padding: 0 11px 0 10px; border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px);
+      color: var(--ink); box-shadow: var(--shadow-float);
+      font-family: inherit; font-size: 12px; font-weight: 600; letter-spacing: 0.01em;
+      display: inline-flex; align-items: center; gap: 6px;
+      cursor: pointer; transition: background 0.15s, border-color 0.15s;
+    }
+    .lang-fab:hover { background: var(--stone); }
+    .lang-fab .chev { color: var(--muted); transition: transform 0.18s ease; }
+    .lang-fab[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+    .lang-pop {
+      display: none; position: fixed; top: calc(56px + env(safe-area-inset-top)); left: 12px; z-index: 40;
+      width: 184px; background: rgba(255,255,255,0.98); backdrop-filter: blur(16px);
+      border: 1px solid var(--line-strong); border-radius: 13px; padding: 6px;
+      box-shadow: var(--shadow-card);
+    }
+    @media (min-width: 960px) {
+      .lang-pop { top: 62px; left: 428px; transition: left 0.28s cubic-bezier(.22,1,.36,1); }
+      body.sidebar-collapsed .lang-pop { left: 18px; }
+    }
+    .lang-pop.open { display: flex; flex-direction: column; gap: 2px; }
+    .lang-opt {
+      width: 100%; border: 1px solid transparent; background: transparent; color: var(--ink);
+      font-family: inherit; font-size: 13px; font-weight: 500;
+      padding: 8px 10px; border-radius: 8px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .lang-opt:hover { background: var(--stone); }
+    .lang-opt.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; border-color: rgba(27,77,62,0.2); }
+
     /* Single Collapsed Top-Right Menu Button */
     .menu-fab {
       pointer-events: auto; position: relative;
@@ -641,18 +676,25 @@
 <body>
   <div id="map"></div>
 
-  <!-- Top Floating Controls -->
+  <!-- Top Floating Controls: Minimal Globe Language Trigger + Single Menu Button -->
   <div class="hud-top">
-    <div class="hud-pill" role="group" aria-label="Language">
-      <button class="hud-btn active" data-lang="en">EN</button>
-      <button class="hud-btn" data-lang="vi">VI</button>
-      <button class="hud-btn" data-lang="id">ID</button>
-      <button class="hud-btn" data-lang="zh">中文</button>
-    </div>
+    <button class="lang-fab" id="langTrigger" aria-haspopup="menu" aria-expanded="false" aria-label="Switch language" title="Switch language">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span id="langCurrentLabel">EN</span>
+      <svg class="ico-sm chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
     <button class="menu-fab" id="layersBtn" aria-label="Menu" title="Menu">
       <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
       <span class="menu-dot"></span>
     </button>
+  </div>
+
+  <!-- Collapsed Language Popover -->
+  <div class="lang-pop" id="langPop" role="menu" aria-label="Language">
+    <button class="lang-opt active" data-lang="en" role="menuitem"><span>English</span><span class="lang-chk"></span></button>
+    <button class="lang-opt" data-lang="vi" role="menuitem"><span>Tiếng Việt</span><span class="lang-chk"></span></button>
+    <button class="lang-opt" data-lang="id" role="menuitem"><span>Bahasa Indonesia</span><span class="lang-chk"></span></button>
+    <button class="lang-opt" data-lang="zh" role="menuitem"><span>中文</span><span class="lang-chk"></span></button>
   </div>
 
   <!-- Unified Collapsed Menu Popover (Rain Plan B + Map Style + Route Toggle + Essentials) -->
@@ -1324,7 +1366,14 @@
       document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
       document.body.classList.toggle("rain-mode", rainMode);
 
-      document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      const langCodes = { en: "EN", vi: "VI", id: "ID", zh: "中文" };
+      document.getElementById("langCurrentLabel").textContent = langCodes[lang] || "EN";
+      document.querySelectorAll("[data-lang]").forEach(b => {
+        const isAct = b.dataset.lang === lang;
+        b.classList.toggle("active", isAct);
+        const chk = b.querySelector(".lang-chk");
+        if (chk) chk.innerHTML = isAct ? ICONS.check : "";
+      });
       document.getElementById("lpTitle").textContent = t.layersTitle;
       document.getElementById("lpShowRoutesText").textContent = t.showRoutes;
       document.getElementById("lpHint").textContent = t.routeHint;
@@ -1431,15 +1480,38 @@
       document.getElementById("mMapOnlyText").textContent = mapOnlyMode ? t.backGuide : t.mapOnly;
     }
 
-    // Layers Popover
+    // Collapsed Language Popover + Layers Popover
+    const langPop = document.getElementById("langPop");
+    const langTrigger = document.getElementById("langTrigger");
     const layersPop = document.getElementById("layersPop");
+
+    function closePopovers() {
+      langPop.classList.remove("open");
+      langTrigger.setAttribute("aria-expanded", "false");
+      layersPop.classList.remove("open");
+    }
+
+    langTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !langPop.classList.contains("open");
+      closePopovers();
+      if (willOpen) {
+        langPop.classList.add("open");
+        langTrigger.setAttribute("aria-expanded", "true");
+      }
+    });
+
     document.getElementById("layersBtn").addEventListener("click", (e) => {
       e.stopPropagation();
-      layersPop.classList.toggle("open");
+      const willOpen = !layersPop.classList.contains("open");
+      closePopovers();
+      if (willOpen) layersPop.classList.add("open");
     });
+
     document.addEventListener("click", (e) => {
-      if (!layersPop.contains(e.target) && !e.target.closest("#layersBtn")) {
-        layersPop.classList.remove("open");
+      if (!layersPop.contains(e.target) && !e.target.closest("#layersBtn") &&
+          !langPop.contains(e.target) && !e.target.closest("#langTrigger")) {
+        closePopovers();
       }
     });
     document.getElementById("routeToggle").addEventListener("change", (e) => {
@@ -1451,6 +1523,7 @@
       btn.addEventListener("click", () => {
         lang = btn.dataset.lang;
         SG_STORAGE.set("sg_lang_v4", lang);
+        closePopovers();
         renderAll();
       });
     });
@@ -1565,7 +1638,7 @@
       if (e.key !== "Escape") return;
       if (document.getElementById("timelineModal").classList.contains("open")) closeModal("timelineModal");
       else if (document.getElementById("tipsModal").classList.contains("open")) closeModal("tipsModal");
-      else if (layersPop.classList.contains("open")) layersPop.classList.remove("open");
+      else if (layersPop.classList.contains("open") || langPop.classList.contains("open")) closePopovers();
       else if (mobileExpanded) setMobileExpanded(false);
     });
 
