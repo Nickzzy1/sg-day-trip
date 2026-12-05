@@ -1,5 +1,5 @@
-// Shared data for Singapore Day Trip Guide (2026-12-06)
-// Verified real coordinates (Singapore) + official MRT colors + 4 languages (en, vi, id, zh)
+// Singapore One-Day Private Guide (2026-12-06)
+// Verified coordinates, official Singapore OneMap + Satellite basemaps, 4-language VIP editorial copy
 
 window.SG_STORAGE = {
   get(key, fallback) {
@@ -31,9 +31,7 @@ window.SG_MAP_STYLES = {
         attribution: "© Singapore Land Authority (OneMap)"
       }
     },
-    layers: [
-      { id: "onemap-base", type: "raster", source: "onemap" }
-    ]
+    layers: [{ id: "onemap-base", type: "raster", source: "onemap" }]
   },
   voyager: {
     version: 8,
@@ -48,9 +46,7 @@ window.SG_MAP_STYLES = {
         attribution: "© Singapore Land Authority (OneMap)"
       }
     },
-    layers: [
-      { id: "onemap-night", type: "raster", source: "onemapNight" }
-    ]
+    layers: [{ id: "onemap-night", type: "raster", source: "onemapNight" }]
   },
   satellite: {
     version: 8,
@@ -91,7 +87,6 @@ window.SG_START = {
 window.SG_STOPS = [
   {
     num: 1,
-    act: 1,
     time: "09:30 – 10:35",
     startMin: 570,
     endMin: 635,
@@ -99,70 +94,91 @@ window.SG_STOPS = [
     originPostal: "140161",
     destQuery: "Ya Kun Kaya Toast One Holland Village Singapore 275748",
     mode: "transit",
+    transitType: "mrt",
     coords: [103.794207, 1.311065],
-    camera: { center: [103.794207, 1.311065], zoom: 16.0, pitch: 48, bearing: -15 },
-    legColor: "#009645",
+    camera: { center: [103.794207, 1.311065], zoom: 16.0, pitch: 26, bearing: -10 },
+    legColor: "#1B4D3E",
     legDashed: false,
     routeCoords: [
       [103.803511, 1.291589],
-      [103.8060, 1.2945],   // Queenstown MRT (EW19)
-      [103.7902, 1.3072],   // Buona Vista MRT (EW21/CC22)
-      [103.7962, 1.3122],   // Holland Village MRT (CC21)
+      [103.8060, 1.2945],
+      [103.7902, 1.3072],
+      [103.7962, 1.3122],
       [103.794207, 1.311065]
     ],
     photo: "./images/stop-1.jpg",
-    photoFallback: "linear-gradient(135deg,#0f766e,#1e3a5f)",
-    badges: [
-      { label: "EW Green", color: "#009645" },
-      { label: "CC Yellow", color: "#d97706" },
-      { label: "30 min", color: "#475569" }
-    ],
+    photoFallback: "linear-gradient(135deg,#24342e,#14181f)",
+    timing: {
+      en: { commute: "30 min transit", stay: "35 min stay", leg: "Walk 11m · EW Green → CC Yellow · 30 min" },
+      vi: { commute: "30p di chuyển", stay: "35p ăn sáng", leg: "Đi bộ 11p · MRT EW → CC · 30 phút" },
+      id: { commute: "30 mnt perjalanan", stay: "35 mnt sarapan", leg: "Jalan 11m · MRT EW → CC · 30 mnt" },
+      zh: { commute: "通勤 30 分钟", stay: "停留 35 分钟", leg: "步行 11 分 · 绿线 EW 换黄线 CC · 30 分钟" }
+    },
     i18n: {
       en: {
         short: "Ya Kun Breakfast",
-        name: "Ya Kun Kaya Toast @ One Holland Village",
-        vibe: "Crisp kaya toast, soft-boiled eggs & kopi in an airy open-air mall.",
-        transit: "Walk 11m to Queenstown MRT → EW Green 1 stop to Buona Vista → CC Yellow 1 stop to Holland Village → walk 3m (26m + 4m buffer).",
-        why: "Arrive ~10:00 for Singapore's classic breakfast in cool AC. Reserve 35 min to eat and ease into Sunday.",
-        tip: "Order Set A (Kaya Butter Toast + soft-boiled eggs). Want less sweet coffee? Say 'Kopi Siu Dai' or 'Kopi C Kosong'.",
+        name: "Ya Kun Kaya Toast · One Holland Village",
+        subtitle: "Singapore's 1944 morning ritual in a sunlit neighbourhood courtyard",
+        why: "Every Singaporean morning starts with kaya toast and sock-brewed kopi. Hosting it at One Holland Village—a breezy, design-led open courtyard mall—gives guests the authentic 1944 Ya Kun flavour in calm air-conditioned comfort, just two stops from the Botanic Gardens.",
+        highlights: [
+          "Order Set A: paper-thin charcoal-toasted bread layered with fragrant pandan-coconut kaya and cold salted butter.",
+          "Try the local pairing: crack two soft-boiled eggs, season with dark soy sauce and white pepper, and dip the toast.",
+          "Customise your coffee like a local—ask for Kopi Siu Dai (less sweet) or Kopi C Kosong (evaporated milk, no sugar)."
+        ],
+        transit: "Walk 11 min from 140161 to Queenstown MRT → EW Green Line (1 stop) to Buona Vista → CC Yellow Line (1 stop) to Holland Village → 3 min walk.",
+        note: "Arrive around 10:00 to skip the earliest rush and take a relaxed 35 minutes before heading into the gardens.",
         warn: false,
-        rain: "One Holland Village is semi-sheltered with plenty of indoor cafes—stay dry here an extra 15 min if it pours."
+        rain: "One Holland Village is semi-sheltered with indoor seating throughout—stay dry over a second kopi for 15 minutes if a morning shower passes."
       },
       vi: {
         short: "Bữa sáng Ya Kun",
-        name: "Ya Kun Kaya Toast @ One Holland Village",
-        vibe: "Bánh mì nướng bơ mứt dừa kaya, trứng lòng đào & kopi chuẩn vị Singapore.",
-        transit: "Đi bộ 11p ra ga Queenstown → tuyến Xanh lá EW 1 trạm tới Buona Vista → đổi tuyến Vàng CC 1 trạm tới Holland Village → đi bộ 3p (~30p).",
-        why: "Đến khoảng 10:00 ăn sáng trong khu thương mại mát mẻ, dành 35 phút nạp năng lượng nhẹ nhàng.",
-        tip: "Gọi Set A (Kaya Butter Toast + trứng lòng đào). Uống ít ngọt: nói 'Kopi Siu Dai'; không đường: 'Kopi C Kosong'.",
+        name: "Ya Kun Kaya Toast · One Holland Village",
+        subtitle: "Nghi thức bữa sáng chuẩn Singapore từ năm 1944 giữa khu phố hiện đại",
+        why: "Bữa sáng đậm chất Singapore nhất luôn bắt đầu bằng bánh mì nướng kaya và cà phê kopi phin vải. Chọn chi nhánh One Holland Village—khu phức hợp mở thoáng đãng, có điều hòa mát mẻ—giúp cả đoàn thưởng thức hương vị truyền thống thật thư thả trước khi đi bộ vào Vườn Bách Thảo.",
+        highlights: [
+          "Gọi Set A kinh điển: bánh mì nướng giòn mỏng kẹp mứt dừa lá dứa kaya và lát bơ lạnh tan nhẹ.",
+          "Ăn đúng điệu bản địa: thêm chút xì dầu đặc và tiêu trắng vào trứng lòng đào rồi chấm bánh mì.",
+          "Gọi cà phê chuẩn vị: Kopi Siu Dai (ít đường) hoặc Kopi C Kosong (sữa tươi không đường)."
+        ],
+        transit: "Đi bộ 11 phút từ 140161 tới ga Queenstown → tuyến Xanh EW (1 trạm) tới Buona Vista → đổi tuyến Vàng CC (1 trạm) tới Holland Village → đi bộ 3 phút.",
+        note: "Đến khoảng 10:00 sẽ tránh cao điểm sáng sớm, dành 35 phút ăn nhẹ thoải mái.",
         warn: false,
-        rain: "One Holland Village có mái che và nhiều quán cà phê trong nhà—trời mưa cứ ngồi thêm 15 phút."
+        rain: "One Holland Village có mái che và nhiều quán cà phê trong nhà—nếu mưa có thể nán lại thêm 15 phút."
       },
       id: {
         short: "Sarapan Ya Kun",
-        name: "Ya Kun Kaya Toast @ One Holland Village",
-        vibe: "Kaya toast renyah, telur setengah matang & kopi lokal di mal modern ber-AC.",
-        transit: "Jalan 11 mnt ke MRT Queenstown → Jalur Hijau EW 1 stop ke Buona Vista → pindah Jalur Kuning CC 1 stop ke Holland Village → jalan 3 mnt (~30 mnt).",
-        why: "Tiba ~10:00 untuk sarapan klasik Singapura dengan nyaman. Alokasi 35 menit santai.",
-        tip: "Pesan Set A (Kaya Butter Toast + telur setengah matang). Kurang manis: 'Kopi Siu Dai'; tanpa gula: 'Kopi C Kosong'.",
+        name: "Ya Kun Kaya Toast · One Holland Village",
+        subtitle: "Ritual sarapan klasik Singapura sejak 1944 di ruang terbuka modern",
+        why: "Pagi khas Singapura selalu dimulai dengan kaya toast dan kopi tradisional. Memilih lokasi One Holland Village—mal terbuka modern yang teduh dan ber-AC—memberi cita rasa autentik Ya Kun dengan suasana nyaman sebelum melangkah ke Botanic Gardens.",
+        highlights: [
+          "Pesan Set A: roti panggang renyah tipis berisi selai kaya pandan dan potongan mentega dingin.",
+          "Cara makan lokal: bumbui telur setengah matang dengan kecap manis pekat dan lada putih, lalu celupkan roti.",
+          "Pesan kopi sesuai selera: Kopi Siu Dai (kurang manis) atau Kopi C Kosong (susu evaporasi tanpa gula)."
+        ],
+        transit: "Jalan 11 mnt dari 140161 ke MRT Queenstown → Jalur Hijau EW (1 stop) ke Buona Vista → Jalur Kuning CC (1 stop) ke Holland Village → jalan 3 mnt.",
+        note: "Tiba sekitar 10:00 untuk suasana lebih santai, luangkan 35 menit sebelum mulai tur.",
         warn: false,
-        rain: "One Holland Village punya area teduh & kafe ber-AC—aman tunggu hujan reda 15 menit."
+        rain: "One Holland Village memiliki koridor beratap dan kafe ber-AC—nyaman menunggu 15 menit bila turun hujan."
       },
       zh: {
         short: "亚坤早餐",
-        name: "亚坤咖椰吐司 @ One Holland Village",
-        vibe: "新商场吹冷气，吃国民咖椰黄油吐司、半熟蛋配南洋咖啡。",
-        transit: "140161 步行 11 分钟至 Queenstown 站 → 绿线 EW 1 站到 Buona Vista 换黄线 CC 1 站至 Holland Village → 步行 3 分钟（约 26 分钟 + 4 分钟缓冲）。",
-        why: "约 10:00 抵达，吹冷气悠闲吃顿新加坡经典早餐，预留 35 分钟开启周日行程。",
-        tip: "推荐点 Set A（咖椰黄油吐司+半熟蛋）。少糖咖啡点 Kopi Siu Dai，无糖加淡奶点 Kopi C Kosong。",
+        name: "亚坤咖椰吐司 · One Holland Village",
+        subtitle: "始于 1944 年的新加坡晨间仪式，在舒适的新地标开启一天",
+        why: "最地道的新加坡早晨，一定从一份咖椰吐司和南洋咖啡开始。特意选在荷兰村新落成的 One Holland Village，既有 1944 年老字号的正宗风味，又有清爽冷气与开阔庭院环境，离下一站植物园仅两站地铁，从容不赶场。",
+        highlights: [
+          "必点 Set A：薄脆炭烤吐司夹斑兰椰香咖椰酱与冰黄油，冷热交融。",
+          "本地吃法：两颗半熟蛋淋黑酱油撒白胡椒，直接用吐司蘸着吃。",
+          "咖啡口令：少糖点 Kopi Siu Dai，无糖加淡奶点 Kopi C Kosong。"
+        ],
+        transit: "从 140161 步行 11 分钟至 Queenstown 站 → 绿线 EW 1 站到 Buona Vista → 换黄线 CC 1 站至 Holland Village → 步行 3 分钟。",
+        note: "约 10:00 抵达正好避开早高峰，预留 35 分钟悠闲用完早餐。",
         warn: false,
-        rain: "One Holland Village 有大面积遮雨连廊和室内咖啡馆，阵雨可多坐 15 分钟再出发。"
+        rain: "One Holland Village 有连廊遮雨与室内咖啡馆，遇阵雨可多坐 15 分钟。"
       }
     }
   },
   {
     num: 2,
-    act: 1,
     time: "10:35 – 12:15",
     startMin: 635,
     endMin: 735,
@@ -171,70 +187,92 @@ window.SG_STOPS = [
     destQuery: "Bukit Timah Gate Singapore Botanic Gardens 257499",
     extraWalkUrl: "https://www.google.com/maps/dir/?api=1&origin=Singapore+257499&destination=Tanglin+Gate+Singapore+Botanic+Gardens+259569&travelmode=walking",
     mode: "transit",
+    transitType: "mrt",
     coords: [103.814853, 1.322530],
-    camera: { center: [103.8162, 1.3145], zoom: 14.8, pitch: 40, bearing: 10 },
-    legColor: "#d97706",
+    camera: { center: [103.8162, 1.3145], zoom: 14.8, pitch: 24, bearing: 6 },
+    legColor: "#1B4D3E",
     legDashed: false,
     routeCoords: [
       [103.794207, 1.311065],
-      [103.8068, 1.3201],   // Farrer Rd
-      [103.814853, 1.322530], // North Gate
-      [103.8162, 1.3155],   // Rainforest / Eco Lake
-      [103.8165, 1.3115],   // Symphony Lake
-      [103.8178, 1.3075]    // Tanglin Gate (South)
+      [103.8068, 1.3201],
+      [103.814853, 1.322530],
+      [103.8162, 1.3155],
+      [103.8165, 1.3115],
+      [103.8178, 1.3075]
     ],
     photo: "./images/stop-2.jpg",
-    photoFallback: "linear-gradient(135deg,#15803d,#064e3b)",
-    badges: [
-      { label: "CC Yellow · 2 stops", color: "#d97706" },
-      { label: "North → South Walk", color: "#15803d" }
-    ],
+    photoFallback: "linear-gradient(135deg,#1b4d3e,#0f2920)",
+    timing: {
+      en: { commute: "10 min transit", stay: "90 min walk", leg: "CC Yellow Line · 2 stops · 10 min" },
+      vi: { commute: "10p tàu MRT", stay: "90p tản bộ", leg: "Tuyến Vàng CC · 2 trạm · 10 phút" },
+      id: { commute: "10 mnt MRT", stay: "90 mnt jalan", leg: "Jalur Kuning CC · 2 stop · 10 mnt" },
+      zh: { commute: "通勤 10 分钟", stay: "穿园 90 分钟", leg: "黄线 CC 2 站直达北门 · 10 分钟" }
+    },
     i18n: {
       en: {
         short: "Botanic Gardens",
-        name: "Singapore Botanic Gardens (North → South)",
-        vibe: "UNESCO tropical garden walk—Eco Lake, Rainforest boardwalk & Swan Lake, zero backtracking.",
-        transit: "Holland Village MRT → CC Yellow 2 stops to Botanic Gardens MRT (Bukit Timah Gate, 10m). Walk south 90m to exit Tanglin Gate (259569) at 12:15.",
-        why: "One-way shaded stroll through Singapore's UNESCO World Heritage garden before midday heat peaks.",
-        tip: "Free admission (National Orchid Garden inside is optional). Bring umbrella, water & bug spray.",
+        name: "Singapore Botanic Gardens",
+        subtitle: "UNESCO World Heritage rainforest traverse, north to south",
+        why: "Founded in 1859—older than modern Singapore itself—this is the country's only UNESCO World Heritage site and the birthplace of Southeast Asia's rubber trade. Entering at Bukit Timah Gate and walking straight south to Tanglin Gate lets us experience the finest landscapes in one seamless flow with zero backtracking.",
+        highlights: [
+          "Eco Lake & Palm Valley: sweeping tropical lawns shaded by century-old rain trees and giant palms.",
+          "Primary Rainforest Boardwalk: a rare 6-hectare patch of original equatorial forest preserved right inside the city.",
+          "Symphony Lake & Swan Lake: tranquil water views and colonial bandstands leading directly to the Tanglin exit."
+        ],
+        transit: "Holland Village MRT → CC Yellow Line (2 stops) to Botanic Gardens MRT, exiting straight into Bukit Timah Gate (257499). Exit at Tanglin Gate (259569) by 12:15.",
+        note: "Admission is free (National Orchid Garden inside is optional). Morning light before noon keeps the walk cool and comfortable.",
         warn: false,
-        rain: "If heavy rain hits, dip into the indoor Cool House / Orchid Gallery or take a quick Grab straight to National Museum / Fort Canning."
+        rain: "If a heavy downpour starts, step into the air-conditioned Cool House / Orchid Gallery or take a 10-minute ride straight to the National Museum."
       },
       vi: {
         short: "Vườn Bách Thảo",
-        name: "Singapore Botanic Gardens (Bắc → Nam)",
-        vibe: "Di sản UNESCO xanh mát: Hồ Eco, rừng mưa nhiệt đới & Hồ Thiên Nga, đi thẳng không quay đầu.",
-        transit: "Từ Holland Village đi tuyến Vàng CC 2 trạm tới Botanic Gardens (cổng Bắc 257499, ~10p). Tản bộ 90p hướng Nam, 12:15 ra cổng Tanglin (259569).",
-        why: "Tuyến đi bộ một chiều rợp bóng mát trước khi nắng trưa gay gắt.",
-        tip: "Vào cửa miễn phí (vườn Lan Quốc gia tùy chọn). Mang ô, nước uống & xịt muỗi.",
+        name: "Singapore Botanic Gardens",
+        subtitle: "Di sản UNESCO đi xuyên rừng nhiệt đới từ cổng Bắc sang cổng Nam",
+        why: "Thành lập từ năm 1859—lâu đời hơn cả nước Singapore hiện đại—đây là di sản thế giới UNESCO duy nhất của đảo quốc. Vào cổng Bắc (Bukit Timah) và tản bộ thẳng xuống cổng Nam (Tanglin) giúp ngắm trọn những góc đẹp nhất mà hoàn toàn không phải đi vòng lại.",
+        highlights: [
+          "Hồ Eco & Thung lũng Cọ: thảm cỏ nhiệt đới rộng lớn rợp bóng cây cổ thụ hơn trăm năm tuổi.",
+          "Đường gỗ Rừng Mưa Nguyên Sinh: mảnh rừng xích đạo nguyên bản hiếm hoi ngay giữa lòng thành phố.",
+          "Hồ Symphony & Hồ Thiên Nga: mặt nước phẳng lặng và kiến trúc cổ dẫn thẳng ra cổng Tanglin."
+        ],
+        transit: "Từ ga Holland Village đi tuyến Vàng CC (2 trạm) tới ga Botanic Gardens, ra thẳng cổng Bắc (257499). Tản bộ 90 phút xuống cổng Nam Tanglin (259569) lúc 12:15.",
+        note: "Vào cửa miễn phí (Vườn Lan Quốc gia tùy chọn). Đi buổi sáng trước trưa trời mát và ánh sáng rất đẹp.",
         warn: false,
-        rain: "Mưa lớn có thể trú tại khu nhà kính Cool House hoặc đặt Grab thẳng sang Bảo tàng Quốc gia / Fort Canning."
+        rain: "Nếu mưa lớn, trú tại nhà kính Cool House hoặc gọi xe thẳng sang Bảo tàng Quốc gia Singapore."
       },
       id: {
         short: "Botanic Gardens",
-        name: "Singapore Botanic Gardens (Utara → Selatan)",
-        vibe: "Taman warisan UNESCO: Eco Lake, hutan hujan & Swan Lake, rute searah tanpa balik.",
-        transit: "Dari MRT Holland Village naik Jalur Kuning CC 2 stop ke Botanic Gardens (Pintu Utara 257499, ~10 mnt). Jalan santai 90 mnt ke selatan, keluar Tanglin Gate (259569) jam 12:15.",
-        why: "Jalan santai satu arah di bawah pepohonan teduh sebelum matahari siang terik.",
-        tip: "Gratis masuk (National Orchid Garden opsional). Bawa payung lipat & air minum.",
+        name: "Singapore Botanic Gardens",
+        subtitle: "Taman warisan UNESCO—rute searah dari Pintu Utara ke Selatan",
+        why: "Didirikan tahun 1859, taman ini adalah satu-satunya Situs Warisan Dunia UNESCO di Singapura. Masuk lewat Bukit Timah Gate dan berjalan lurus ke selatan hingga Tanglin Gate menghadirkan lanskap tropis terbaik dalam satu alur mulus tanpa bolak-balik.",
+        highlights: [
+          "Eco Lake & Palm Valley: hamparan hijau luas di bawah naungan pohon hujan berusia seabad.",
+          "Primary Rainforest Boardwalk: potongan hutan hujan asli seluas 6 hektar yang terjaga di tengah kota.",
+          "Symphony Lake & Swan Lake: danau tenang dan paviliun kolonial yang mengarah langsung ke pintu keluar Tanglin."
+        ],
+        transit: "MRT Holland Village → Jalur Kuning CC (2 stop) ke Botanic Gardens, keluar langsung di Bukit Timah Gate (257499). Keluar Tanglin Gate (259569) jam 12:15.",
+        note: "Gratis masuk (National Orchid Garden opsional). Berjalan sebelum tengah hari jauh lebih sejuk.",
         warn: false,
-        rain: "Kalau hujan deras, berteduh di kafe/galeri dalam taman atau langsung Grab ke National Museum."
+        rain: "Bila hujan lebat, berteduh di galeri/kafe taman atau langsung naik mobil ke National Museum."
       },
       zh: {
         short: "新加坡植物园",
-        name: "新加坡植物园（北门进 → 南门出）",
-        vibe: "UNESCO 热带雨林与湖泊穿园漫步，一路向南不走回头路。",
-        transit: "荷兰村站搭黄线 CC 2 站直达 Botanic Gardens 站，出站即北门（257499，约 10 分钟）。穿园 90 分钟，12:15 从南门 Tanglin Gate（259569）出园。",
-        why: "趁上午气温最舒服，依次走过生态湖、原始热带雨林步道与天鹅湖，效率高不绕路。",
-        tip: "园区免费（国家胡姬花园按兴趣自选）；记得带水与晴雨伞。",
+        name: "新加坡植物园（北进南出）",
+        subtitle: "始建于 1859 年的 UNESCO 世界遗产，一路向南穿园不回头",
+        why: "新加坡唯一的世界文化遗产，历史比新加坡建国还早一个世纪，更是当年东南亚橡胶产业的发源地。采用「北门进、南门出」的单向动线，趁上午最凉爽的光线把核心热带景观一次看完，完全不走回头路。",
+        highlights: [
+          "生态湖与棕榈谷：百年雨树遮荫的开阔草坪，感受「花园城市」的真正底色。",
+          "原始热带雨林步道：藏在市中心的 6 公顷赤道原生雨林，高耸古树与木栈道层次极佳。",
+          "交响乐湖与天鹅湖：静谧湖景配殖民时期音乐亭，顺路直接走出最南端 Tanglin Gate。"
+        ],
+        transit: "荷兰村站乘黄线 CC（2 站）直达 Botanic Gardens 站，出站即北门（257499）。穿园约 90 分钟，12:15 从南门 Tanglin Gate（259569）出园。",
+        note: "园区免费开放（国家胡姬花园按兴趣自选），记得带饮用水与轻便晴雨伞。",
         warn: false,
-        rain: "遇大雨可进园内兰花展馆/咖啡厅躲雨，或直接从北门打车去国家博物馆/福康宁附近室内。"
+        rain: "遇大雨可进园内室内兰花展馆/咖啡厅躲雨，或直接打车 10 分钟去国家博物馆。"
       }
     }
   },
   {
     num: 3,
-    act: 1,
     time: "12:15 – 13:30",
     startMin: 735,
     endMin: 810,
@@ -242,68 +280,90 @@ window.SG_STOPS = [
     originPostal: "259569",
     destQuery: "Fort Canning Tree Tunnel Singapore 179037",
     mode: "transit",
+    transitType: "bus",
     coords: [103.846312, 1.297295],
-    camera: { center: [103.846312, 1.297295], zoom: 16.5, pitch: 52, bearing: 25 },
-    legColor: "#0f766e",
+    camera: { center: [103.846312, 1.297295], zoom: 16.4, pitch: 28, bearing: 18 },
+    legColor: "#0F766E",
     legDashed: false,
     routeCoords: [
-      [103.8178, 1.3075],   // Tanglin Gate
-      [103.8318, 1.3040],   // Orchard Rd Bus 123
-      [103.8445, 1.2995],   // Dhoby Ghaut / Penang Rd
+      [103.8178, 1.3075],
+      [103.8318, 1.3040],
+      [103.8445, 1.2995],
       [103.846312, 1.297295]
     ],
     photo: "./images/stop-3.jpg",
-    photoFallback: "linear-gradient(135deg,#0f766e,#115e59)",
-    badges: [
-      { label: "Bus 123 Direct", color: "#0f766e" },
-      { label: "26 min", color: "#475569" }
-    ],
+    photoFallback: "linear-gradient(135deg,#1d4037,#14181f)",
+    timing: {
+      en: { commute: "26 min bus", stay: "45 min visit", leg: "Walk 4m · Bus 123 direct · 26 min" },
+      vi: { commute: "26p xe buýt", stay: "45p tham quan", leg: "Đi bộ 4p · Xe buýt 123 thẳng · 26 phút" },
+      id: { commute: "26 mnt bus", stay: "45 mnt kunjungan", leg: "Jalan 4m · Bus 123 langsung · 26 mnt" },
+      zh: { commute: "通勤 26 分钟", stay: "游玩 45 分钟", leg: "步行 4 分 · 123 路巴士直达 · 26 分钟" }
+    },
     i18n: {
       en: {
         short: "Fort Canning",
-        name: "Fort Canning Park & Tree Tunnel",
-        vibe: "Iconic spiral-staircase Tree Tunnel & historic hilltop greenery.",
-        transit: "From Tanglin Gate walk 4m → Bus 123 direct toward Fort Canning (21m ride + 5m wait).",
-        why: "Quick photo stop at the famous Tree Tunnel and Sang Nila Utama Garden (~45 min).",
-        tip: "Sunday midday Tree Tunnel queue can take 20–40 min. If long, snap an angle from the rim & keep moving so we don't miss Red Star dim sum!",
+        name: "Fort Canning Hill & Tree Tunnel",
+        subtitle: "14th-century royal hill crowned by Singapore's most photographed canopy",
+        why: "Long before skyscrapers lined Marina Bay, Fort Canning was Bukit Larangan—the Forbidden Hill of 14th-century Malay royalty—and later the British Far East command bunker in WWII. Taking Bus 123 down Orchard Road brings us straight to this quiet green ridge overlooking the civic district.",
+        highlights: [
+          "The Tree Tunnel: a sunken spiral staircase framing a glowing circular canopy of rain-tree foliage overhead.",
+          "Sang Nila Utama Garden: Javanese split gates and reflection pools evoking Singapore's pre-colonial palace.",
+          "Hilltop Spice Garden: fragrant nutmeg, clove, and pepper vines planted on the site of Raffles' original 1822 garden."
+        ],
+        transit: "Walk 4 min from Tanglin Gate to the bus stop → Bus 123 direct along Orchard Rd to Fort Canning (21 min ride + 5 min wait).",
+        note: "Timing watch: Sunday midday Tree Tunnel queues often run 20–40 min. If long, capture a clean frame from the upper rim so we stay on time for Red Star dim sum.",
         warn: true,
-        rain: "Swap directly to National Museum of Singapore (3 min walk away, full indoor AC) or Funan Mall."
+        rain: "Walk 3 minutes indoors to the National Museum of Singapore (architectural rotunda & cool galleries) or Funan Mall."
       },
       vi: {
         short: "Fort Canning",
-        name: "Công viên Fort Canning & Giếng Trời Cây Xanh",
-        vibe: "Góc cầu thang xoắn ốc nhìn lên vòm cây siêu nổi tiếng giữa lòng trung tâm.",
-        transit: "Từ cổng Tanglin đi bộ 4p → bắt xe buýt số 123 đi thẳng gần Fort Canning (~26p).",
-        why: "Chụp ảnh check-in tại Tree Tunnel và dạo vườn cổ trên đồi khoảng 45 phút.",
-        tip: "Trưa Chủ nhật Tree Tunnel thường xếp hàng 20–40 phút. Nếu quá đông nên chụp nhanh từ góc trên để kịp giờ xe đẩy dim sum Red Star!",
+        name: "Đồi Fort Canning & Giếng Trời Cây Xanh",
+        subtitle: "Ngọn đồi hoàng gia thế kỷ 14 với góc cầu thang vòm cây biểu tượng",
+        why: "Trước khi vịnh Marina có các tòa nhà chọc trời, Fort Canning từng là cung điện của các vị vua Mã Lai thế kỷ 14 và sau đó là hầm chỉ huy thời Thế chiến II. Tuyến xe buýt 123 chạy dọc đại lộ Orchard đưa chúng ta thẳng tới ngọn đồi xanh tĩnh lặng giữa trung tâm.",
+        highlights: [
+          "Tree Tunnel: cầu thang xoắn ốc nhìn thẳng lên vòm cây xanh hình tròn cực ấn tượng.",
+          "Vườn Sang Nila Utama: cổng đá kiểu Java và hồ nước tái hiện hoàng cung cổ xưa.",
+          "Vườn Gia Vị trên đồi: nơi lưu giữ quế, hồi, nhục đậu khấu từ vườn thực vật đầu tiên năm 1822."
+        ],
+        transit: "Từ cổng Tanglin đi bộ 4 phút ra trạm → xe buýt 123 đi thẳng dọc đường Orchard tới Fort Canning (~26 phút).",
+        note: "Lưu ý giờ giấc: trưa Chủ nhật Tree Tunnel hay xếp hàng 20–40 phút. Nếu quá đông nên chụp nhanh từ trên để kịp giờ xe đẩy dim sum Red Star.",
         warn: true,
-        rain: "Trời mưa đi bộ 3 phút sang Bảo tàng Quốc gia Singapore (National Museum) hoặc Funan Mall."
+        rain: "Đi bộ 3 phút vào Bảo tàng Quốc gia Singapore (National Museum) có mái vòm rất đẹp và điều hòa mát."
       },
       id: {
         short: "Fort Canning",
-        name: "Fort Canning Park & Tree Tunnel",
-        vibe: "Tangga spiral ikonik dengan kanopi pohon hijau di pusat kota.",
-        transit: "Dari Tanglin Gate jalan 4 mnt → naik Bus 123 langsung arah Fort Canning (~26 mnt).",
-        why: "Spot foto wajib di Tree Tunnel & taman bersejarah (~45 menit).",
-        tip: "Minggu siang antrean Tree Tunnel bisa 20–40 menit. Kalau kepanjangan, foto cepat saja agar tidak telat ke kereta dim sum Red Star!",
+        name: "Fort Canning Hill & Tree Tunnel",
+        subtitle: "Bukit kerajaan abad ke-14 dengan kanopi tangga spiral paling ikonik",
+        why: "Jauh sebelum gedung pencakar langit berdiri, Fort Canning adalah Bukit Larangan—pusat kerajaan Melayu abad ke-14 sekaligus markas komando Perang Dunia II. Bus 123 menyusuri Orchard Road langsung menuju bukit hijau bersejarah ini.",
+        highlights: [
+          "Tree Tunnel: tangga spiral bawah tanah yang membingkai kanopi pohon raksasa menghadap langit.",
+          "Sang Nila Utama Garden: gerbang candi bergaya Jawa dan kolam refleksi bernuansa kerajaan kuno.",
+          "Spice Garden: kebun pala dan cengkeh di lokasi kebun botani pertama Raffles tahun 1822."
+        ],
+        transit: "Jalan 4 mnt dari Tanglin Gate ke halte → naik Bus 123 langsung menyusuri Orchard Rd ke Fort Canning (~26 mnt).",
+        note: "Perhatian waktu: antrean Tree Tunnel Minggu siang bisa 20–40 menit. Jika terlalu panjang, ambil foto dari atas agar tidak terlambat makan siang di Red Star.",
         warn: true,
-        rain: "Jika hujan, langsung masuk National Museum of Singapore (jalan 3 menit) atau Funan Mall."
+        rain: "Berjalan 3 menit ke dalam National Museum of Singapore atau Funan Mall yang ber-AC."
       },
       zh: {
         short: "福康宁树洞",
-        name: "福康宁公园 & 网红树洞",
-        vibe: "旋转楼梯仰拍热带树冠的地标机位与历史山丘绿地。",
-        transit: "植物园南门步行 4 分钟 → 搭 123 号巴士直达福康宁附近（通勤约 21 分钟 + 等车缓冲）。",
-        why: "打卡经典网红树洞楼梯，周边草坪与历史遗迹逛拍约 45 分钟。",
-        tip: "周日中午树洞排队常需 20–40 分钟！若队太长别死等，拍完外围即撤，确保 14:00 前赶上红星酒家推车点心。",
+        name: "福康宁山与网红树洞",
+        subtitle: "14 世纪古马来王宫遗址，城市中心最经典的立体绿意地标",
+        why: "在滨海湾高楼出现之前，福康宁山曾是 14 世纪新加坡古王室的「禁山」，也是二战远东司令部所在。从植物园南门搭 123 路巴士穿过乌节路直达山脚，既顺路又能一次感受历史建筑与热带光影。",
+        highlights: [
+          "网红树洞旋转楼梯：向下步入圆形天井，仰拍极具张力的热带巨树穹顶。",
+          "桑尼拉乌他玛花园：爪哇式石雕善恶门与静水倒影，还原殖民前的古宫气象。",
+          "山顶香料园：在莱佛士 1822 年首座植物园原址上，近距离闻肉豆蔻、丁香与胡椒藤。"
+        ],
+        transit: "植物园南门步行 4 分钟至车站 → 乘 123 路巴士沿乌节路直达福康宁附近（车程 21 分钟 + 候车 5 分钟）。",
+        note: "时间提醒：周日中午树洞排队常达 20–40 分钟，若队伍过长建议外围速拍，确保 14:00 前赶上红星酒家手推车点心。",
         warn: true,
-        rain: "下雨直接转步行 3 分钟的「新加坡国家博物馆」或 Funan 商场吹冷气。"
+        rain: "步行 3 分钟即可转入「新加坡国家博物馆」看建筑穹顶与展馆，或进 Funan 商场。"
       }
     }
   },
   {
     num: 4,
-    act: 2,
     time: "13:30 – 15:00",
     startMin: 810,
     endMin: 900,
@@ -311,69 +371,90 @@ window.SG_STOPS = [
     originPostal: "179037",
     destQuery: "Red Star Restaurant 54 Chin Swee Road Singapore 160054",
     mode: "transit",
+    transitType: "mrt",
     coords: [103.841171, 1.287459],
-    camera: { center: [103.841171, 1.287459], zoom: 16.5, pitch: 48, bearing: -20 },
-    legColor: "#005ec4",
+    camera: { center: [103.841171, 1.287459], zoom: 16.4, pitch: 26, bearing: -14 },
+    legColor: "#005EC4",
     legDashed: false,
     routeCoords: [
       [103.846312, 1.297295],
-      [103.8443, 1.2925],   // Fort Canning MRT (DT20)
-      [103.843525, 1.284166], // Chinatown MRT (DT19)
-      [103.841171, 1.287459]  // 54 Chin Swee Rd
+      [103.8443, 1.2925],
+      [103.843525, 1.284166],
+      [103.841171, 1.287459]
     ],
     photo: "./images/stop-4.jpg",
-    photoFallback: "linear-gradient(135deg,#b91c1c,#7f1d1d)",
-    badges: [
-      { label: "DT Blue · 1 stop", color: "#005ec4" },
-      { label: "18 min", color: "#475569" },
-      { label: "⚠️ 14:00 Cart Cutoff", color: "#dc2626" }
-    ],
+    photoFallback: "linear-gradient(135deg,#4a1d1d,#14181f)",
+    timing: {
+      en: { commute: "18 min transit", stay: "70 min lunch", leg: "Walk 7m · DT Blue 1 stop · 18 min" },
+      vi: { commute: "18p tàu MRT", stay: "70p ăn trưa", leg: "Đi bộ 7p · Tuyến Xanh DT 1 trạm · 18 phút" },
+      id: { commute: "18 mnt MRT", stay: "70 mnt makan", leg: "Jalan 7m · Biru DT 1 stop · 18 mnt" },
+      zh: { commute: "通勤 18 分钟", stay: "用餐 70 分钟", leg: "步行 7 分 · 蓝线 DT 1 站 · 18 分钟" }
+    },
     i18n: {
       en: {
         short: "Red Star Dim Sum",
-        name: "Red Star Restaurant (Pushcart Dim Sum)",
-        vibe: "1974 heritage Cantonese banquet hall with nostalgic rolling dim sum carts.",
-        transit: "Walk 7m to Fort Canning MRT → DT Blue 1 stop to Chinatown MRT → walk 7m to Blk 54 Chin Swee Rd #07-23 (18m total).",
-        why: "Old-school Singapore experience: wave down aunties pushing steamer carts—har gow, siew mai, char siew bao & egg tarts.",
-        tip: "CRITICAL: Pushcarts wrap up around 14:00 (lunch ends 15:00). Aim to arrive by 13:35–13:45 and call ahead to reserve!",
+        name: "Red Star Restaurant · Heritage Dim Sum",
+        subtitle: "One of Singapore's last surviving 1974 pushcart Cantonese halls",
+        why: "Founded in 1974 by Singapore's legendary 'Four Heavenly Kings' of Cantonese cuisine, Red Star is a living time capsule tucked on the 7th floor of a Chinatown HDB block. Unlike modern QR-code eateries, you still flag down veteran aunties wheeling steaming bamboo carts across a grand red-and-gold banquet hall.",
+        highlights: [
+          "Pushcart theatre: lift the lids on passing carts for piping-hot har gow (prawn dumplings), siew mai, and char siew bao.",
+          "Old-school favourites: order crispy yam puffs (wu gok), freshly baked egg tarts, and steamed cheong fun.",
+          "Atmospheric rest: a lively, authentic Chinatown lunch where everyone can recharge in cool air-conditioning."
+        ],
+        transit: "Walk 7 min to Fort Canning MRT → DT Blue Line (1 stop) to Chinatown MRT → 7 min walk to Blk 54 Chin Swee Rd, Level 7.",
+        note: "Critical cutoff: pushcarts wrap up around 14:00 (lunch closes 15:00). Aim to be seated by 13:40 and book ahead for Sunday.",
         warn: true,
-        rain: "100% indoor heritage banquet hall—a cozy rain refuge! Take a short Grab from Fort Canning if pouring."
+        rain: "Completely indoor heritage banquet hall—an ideal midday rain shelter. Take a 5-minute ride from Fort Canning if pouring."
       },
       vi: {
         short: "Dim Sum Red Star",
-        name: "Nhà hàng Red Star (Dim Sum Xe Đẩy Cổ Điển)",
-        vibe: "Nhà hàng Quảng Đông từ năm 1974 với xe đẩy dim sum truyền thống.",
-        transit: "Đi bộ 7p ra ga Fort Canning → tuyến Xanh dương DT 1 trạm tới Chinatown → đi bộ 7p tới Blk 54 Chin Swee Rd tầng 7 (~18p).",
-        why: "Trải nghiệm hiếm có tại Singapore: chọn trực tiếp há cảo, xíu mại, bánh trứng từ xe đẩy nóng hổi.",
-        tip: "LƯU Ý QUAN TRỌNG: Xe đẩy ngừng khoảng 14:00 (bữa trưa đóng 15:00). Nên tới trước 13:45 và gọi đặt bàn trước!",
+        name: "Nhà hàng Red Star · Dim Sum Xe Đẩy 1974",
+        subtitle: "Một trong những đại sảnh dim sum xe đẩy truyền thống cuối cùng tại Singapore",
+        why: "Thành lập năm 1974 bởi 'Tứ Đại Thiên Vương' ẩm thực Quảng Đông của Singapore, Red Star nằm trên tầng 7 một khu chung cư cũ gần Chinatown. Giữa thời đại gọi món bằng mã QR, nơi đây vẫn giữ nguyên trải nghiệm các cô đẩy xe hấp tre nghi ngút khói đi từng bàn.",
+        highlights: [
+          "Trải nghiệm xe đẩy cổ điển: chọn tận tay há cảo tôm, xíu mại, bánh bao xá xíu nóng hổi ngay tại bàn.",
+          "Món nên thử: bánh khoai môn chiên giòn (wu gok), bánh trứng nướng và bánh cuốn tôm hấp.",
+          "Không khí giao lưu: đại sảnh đỏ vàng cổ điển rất hợp ngồi ăn trưa, trò chuyện và nghỉ mát giữa ngày."
+        ],
+        transit: "Đi bộ 7 phút tới ga Fort Canning → tuyến Xanh dương DT (1 trạm) tới Chinatown → đi bộ 7 phút tới Blk 54 Chin Swee Rd tầng 7.",
+        note: "Lưu ý quan trọng: xe đẩy nghỉ khoảng 14:00 (đóng cửa 15:00). Nên ngồi bàn trước 13:40 và đặt chỗ trước cho Chủ nhật.",
         warn: true,
-        rain: "Ăn hoàn toàn trong nhà—trú mưa lý tưởng! Trời mưa gọi Grab 5 phút từ Fort Canning qua."
+        rain: "Hoàn toàn trong nhà—điểm trú mưa lý tưởng! Trời mưa có thể bắt xe 5 phút từ Fort Canning qua."
       },
       id: {
         short: "Dim Sum Red Star",
-        name: "Red Star Restaurant (Dim Sum Kereta Dorong)",
-        vibe: "Restoran Kanton klasik sejak 1974 dengan kereta dorong dim sum autentik.",
-        transit: "Jalan 7 mnt ke MRT Fort Canning → Jalur Biru DT 1 stop ke Chinatown → jalan 7 mnt ke Blk 54 Chin Swee Rd Lt. 7 (~18 mnt).",
-        why: "Suasana jadul klasik Singapura: pilih langsung hakau, siomay, bakpao & egg tart dari kereta uap.",
-        tip: "PENTING: Kereta dim sum berhenti ~14:00 (tutup 15:00). Usahakan tiba sebelum 13:45 dan reservasi dulu!",
+        name: "Red Star Restaurant · Dim Sum Klasik 1974",
+        subtitle: "Salah satu aula dim sum kereta dorong autentik terakhir di Singapura",
+        why: "Didirikan tahun 1974 oleh empat maestro kuliner Kanton Singapura, Red Star berada di lantai 7 blok HDB dekat Chinatown. Di tengah restoran modern, tempat ini masih mempertahankan tradisi kereta dorong uap klasik di aula jamuan bergaya retro.",
+        highlights: [
+          "Teater kereta dorong: pilih langsung hakau udang, siomay, dan bakpao hangat langsung dari kereta.",
+          "Menu andalan: talas goreng renyah (wu gok), egg tart panggang, dan cheong fun kukus.",
+          "Istirahat siang nyaman: makan bersama yang hangat dan autentik sambil mendinginkan diri di dalam ruangan."
+        ],
+        transit: "Jalan 7 mnt ke MRT Fort Canning → Jalur Biru DT (1 stop) ke Chinatown → jalan 7 mnt ke Blk 54 Chin Swee Rd Lt. 7.",
+        note: "Batas waktu penting: kereta dim sum berhenti sekitar 14:00 (tutup 15:00). Usahakan tiba sebelum 13:40 dan reservasi lebih dulu.",
         warn: true,
-        rain: "100% indoor—tempat berteduh paling nikmat! Kalau hujan deras, naik Grab 5 menit saja."
+        rain: "100% indoor—tempat berteduh paling nyaman. Jika hujan deras, naik mobil 5 menit dari Fort Canning."
       },
       zh: {
         short: "红星酒家饮茶",
-        name: "红星酒家 Red Star（传统推车早茶）",
-        vibe: "1974 年老字号怀旧粤式大酒楼，体验如今少见的阿姨手推车点心。",
-        transit: "福康宁步行 7 分钟至 Fort Canning 站 → 蓝线 DT 1 站至 Chinatown → 步行 7 分钟到 54 Chin Swee Rd（通勤约 18 分钟）。",
-        why: "老新加坡市井感拉满，虾饺、烧卖、叉烧包、蛋挞推车现拿，饭后刚好吹冷气歇脚。",
-        tip: "关键提醒：推车点心约 14:00 陆续收车（午市 15:00 结束），建议提前订位并争取 13:45 前落座！",
+        name: "红星酒家 Red Star · 1974 怀旧推车点心",
+        subtitle: "新加坡硕果仅存的传统手推车粤式大酒楼",
+        why: "由 1974 年新加坡粤菜「四大天王」创办，藏在牛车水组屋七楼。如今全岛几乎都改成扫码点餐，这里仍保留着阿姨推着冒热气的竹笼餐车满场穿梭的旧日盛景，接待远道而来的朋友极具记忆点。",
+        highlights: [
+          "沉浸式推车饮茶：现场拦车揭盖，现点虾饺、烧卖、凤爪与叉烧包，烟火气十足。",
+          "必点招牌：蜂巢芋角、酥皮蛋挞与现拉鲜虾肠粉，老广手艺扎实。",
+          "午间舒适歇脚：全室内冷气大酒楼，热闹敞亮，适合大家边喝茶聊天边恢复体力。"
+        ],
+        transit: "步行 7 分钟至 Fort Canning 站 → 蓝线 DT（1 站）至 Chinatown 站 → 步行 7 分钟到 54 Chin Swee Rd 7 楼。",
+        note: "关键节点：手推车约 14:00 收车（午市 15:00 结束），建议提前订位并争取 13:40 前落座。",
         warn: true,
-        rain: "全室内酒楼完全不受雨天影响；大雨时可从福康宁直接打车 5 分钟直达楼下。"
+        rain: "全室内老字号大酒楼，完全不受雨天影响；大雨可直接从福康宁打车 5 分钟直达楼下。"
       }
     }
   },
   {
     num: 5,
-    act: 2,
     time: "15:00 – 16:30",
     startMin: 900,
     endMin: 990,
@@ -382,68 +463,90 @@ window.SG_STOPS = [
     destQuery: "Singapore 169588",
     extraWalkUrl: "https://www.google.com/maps/dir/?api=1&origin=Singapore+169588&destination=Singapore+160056&waypoints=Singapore+163009&travelmode=walking",
     mode: "walking",
+    transitType: "walk",
     coords: [103.834289, 1.284089],
-    camera: { center: [103.8335, 1.2862], zoom: 15.8, pitch: 45, bearing: 15 },
+    camera: { center: [103.8335, 1.2862], zoom: 15.8, pitch: 24, bearing: 10 },
     legColor: "#475569",
     legDashed: true,
     routeCoords: [
-      [103.841171, 1.287459], // Red Star
-      [103.836427, 1.288915], // 169588 Homemade Coffee
-      [103.830280, 1.286427], // 163009 Modern HDB
-      [103.834289, 1.284089]  // 160056 Tiong Bahru Art Deco
+      [103.841171, 1.287459],
+      [103.836427, 1.288915],
+      [103.830280, 1.286427],
+      [103.834289, 1.284089]
     ],
     photo: "./images/stop-5.jpg",
-    photoFallback: "linear-gradient(135deg,#475569,#1e293b)",
-    badges: [
-      { label: "City Walk", color: "#475569" },
-      { label: "Coffee + HDB + Art Deco", color: "#9d5b25" }
-    ],
+    photoFallback: "linear-gradient(135deg,#334155,#14181f)",
+    timing: {
+      en: { commute: "22 min walk", stay: "68 min explore", leg: "Walk 10m coffee + 12m Tiong Bahru · 22 min" },
+      vi: { commute: "22p đi bộ", stay: "68p dạo phố", leg: "Đi bộ 10p cà phê + 12p phố cổ · 22 phút" },
+      id: { commute: "22 mnt jalan", stay: "68 mnt jelajah", leg: "Jalan 10m kopi + 12m Tiong Bahru · 22 mnt" },
+      zh: { commute: "步行 22 分钟", stay: "逛拍 68 分钟", leg: "步行 10 分喝咖啡 + 12 分进中峇鲁 · 22 分钟" }
+    },
     i18n: {
       en: {
         short: "Tiong Bahru Walk",
-        name: "169588 Homemade Coffee + HDB & Tiong Bahru",
-        vibe: "Local specialty coffee → modern tall HDBs (163009) → 1930s white Art Deco flats (160056).",
-        transit: "Walk ~10m from Red Star to 169588 Coffee → stroll 12m via modern HDBs (163009) into Tiong Bahru heritage lanes (160056).",
-        why: "The heart of real Singapore living: indie bakeries, spiral staircases, murals & old-vs-new public housing side by side.",
-        tip: "Browse Tiong Bahru Bakery, BooksActually alley murals & Tiong Bahru Market along Eng Hoon St.",
+        name: "169588 Coffee & Tiong Bahru Architecture Walk",
+        subtitle: "Where 1930s Art Deco housing meets modern skyline HDBs",
+        why: "Beyond postcards, Singapore's true social miracle is public housing—home to over 80% of residents. This slow afternoon walk pairs a neighbourhood homemade coffee stop with a side-by-side look at sleek 40-storey modern HDBs (163009) and Singapore's oldest 1930s white Streamline Moderne flats in Tiong Bahru (160056).",
+        highlights: [
+          "169588 Homemade Coffee: an unhurried neighbourhood pause to digest dim sum over craft brews.",
+          "Old vs. New HDB contrast: walk past landscaped high-rise public housing (163009) into low-rise curved Art Deco balconies along Eng Hoon Street.",
+          "Local street texture: spot Yip Yew Chong's heritage murals, spiral back staircases, indie bakeries, and Tiong Bahru Market."
+        ],
+        transit: "Walk ~10 min from Red Star to 169588 Coffee → leisurely 12 min stroll through Boon Tiong modern HDBs (163009) into Tiong Bahru Estate (160056).",
+        note: "Great afternoon pace—plenty of shaded arcades, boutique shops, and quiet photo corners without tourist crowds.",
         warn: false,
-        rain: "Hop between sheltered HDB void decks and cozy Tiong Bahru cafes (Tiong Bahru Bakery / Flock Cafe) or Tiong Bahru Plaza."
+        rain: "Link seamlessly under sheltered HDB walkways or unwind inside Tiong Bahru Bakery, Flock Cafe, or Tiong Bahru Plaza."
       },
       vi: {
         short: "Phố cổ Tiong Bahru",
-        name: "Cà phê 169588 + Khu nhà HDB & Phố cổ Tiong Bahru",
-        vibe: "Cà phê nhà làm → khu HDB hiện đại (163009) → chung cư Art Deco trắng thập niên 1930 (160056).",
-        transit: "Từ Red Star đi bộ ~10p sang quán cà phê 169588 → tản bộ 12p qua khu HDB 163009 vào phố cổ Tiong Bahru (160056).",
-        why: "Cảm nhận đời sống Singapore thật nhất: tiệm bánh thủ công, tranh tường và kiến trúc cổ xen lẫn hiện đại.",
-        tip: "Ghé Tiong Bahru Bakery và chụp ảnh cầu thang cong đặc trưng dọc phố Eng Hoon.",
+        name: "Cà phê 169588 & Dạo Kiến Trúc Tiong Bahru",
+        subtitle: "Nơi chung cư Art Deco thập niên 1930 giao thoa khu HDB hiện đại",
+        why: "Điều đặc biệt nhất của đời sống Singapore là hệ thống nhà ở xã hội HDB—nơi hơn 80% người dân sinh sống. Chuyến tản bộ buổi chiều kết nối quán cà phê địa phương, khu HDB cao tầng xanh mát (163009) và khu chung cư trắng Art Deco cổ nhất Singapore tại Tiong Bahru (160056).",
+        highlights: [
+          "Cà phê 169588: nghỉ chân nhẹ nhàng sau bữa trưa dim sum với ly cà phê thủ công.",
+          "Kiến trúc HDB xưa & nay: đối chiếu khu nhà cao tầng hiện đại và các ban công bo cong trắng tinh thập niên 1930 dọc phố Eng Hoon.",
+          "Nhịp sống bản địa: ngắm tranh tường di sản, cầu thang xoắn cổ, tiệm bánh thủ công và chợ Tiong Bahru."
+        ],
+        transit: "Từ Red Star đi bộ ~10 phút sang 169588 → tản bộ 12 phút qua khu HDB 163009 vào trung tâm phố cổ Tiong Bahru (160056).",
+        note: "Nhịp đi rất thư thái, nhiều hành lang rợp bóng và góc chụp ảnh đẹp ít khách du lịch.",
         warn: false,
-        rain: "Đi dưới hành lang mái che của các tòa HDB hoặc ngồi cà phê tại Tiong Bahru Bakery / Tiong Bahru Plaza."
+        rain: "Đi dưới hành lang mái che nối liền các tòa HDB hoặc ngồi tại Tiong Bahru Bakery / Tiong Bahru Plaza."
       },
       id: {
         short: "Tiong Bahru Walk",
-        name: "Kopi 169588 + HDB & Tiong Bahru Art Deco",
-        vibe: "Kopi lokal → HDB modern (163009) → apartemen putih Art Deco tahun 1930-an (160056).",
-        transit: "Jalan ~10 mnt dari Red Star ke 169588 Coffee → jalan santai 12 mnt lewat HDB 163009 menuju Tiong Bahru (160056).",
-        why: "Melihat sisi asli Singapura: kontras perumahan HDB baru & tua, bakery hits, dan mural jalanan.",
-        tip: "Mampir Tiong Bahru Bakery & foto di sudut bangunan melengkung putih di Eng Hoon Street.",
+        name: "Kopi 169588 & Jalan Arsitektur Tiong Bahru",
+        subtitle: "Perpaduan hunian Art Deco 1930-an dan apartemen HDB modern",
+        why: "Keajaiban sosial Singapura yang sesungguhnya adalah perumahan publik HDB—rumah bagi lebih dari 80% warganya. Jalan santai sore ini memadukan kopi lokal dengan kontras langsung antara HDB modern 40 lantai (163009) dan blok Art Deco putih tertua Singapura di Tiong Bahru (160056).",
+        highlights: [
+          "169588 Homemade Coffee: jeda santai selepas dim sum dengan racikan kopi rumahan.",
+          "Kontras HDB Lama & Baru: berjalan dari blok modern hijau (163009) menuju balkon melengkung putih 1930-an di Eng Hoon Street.",
+          "Nuansa lokal autentik: temukan mural warisan, tangga spiral klasik, bakery artisanal, dan Tiong Bahru Market."
+        ],
+        transit: "Jalan ~10 mnt dari Red Star ke 169588 → lanjut jalan santai 12 mnt lewat HDB modern 163009 menuju Tiong Bahru (160056).",
+        note: "Ritme sore yang santai dengan banyak koridor teduh dan sudut foto unik tanpa keramaian turis.",
         warn: false,
-        rain: "Gunakan jalur beratap antar blok HDB atau santai di Tiong Bahru Bakery / Tiong Bahru Plaza."
+        rain: "Manfaatkan jalur beratap antar blok HDB atau bersantai di Tiong Bahru Bakery / Tiong Bahru Plaza."
       },
       zh: {
         short: "中峇鲁漫步",
-        name: "169588 手作咖啡 + 现代组屋 & 中峇鲁老建筑",
-        vibe: "社区宝藏咖啡 → 现代高楼组屋（163009）→ 1930 年代白色 Art Deco 老组屋（160056）。",
-        transit: "红星步行约 10 分钟到 169588 喝咖啡 → 步行经现代组屋区 163009 漫步进入中峇鲁老社区 160056。",
-        why: "最地道的新加坡生活切片：新旧组屋同框、弧形外楼梯、社区壁画与独立面包咖啡店。",
-        tip: "顺路可逛 Tiong Bahru Bakery、Eng Hoon St 弧形老建筑街角和中峇鲁巴刹。",
+        name: "169588 手作咖啡与中峇鲁建筑漫步",
+        subtitle: "从现代高楼组屋走进 1930 年代白色 Art Deco 老社区",
+        why: "真正读懂新加坡，要看超过 80% 本地人居住的组屋文化。这段午后慢步先在社区小店喝杯咖啡，再一路穿过现代 40 层花园组屋（163009），走进新加坡最早的 1930 年代白色流线型 Art Deco 老组屋区中峇鲁（160056），新旧对照极有故事感。",
+        highlights: [
+          "169588 手作咖啡：午饭后舒缓节奏，品一杯本地社区宝藏手冲/拿铁。",
+          "新旧组屋同框：从现代化高楼社区一路走进 Eng Hoon Street 的弧形阳台、圆窗与外置旋转楼梯。",
+          "社区人文质感：打卡叶耀宗怀旧壁画、中峇鲁老面包房（Tiong Bahru Bakery）与本地巴刹。"
+        ],
+        transit: "红星酒家步行约 10 分钟至 169588 咖啡 → 经现代组屋区 163009 步行约 12 分钟进入中峇鲁老社区（160056）。",
+        note: "午后最松弛的一段城市漫步，街角建筑与咖啡店都很出片且不拥挤。",
         warn: false,
-        rain: "组屋底层有连廊可避雨，或直接躲进 Tiong Bahru Bakery / 中峇鲁广场喝咖啡。"
+        rain: "组屋底层连廊可遮雨穿行，也可直接坐进 Tiong Bahru Bakery 或中峇鲁广场。"
       }
     }
   },
   {
     num: 6,
-    act: 3,
     time: "16:30 – 17:45",
     startMin: 990,
     endMin: 1065,
@@ -451,70 +554,91 @@ window.SG_STOPS = [
     originPostal: "160056",
     destQuery: "VivoCity NTUC FairPrice Xtra Singapore 098585",
     mode: "transit",
+    transitType: "mrt",
     coords: [103.822954, 1.264371],
-    camera: { center: [103.822954, 1.264371], zoom: 16.0, pitch: 48, bearing: -10 },
-    legColor: "#9900aa",
+    camera: { center: [103.822954, 1.264371], zoom: 15.8, pitch: 26, bearing: -8 },
+    legColor: "#9900AA",
     legDashed: false,
     routeCoords: [
-      [103.834289, 1.284089], // Tiong Bahru
-      [103.8336, 1.2884],     // Havelock MRT (TE16)
-      [103.839294, 1.281383], // Outram Park MRT (TE17/NE3)
-      [103.821573, 1.265499], // HarbourFront MRT (NE1)
-      [103.822954, 1.264371]  // VivoCity
+      [103.834289, 1.284089],
+      [103.8336, 1.2884],
+      [103.839294, 1.281383],
+      [103.821573, 1.265499],
+      [103.822954, 1.264371]
     ],
     photo: "./images/stop-6.jpg",
-    photoFallback: "linear-gradient(135deg,#7e22ce,#3b0764)",
-    badges: [
-      { label: "TE Brown · 1 stop", color: "#9d5b25" },
-      { label: "NE Purple · 1 stop", color: "#9900aa" },
-      { label: "26 min", color: "#475569" }
-    ],
+    photoFallback: "linear-gradient(135deg,#3b235a,#14181f)",
+    timing: {
+      en: { commute: "26 min transit", stay: "50 min haul", leg: "TE Brown → NE Purple · 26 min" },
+      vi: { commute: "26p tàu MRT", stay: "50p mua đồ", leg: "Nâu TE → Tím NE · 26 phút" },
+      id: { commute: "26 mnt MRT", stay: "50 mnt belanja", leg: "Cokelat TE → Ungu NE · 26 mnt" },
+      zh: { commute: "通勤 26 分钟", stay: "采购 50 分钟", leg: "棕线 TE 换紫线 NE · 26 分钟" }
+    },
     i18n: {
       en: {
         short: "VivoCity Haul",
-        name: "VivoCity · FairPrice Xtra Picnic Run",
-        vibe: "Stock up on sushi, roast chicken, cut fruit & chilled drinks at B2/L1 hypermarket.",
-        transit: "Walk 8m to Havelock MRT → TE Brown 1 stop to Outram Park → NE Purple 1 stop to HarbourFront (VivoCity directly upstairs, 26m).",
-        why: "50-minute supply run for sunset beach picnic—much tastier and fairer priced than beach kiosks.",
-        tip: "Grab wet wipes, trash bags & chilled cans. Head to Level 3 afterwards for the Sentosa Express monorail!",
+        name: "VivoCity · FairPrice Xtra Picnic Provisions",
+        subtitle: "The insider's stop for fresh sunset picnic fare before crossing to Sentosa",
+        why: "Designed by Japanese architect Toyo Ito, VivoCity is Singapore's largest waterfront mall and the direct gateway to Sentosa. Stopping at its flagship FairPrice Xtra hypermarket lets everyone pick their favourite fresh sushi, tropical fruit, roast dishes, and cold drinks at local supermarket prices—far better than beachfront kiosks.",
+        highlights: [
+          "Curate a shared beach feast: fresh sashimi & sushi platters, hot rotisserie chicken, cut mangoes/melons, and chilled drinks.",
+          "Pick up picnic essentials: wet wipes, napkins, and a small trash bag so our beach setup stays effortless and clean.",
+          "Direct Sentosa gateway: ride the escalator straight to Level 3 for the Sentosa Express monorail."
+        ],
+        transit: "Walk 8 min to Havelock MRT → TE Brown Line (1 stop) to Outram Park → NE Purple Line (1 stop) to HarbourFront, exiting directly inside VivoCity.",
+        note: "Budget 50 minutes here so everyone can browse unhurriedly and still reach Siloso Beach well ahead of sunset.",
         warn: false,
-        rain: "VivoCity is Singapore's largest mall—if it storms at 17:30, pivot to dinner & harbor views right inside VivoCity!"
+        rain: "If heavy rain hits around 17:30, VivoCity doubles as our seamless Plan B—enjoy waterfront dining and Sentosa skyline views right indoors."
       },
       vi: {
         short: "Siêu thị VivoCity",
-        name: "VivoCity · Mua đồ Picnic tại FairPrice Xtra",
-        vibe: "Mua sushi, gà quay, trái cây cắt sẵn & đồ uống lạnh cho buổi picnic hoàng hôn.",
-        transit: "Đi bộ 8p ra ga Havelock → tuyến Nâu TE 1 trạm tới Outram Park → đổi tuyến Tím NE 1 trạm tới HarbourFront (lên thẳng VivoCity, ~26p).",
-        why: "Dành 50 phút mua đồ ăn tươi ngon giá siêu thị trước khi qua đảo Sentosa.",
-        tip: "Nhớ mua thêm khăn ướt & túi đựng rác. Mua xong lên thẳng tầng 3 đi tàu điện Sentosa Express!",
+        name: "VivoCity · Chuẩn bị đồ Picnic tại FairPrice Xtra",
+        subtitle: "Bí quyết mua đồ ăn tươi ngon giá siêu thị trước khi qua đảo Sentosa",
+        why: "VivoCity là trung tâm thương mại ven biển lớn nhất Singapore và là cửa ngõ đi thẳng sang Sentosa. Ghé đại siêu thị FairPrice Xtra giúp cả nhóm tự chọn sushi tươi, gà quay, trái cây nhiệt đới và đồ uống lạnh với chất lượng và giá hợp lý hơn hẳn mua ngoài bãi biển.",
+        highlights: [
+          "Chọn tiệc picnic theo sở thích: sushi tươi, gà nướng nóng, xoài/dưa cắt sẵn và bia/nước giải khát lạnh.",
+          "Đừng quên đồ tiện ích: khăn ướt, giấy ăn và túi rác nhỏ để buổi picnic thật gọn gàng.",
+          "Kết nối thẳng ra đảo: mua xong đi thang cuốn thẳng lên tầng 3 bắt tàu Sentosa Express."
+        ],
+        transit: "Đi bộ 8 phút ra ga Havelock → tuyến Nâu TE (1 trạm) tới Outram Park → tuyến Tím NE (1 trạm) tới HarbourFront (vào thẳng VivoCity).",
+        note: "Dành 50 phút mua sắm thoải mái để vẫn kịp ra bãi biển Siloso đón ánh hoàng hôn đẹp nhất.",
         warn: false,
-        rain: "VivoCity là trung tâm thương mại lớn nhất Singapore—nếu mưa to lúc 17:30 có thể ăn tối & ngắm vịnh ngay tại đây."
+        rain: "Nếu 17:30 mưa lớn, VivoCity là phương án B hoàn hảo để ăn tối và ngắm vịnh ngay trong nhà."
       },
       id: {
         short: "Belanja VivoCity",
         name: "VivoCity · Belanja Piknik di FairPrice Xtra",
-        vibe: "Beli sushi, ayam panggang, buah potong & minuman dingin untuk piknik sunset.",
-        transit: "Jalan 8 mnt ke MRT Havelock → Jalur Cokelat TE 1 stop ke Outram Park → pindah Jalur Ungu NE 1 stop ke HarbourFront (langsung masuk VivoCity, ~26 mnt).",
-        why: "50 menit belanja camilan segar harga supermarket sebelum menyeberang ke Sentosa.",
-        tip: "Jangan lupa tisu basah & kantong sampah. Selesai belanja langsung naik ke Lantai 3 untuk Sentosa Express!",
+        subtitle: "Trik lokal menyiapkan hidangan piknik segar sebelum menyeberang ke Sentosa",
+        why: "VivoCity adalah mal tepi laut terbesar di Singapura sekaligus gerbang langsung menuju Sentosa. Mampir ke hypermarket FairPrice Xtra memungkinkan semua orang memilih sushi segar, ayam panggang, buah tropis, dan minuman dingin dengan harga supermarket—jauh lebih beragam dari kios pantai.",
+        highlights: [
+          "Rangkai menu piknik bersama: sushi segar, ayam panggang hangat, buah potong tropis, dan minuman dingin.",
+          "Perlengkapan praktis: siapkan tisu basah dan kantong sampah agar piknik tetap bersih dan nyaman.",
+          "Akses langsung ke Sentosa: naik eskalator ke Lantai 3 menuju stasiun monorel Sentosa Express."
+        ],
+        transit: "Jalan 8 mnt ke MRT Havelock → Jalur Cokelat TE (1 stop) ke Outram Park → Jalur Ungu NE (1 stop) ke HarbourFront (langsung masuk VivoCity).",
+        note: "Alokasikan 50 menit agar belanja tetap santai dan tiba di Pantai Siloso sebelum matahari terbenam.",
         warn: false,
-        rain: "VivoCity mal terbesar di Singapura—kalau hujan deras jam 17:30, makan malam & santai saja di sini."
+        rain: "Jika hujan deras sekitar 17:30, VivoCity siap menjadi Plan B untuk makan malam dengan pemandangan pelabuhan."
       },
       zh: {
         short: "怡丰城补给",
         name: "VivoCity 怡丰城 · FairPrice Xtra 野餐采购",
-        vibe: "B2/L1 超大超市采购熟食、寿司、切盒水果与冰饮，为海滩日落备货。",
-        transit: "步行 8 分钟至 Havelock 站 → 棕线 TE 1 站至 Outram Park 换紫线 NE 1 站至 HarbourFront，直通商场（约 26 分钟）。",
-        why: "预留约 50 分钟采购海滩野餐食物，比圣淘沙岛上选择多、价格友好得多。",
-        tip: "顺手买湿巾和垃圾袋；买完直接上 3 楼搭圣淘沙捷运（Sentosa Express）进岛！",
+        subtitle: "进岛前的地道补给站，用超市品质与价格备齐海滩日落晚餐",
+        why: "由日本建筑大师伊东丰雄设计的 VivoCity 是新加坡最大海滨商场，也是直通圣淘沙的门户。在楼下超大 FairPrice Xtra 采购熟食、刺身寿司、切盒热带水果与冰饮，比圣淘沙岛上选择丰富得多、性价比也高得多。",
+        highlights: [
+          "自选海滩野餐大餐：新鲜寿司拼盘、热烤鸡、切盒热带水果、本地零食与冰饮。",
+          "顺手备齐小物：湿巾、纸巾与小垃圾袋，海滩用餐干净省心。",
+          "无缝衔接进岛：买完直接乘扶梯上 3 楼，搭乘圣淘沙捷运（Sentosa Express）跨海。"
+        ],
+        transit: "步行 8 分钟至 Havelock 站 → 棕线 TE（1 站）至 Outram Park → 换紫线 NE（1 站）至 HarbourFront 站，出站直通商场。",
+        note: "预留 50 分钟从容采买，确保在黄金日落前抵达海滩。",
         warn: false,
-        rain: "VivoCity 是新加坡最大商场，若 17:30 突降大雨可直接改在商场内吃晚餐+顶楼露台看海。"
+        rain: "若 17:30 突降大雨，可直接在 VivoCity 室内用海景晚餐并看圣淘沙对岸夜景。"
       }
     }
   },
   {
     num: 7,
-    act: 3,
     time: "17:45 – 19:20",
     startMin: 1065,
     endMin: 1160,
@@ -522,69 +646,90 @@ window.SG_STOPS = [
     originPostal: "098585",
     destQuery: "Siloso Beach Sentosa Singapore 099538",
     mode: "transit",
+    transitType: "monorail",
     coords: [103.813328, 1.254367],
-    camera: { center: [103.813328, 1.254367], zoom: 16.0, pitch: 52, bearing: -35 },
-    legColor: "#ea580c",
+    camera: { center: [103.813328, 1.254367], zoom: 16.0, pitch: 28, bearing: -24 },
+    legColor: "#B45309",
     legDashed: false,
     routeCoords: [
-      [103.822954, 1.264371], // VivoCity L3
-      [103.8215, 1.2572],     // Sentosa Gateway
-      [103.8180, 1.2520],     // Beach Station
-      [103.813328, 1.254367]  // Siloso Beach
+      [103.822954, 1.264371],
+      [103.8215, 1.2572],
+      [103.8180, 1.2520],
+      [103.813328, 1.254367]
     ],
     photo: "./images/stop-7.jpg",
-    photoFallback: "linear-gradient(135deg,#ea580c,#9a3412)",
-    badges: [
-      { label: "Sentosa Express", color: "#ea580c" },
-      { label: "Free Beach Shuttle", color: "#0284c7" },
-      { label: "🌅 Sunset ~19:00", color: "#d97706" }
-    ],
+    photoFallback: "linear-gradient(135deg,#7c2d12,#14181f)",
+    timing: {
+      en: { commute: "20 min monorail", stay: "75 min sunset", leg: "Sentosa Express + Free Shuttle · 20 min" },
+      vi: { commute: "20p tàu đảo", stay: "75p hoàng hôn", leg: "Sentosa Express + Xe miễn phí · 20 phút" },
+      id: { commute: "20 mnt monorel", stay: "75 mnt sunset", leg: "Sentosa Express + Shuttle gratis · 20 mnt" },
+      zh: { commute: "进岛 20 分钟", stay: "日落 75 分钟", leg: "圣淘沙捷运 + 免费海滩接驳车 · 20 分钟" }
+    },
     i18n: {
       en: {
         short: "Siloso Sunset",
-        name: "Siloso Beach Sunset Picnic (Sentosa)",
-        vibe: "Golden hour sea breeze, sunset glow (~18:50–19:10) & relaxed picnic on the sand.",
-        transit: "VivoCity L3 Sentosa Express to Beach Station → free Beach Shuttle / 8m walk to Siloso Beach (~20m).",
-        why: "The emotional peak of the day—unpack the VivoCity feast, watch ships & sunset turn the sky orange.",
-        tip: "Sunset peaks around 18:50–19:10 in December. Bring a light mat or sit along the paved beachfront steps.",
+        name: "Siloso Beach · Golden Hour Picnic",
+        subtitle: "Sea breeze, Singapore Strait horizon, and a laid-back island sunset",
+        why: "After a full day of gardens, heritage halls, and city neighbourhoods, shifting to an island coastline creates the emotional crescendo of the trip. Siloso faces west across the Singapore Strait—dotted with anchored vessels glowing gold as the sun drops between 18:50 and 19:10.",
+        highlights: [
+          "Unpack the VivoCity spread along the clean beachfront steps or soft sand as the afternoon heat fades.",
+          "Watch the golden-hour light shift across palm silhouettes and the busy maritime horizon of the Singapore Strait.",
+          "Unwind with unhurried conversation—75 generous minutes with nothing to rush."
+        ],
+        transit: "From VivoCity Level 3 take Sentosa Express to Beach Station → hop on the free Beach Shuttle (or walk 8 min) straight onto Siloso Beach.",
+        note: "December sunset peaks around 18:50–19:10. Evenings are breezy and pleasant right after sundown.",
         warn: false,
-        rain: "Move into sheltered beachfront bars (Ola Beach Club / Coastes) or head straight to Resorts World Sentosa covered promenade."
+        rain: "Step right under sheltered beachfront dining decks (Coastes / Ola Beach Club) or head early to Resorts World's covered promenade."
       },
       vi: {
         short: "Hoàng hôn Siloso",
-        name: "Picnic Hoàng Hôn Bãi Biển Siloso (Sentosa)",
-        vibe: "Gió biển chiều mát, picnic trên cát & ngắm hoàng hôn rực rỡ (~18:50–19:10).",
-        transit: "Tầng 3 VivoCity đi tàu Sentosa Express tới Beach Station → xe trung chuyển miễn phí ra Siloso (~20p).",
-        why: "Khoảnh khắc đẹp nhất trong ngày—thưởng thức đồ ăn vừa mua và ngắm bầu trời chuyển cam trên biển.",
-        tip: "Tháng 12 mặt trời lặn khoảng 18:50–19:10. Có thể trải khăn hoặc ngồi bậc đá ven biển rất sạch.",
+        name: "Bãi Biển Siloso · Picnic Hoàng Hôn Sentosa",
+        subtitle: "Gió biển chiều mát, đường chân trời eo biển Singapore & sắc chiều rực rỡ",
+        why: "Sau cả ngày khám phá vườn cây, di sản và khu phố cổ, chuyển sang bờ biển đảo Sentosa chính là điểm cao trào cảm xúc đẹp nhất trong ngày. Bãi Siloso hướng Tây nhìn ra eo biển Singapore với hàng tàu biển lấp lánh dưới ánh hoàng hôn khoảng 18:50–19:10.",
+        highlights: [
+          "Thưởng thức tiệc picnic vừa chuẩn bị tại bậc đá sạch ven biển hoặc trên cát mịn khi nắng đã dịu.",
+          "Ngắm bầu trời chuyển sắc vàng cam sau rặng dừa và khung cảnh hàng hải đặc trưng của Singapore.",
+          "75 phút hoàn toàn thư giãn, trò chuyện thoải mái không vội vã."
+        ],
+        transit: "Từ tầng 3 VivoCity đi tàu Sentosa Express tới Beach Station → xe trung chuyển bãi biển miễn phí (hoặc đi bộ 8 phút) ra bãi Siloso.",
+        note: "Tháng 12 mặt trời lặn khoảng 18:50–19:10, gió biển chiều tối rất dễ chịu.",
         warn: false,
-        rain: "Mưa thì ghé quán bar có mái che dọc bãi biển (Coastes / Ola) hoặc đi thẳng sang khu có mái che Resorts World."
+        rain: "Ghé các quán ven biển có mái che (Coastes / Ola Beach Club) hoặc di chuyển sớm sang hành lang có mái của Resorts World."
       },
       id: {
         short: "Sunset Siloso",
-        name: "Piknik Sunset Pantai Siloso (Sentosa)",
-        vibe: "Angin laut sore, piknik santai & langit oranye sunset (~18:50–19:10).",
-        transit: "Lantai 3 VivoCity naik Sentosa Express ke Beach Station → shuttle gratis ke Pantai Siloso (~20 mnt).",
-        why: "Momen puncak hari ini—buka bekal dari VivoCity sambil menikmati matahari terbenam di laut.",
-        tip: "Sunset Desember sekitar 18:50–19:10. Bisa duduk di tikar tipis atau tangga batu pinggir pantai.",
+        name: "Pantai Siloso · Piknik Senja Sentosa",
+        subtitle: "Angin laut, cakrawala Selat Singapura, dan puncak suasana santai hari ini",
+        why: "Setelah seharian menikmati taman, kuliner warisan, dan arsitektur kota, berpindah ke tepi pantai Sentosa menjadi klimaks paling berkesan. Pantai Siloso menghadap barat ke Selat Singapura—memperlihatkan siluet kapal dan langit keemasan saat sunset pukul 18:50–19:10.",
+        highlights: [
+          "Nikmati bekal segar dari VivoCity di tangga batu pinggir pantai atau hamparan pasir saat udara mulai sejuk.",
+          "Saksikan gradasi langit senja di balik deretan pohon palem dan jalur laut tersibuk dunia.",
+          "75 menit penuh untuk berbincang santai tanpa terburu-buru."
+        ],
+        transit: "Dari Lantai 3 VivoCity naik Sentosa Express ke Beach Station → shuttle pantai gratis (atau jalan 8 mnt) ke Pantai Siloso.",
+        note: "Sunset Desember berkisar 18:50–19:10; angin pantai sore sangat nyaman.",
         warn: false,
-        rain: "Kalau hujan, pindah ke kafe pantai beratap (Coastes / Ola) atau langsung ke area teduh Resorts World Sentosa."
+        rain: "Pindah ke area beratap tepi pantai (Coastes / Ola Beach Club) atau langsung ke koridor teduh Resorts World."
       },
       zh: {
         short: "Siloso 日落野餐",
-        name: "圣淘沙 Siloso 海滩日落野餐",
-        vibe: "吹海风、吃刚买的野餐大餐，看 18:50–19:10 的南洋金色晚霞。",
-        transit: "VivoCity 3 楼搭圣淘沙捷运至 Beach 站 → 转免费海滩接驳车或步行到 Siloso Beach（约 20 分钟）。",
-        why: "全天氛围最高潮：摊开超市战利品，配着落日余晖和海浪聊天放空。",
-        tip: "12 月日落约在 18:50–19:10，可带轻便野餐垫或直接坐海边干净石阶。",
+        name: "圣淘沙 Siloso 海滩 · 金色日落野餐",
+        subtitle: "吹海风看新加坡海峡货轮与晚霞，全天氛围最高潮",
+        why: "走过雨林、历史山丘、老茶楼与社区街巷后，傍晚跨海来到海滩野餐，让一整天的节奏由城入海、松弛收尾。Siloso 面向西方新加坡海峡，18:50–19:10 夕阳落下时，棕榈剪影与海面船影极具南洋电影感。",
+        highlights: [
+          "摊开 VivoCity 刚买的寿司、水果与冰饮，坐在干净的海滨石阶或沙滩上吹风小酌。",
+          "欣赏新加坡海峡独特的日落晚霞与远方航道灯火渐次亮起。",
+          "预留充裕的 75 分钟，不赶行程，尽情聊天放松。"
+        ],
+        transit: "VivoCity 3 楼乘圣淘沙捷运至 Beach 站 → 转免费海滩接驳车（或步行 8 分钟）直达 Siloso 海滩。",
+        note: "12 月日落高峰约在 18:50–19:10，傍晚海风凉爽舒适。",
         warn: false,
-        rain: "遇雨躲进海滩边有棚餐吧（Coastes / Ola），或提前进 Resorts World 室内连廊。"
+        rain: "遇雨可直接移步海滩边有棚餐吧（Coastes / Ola Beach Club），或提前转进 Resorts World 室内连廊。"
       }
     }
   },
   {
     num: 8,
-    act: 4,
     time: "19:20 – 21:05",
     startMin: 1160,
     endMin: 1265,
@@ -593,61 +738,84 @@ window.SG_STOPS = [
     destQuery: "Universal Studios Singapore Globe 098269",
     extraHomeUrl: "https://www.google.com/maps/dir/?api=1&origin=Universal+Studios+Singapore+098269&destination=Singapore+140161&travelmode=transit",
     mode: "transit",
+    transitType: "monorail",
     coords: [103.822667, 1.254201],
-    camera: { center: [103.822667, 1.254201], zoom: 16.5, pitch: 52, bearing: 20 },
-    legColor: "#6366f1",
+    camera: { center: [103.822667, 1.254201], zoom: 16.4, pitch: 26, bearing: 14 },
+    legColor: "#334155",
     legDashed: false,
     routeCoords: [
-      [103.813328, 1.254367], // Siloso
-      [103.8180, 1.2520],     // Beach Station
-      [103.822667, 1.254201]  // USS Globe
+      [103.813328, 1.254367],
+      [103.8180, 1.2520],
+      [103.822667, 1.254201]
     ],
     photo: "./images/stop-8.jpg",
-    photoFallback: "linear-gradient(135deg,#312e81,#1e1b4b)",
-    badges: [
-      { label: "Free Plaza Photo", color: "#6366f1" },
-      { label: "Return ~45m", color: "#475569" }
-    ],
+    photoFallback: "linear-gradient(135deg,#1e293b,#0f172a)",
+    timing: {
+      en: { commute: "20m + 45m home", stay: "40 min finale", leg: "Shuttle + Sentosa Express 1 stop · 20 min" },
+      vi: { commute: "20p + 45p về", stay: "40p chụp đêm", leg: "Xe trung chuyển + 1 trạm tàu · 20 phút" },
+      id: { commute: "20m + 45m pulang", stay: "40 mnt penutup", leg: "Shuttle + Sentosa Express 1 stop · 20 mnt" },
+      zh: { commute: "20 分 + 返程 45 分", stay: "夜景 40 分钟", leg: "接驳车 + 捷运 1 站 · 20 分钟" }
+    },
     i18n: {
       en: {
         short: "USS Globe & Home",
-        name: "Universal Studios Globe Night Photo & Return",
-        vibe: "Lit-up rotating USS Globe in the free outer plaza—perfect group finale shot.",
-        transit: "19:20 Beach Shuttle + Sentosa Express 1 stop to Resorts World (~20m). 20:20 return via Sentosa Express to VivoCity → Bus 61/100 or NE→EW MRT home to 140161 (~45m).",
-        why: "No ticket needed for the iconic globe plaza. Capture night group photos, grab a quick dessert & head back comfortably by ~21:05.",
-        tip: "Free Sentosa Express ride OUT to VivoCity! Tap the Return button below when ready to head back.",
+        name: "Universal Studios Globe · Night Finale",
+        subtitle: "The illuminated rotating globe in the open plaza—a crisp group sign-off",
+        why: "Located right along our return route on the Sentosa Express, the Universal Studios outer plaza is completely free to visit and looks its most dramatic after dark. Stopping here for 40 minutes gives guests an unmistakable Singapore keepsake photo before an effortless ride home.",
+        highlights: [
+          "Night group portrait in front of the mist-lit rotating Universal Globe—no park ticket required.",
+          "Stroll the breezy Resorts World waterfront promenade and grab a quick gelato or dessert.",
+          "Seamless return at 20:20: free Sentosa Express ride back to VivoCity, then Bus 61/100 or MRT home by ~21:05."
+        ],
+        transit: "19:20 Beach Shuttle + Sentosa Express (1 stop) to Resorts World (~20 min). Depart 20:20 via free monorail to VivoCity → Bus 61/100 or NE→EW MRT back to 140161 (~45 min).",
+        note: "Sentosa Express outbound from Sentosa back to VivoCity is completely free—no extra fare needed.",
         warn: false,
-        rain: "Resorts World plaza has wide covered walkways all the way from the monorail station to the globe edge."
+        rain: "Wide covered walkways run directly from Resorts World Station right up to the globe plaza edge."
       },
       vi: {
         short: "Quả cầu USS & Về",
-        name: "Chụp Đêm Quả Cầu Universal Studios & Về Nhà",
-        vibe: "Quả cầu USS phát sáng ngoài quảng trường miễn phí—ảnh kỷ niệm kết ngày tuyệt đẹp.",
-        transit: "19:20 xe trung chuyển + Sentosa Express 1 trạm tới Resorts World (~20p). 20:20 về lại VivoCity → Bus 61/100 hoặc tàu NE→EW về 140161 (~45p).",
-        why: "Không cần mua vé vào công viên, quảng trường bên ngoài chụp quả cầu lên đèn rất đẹp. Về tới nhà khoảng 21:05.",
-        tip: "Tàu Sentosa Express chiều RA về VivoCity hoàn toàn miễn phí!",
+        name: "Quả Cầu Universal Studios · Kết Ngày Lung Linh",
+        subtitle: "Biểu tượng quả cầu phát sáng ngoài quảng trường miễn phí",
+        why: "Nằm ngay trên đường về bằng tàu Sentosa Express, quảng trường bên ngoài Universal Studios hoàn toàn miễn phí và rực rỡ nhất khi lên đèn buổi tối. Dừng 40 phút giúp cả đoàn có bức ảnh kỷ niệm đặc trưng nhất của Singapore trước khi về nhà thật nhẹ nhàng.",
+        highlights: [
+          "Chụp ảnh nhóm ban đêm trước quả cầu Universal xoay sáng đèn trong làn sương—không cần mua vé vào cổng.",
+          "Dạo quảng trường Resorts World lộng gió hoặc thưởng thức món tráng miệng nhẹ.",
+          "Khởi hành về lúc 20:20: tàu Sentosa Express chiều ra VivoCity miễn phí, sau đó đi xe buýt 61/100 hoặc MRT về 140161 (~21:05)."
+        ],
+        transit: "19:20 xe trung chuyển + Sentosa Express (1 trạm) tới Resorts World (~20p). 20:20 về VivoCity miễn phí → Bus 61/100 hoặc MRT NE→EW về 140161 (~45p).",
+        note: "Tàu Sentosa Express chiều từ đảo ra lại VivoCity hoàn toàn miễn phí.",
         warn: false,
-        rain: "Lối đi từ ga Resorts World tới gần quả cầu có mái che rất rộng."
+        rain: "Lối đi từ ga Resorts World tới gần quảng trường quả cầu có mái che rất rộng."
       },
       id: {
         short: "Globe USS & Pulang",
-        name: "Foto Malam Globe Universal Studios & Pulang",
-        vibe: "Globe USS bercahaya di plaza luar gratis—foto grup penutup yang ikonik.",
-        transit: "19:20 shuttle + Sentosa Express 1 stop ke Resorts World (~20 mnt). 20:20 pulang via VivoCity → Bus 61/100 atau MRT NE→EW ke 140161 (~45 mnt).",
-        why: "Gratis tanpa tiket taman! Foto malam bareng di depan globe lalu pulang santai, tiba ~21:05.",
-        tip: "Sentosa Express arah KELUAR ke VivoCity gratis!",
+        name: "Globe Universal Studios · Penutup Malam",
+        subtitle: "Foto malam ikonik di plaza terbuka gratis sebelum perjalanan pulang",
+        why: "Berada tepat di jalur pulang Sentosa Express, plaza luar Universal Studios gratis dikunjungi dan tampil paling dramatis saat lampu malam menyala. Singgah 40 menit memberi foto kenangan khas Singapura sebelum pulang dengan santai.",
+        highlights: [
+          "Foto grup malam di depan Globe Universal yang berputar dan bercahaya—tanpa tiket taman.",
+          "Jalan santai di promenade Resorts World atau nikmati hidangan penutup ringan.",
+          "Pulang pukul 20:20: Sentosa Express gratis kembali ke VivoCity, lalu Bus 61/100 atau MRT tiba di 140161 ~21:05."
+        ],
+        transit: "19:20 shuttle + Sentosa Express (1 stop) ke Resorts World (~20 mnt). 20:20 pulang gratis ke VivoCity → Bus 61/100 atau MRT NE→EW ke 140161 (~45 mnt).",
+        note: "Sentosa Express arah keluar dari Sentosa ke VivoCity sepenuhnya gratis.",
         warn: false,
-        rain: "Area Resorts World punya koridor beratap luas dari stasiun monorel hingga dekat globe."
+        rain: "Koridor beratap luas menghubungkan langsung stasiun Resorts World hingga tepi plaza globe."
       },
       zh: {
-        short: "环球影城夜景返程",
-        name: "环球影城旋转地球仪夜景 & 返程",
-        vibe: "外广场免费打卡亮灯旋转地球仪，拍张全天完美收官合照。",
-        transit: "19:20 接驳车+捷运 1 站至 Resorts World（约 20 分钟）。20:20 启程返程：捷运回 VivoCity → 巴士 61/100 或紫线换绿线回 140161（约 45 分钟，21:05 到）。",
-        why: "外广场无需门票，亮灯后的地球仪夜景最出片，拍完逛逛即可舒心返程。",
-        tip: "圣淘沙捷运「出岛回 VivoCity」免费！点下方返程按钮可直接打开回 140161 的公共交通导航。",
+        short: "环球影城夜景",
+        name: "环球影城地球仪 · 夜景收官与返程",
+        subtitle: "外广场免票打卡亮灯旋转地球仪，完美合影收尾",
+        why: "正好位于圣淘沙捷运返程必经站，环球影城外广场无需门票，入夜后配合灯光和水雾效果最为出片。留出 40 分钟拍一张标志性合影，再顺路免费乘捷运出岛，收尾干净利落。",
+        highlights: [
+          "免票打卡亮灯旋转地球仪，拍下全天最具标志性的新加坡夜景合照。",
+          "沿 Resorts World 开放广场吹风散步，顺手买份甜品或冰淇淋。",
+          "20:20 从容返程：免费捷运回 VivoCity，换乘 61/100 巴士或地铁约 21:05 回到 140161。"
+        ],
+        transit: "19:20 海滩接驳车 + 圣淘沙捷运（1 站）至 Resorts World（约 20 分钟）。20:20 免费捷运回 VivoCity → 巴士 61/100 或紫线换绿线回 140161（约 45 分钟）。",
+        note: "圣淘沙捷运「出岛回 VivoCity」全程免费，刷卡不扣费。",
         warn: false,
-        rain: "Resorts World 捷运站出来一路都有宽大遮雨顶棚，雨天也能从容打卡。"
+        rain: "Resorts World 捷运站出来一路都有宽大遮雨顶棚直通地球仪广场边缘。"
       }
     }
   }
@@ -655,175 +823,227 @@ window.SG_STOPS = [
 
 window.SG_UI = {
   en: {
-    title: "Singapore One-Day Trail",
-    sub: "Sun, 6 Dec · 8 Stops · MRT & Bus",
+    title: "Singapore One-Day Guide",
+    sub: "Sunday, 6 Dec · 8 Curated Stops",
+    layersBtn: "Map",
+    layersTitle: "Map Style",
+    showRoutes: "Show Route Path",
+    routeHint: "Active stop's transit leg highlights on the map.",
+    styleOneMap: "OneMap SG",
+    styleNight: "Night Map",
+    styleSat: "Satellite",
     rainBtn: "Rain Plan B",
-    rainOn: "Rain Mode ON",
-    rainPrefix: "🌧️ Rain Plan B: ",
+    rainOn: "Rain Plan B",
+    rainPrefix: "Rain Plan B",
+    tipsBtn: "Essentials",
     gpsBtn: "Locate Me",
     gpsActive: "GPS Active",
     gpsDenied: "GPS Off",
     overviewBtn: "Overview",
-    expandMap: "Full Map",
-    collapseMap: "Split View",
-    exploreMap: "Explore Map",
-    backStory: "Back to Guide",
+    timelineBtn: "Timeline",
+    cardsBtn: "Guide",
+    mapOnly: "Full Map",
+    backGuide: "Show Card",
+    hideGuide: "Map",
+    guideBtn: "Guide",
+    detailsBtn: "Details",
+    hideDetailsBtn: "Close",
     navBtn: "Navigate Here",
     planRouteBtn: "From Prev Stop",
-    detailsBtn: "Details",
-    hideDetailsBtn: "Map View",
-    tipsBtn: "SG Tips",
-    pinBtn: "Map Pin",
-    focusBtn: "Show on Map",
-    returnBtn: "Return → 140161",
     walkBtn: "Walking Route",
+    returnBtn: "Return to 140161",
     copyOk: "Copied",
     nowTag: "NOW",
-    away: (km) => km < 1 ? `${Math.round(km * 1000)} m away` : `${km.toFixed(1)} km away`,
-    sunsetIn: (m) => m > 0 ? `Sunset in ${Math.floor(m/60)}h ${m%60}m` : "Sunset / Evening",
-    nextStop: "Next",
-    allDone: "All 8 Stops Done!",
     visited: "Visited",
-    markVisited: "Mark done",
-    styleOneMap: "OneMap SG",
-    style3D: "Satellite",
-    styleClean: "Night",
+    markVisited: "Mark Visited",
+    allDone: "All 8 Stops Completed",
+    secWhy: "Why Here",
+    secSee: "What to See & Experience",
+    secTransit: "Getting There",
+    secNote: "Host Note",
+    exitPinTitle: "Tanglin Gate South Exit (259569)",
+    timingSensitive: "Timing sensitive",
+    away: (km) => km < 1 ? `${Math.round(km * 1000)} m away` : `${km.toFixed(1)} km away`,
+    sunsetIn: (m) => m > 0 ? `Sunset in ${Math.floor(m/60)}h ${m%60}m` : "Evening",
+    timelineTitle: "Full Day Timeline",
+    timelineSub: "09:30 – 21:05 · ~3h 15m total transit across 8 stops",
+    startNode: "09:30 · Depart Queenstown (140161)",
+    endNode: "20:20 → 21:05 · Return to 140161 (~45 min via Sentosa Express + Bus/MRT)",
     tipsTitle: "Singapore Sunday Essentials",
     tips: [
-      "💳 Tap any Visa / Mastercard / Apple Pay / Google Pay directly at MRT & bus gates—no transit card needed.",
-      "🌧️ December is Northeast Monsoon season: carry a compact umbrella and toggle Rain Plan B anytime.",
-      "🥟 Red Star pushcart dim sum stops around 14:00 (lunch ends 15:00)—aim to arrive by 13:40 & book ahead.",
-      "🌳 Fort Canning Tree Tunnel gets 20–40 min queues at Sunday midday—watch the clock before dim sum.",
-      "🏝️ Sentosa Express ride OUT from Sentosa back to VivoCity is completely FREE."
+      { head: "Contactless Transit", body: "Tap any Visa, Mastercard, Apple Pay, or Google Pay directly at MRT & bus readers—no transit card required." },
+      { head: "December Monsoon", body: "Carry a compact umbrella. Toggle Rain Plan B in the top bar anytime for sheltered alternatives at every stop." },
+      { head: "Red Star Dim Sum (14:00 Cutoff)", body: "Pushcarts wrap up around 14:00 (lunch ends 15:00). Aim to arrive by 13:40 and book a Sunday table in advance." },
+      { head: "Fort Canning Midday Queue", body: "The Tree Tunnel often draws 20–40 min Sunday queues—keep an eye on the clock so dim sum stays unhurried." },
+      { head: "Free Sentosa Return", body: "Sentosa Express monorail outbound from Sentosa back to VivoCity is completely free." }
     ]
   },
   vi: {
-    title: "Hành Trình 1 Ngày Singapore",
-    sub: "Chủ Nhật 06/12 · 8 Điểm · MRT & Bus",
+    title: "Cẩm Nang 1 Ngày Singapore",
+    sub: "Chủ Nhật 06/12 · 8 Điểm Tuyển Chọn",
+    layersBtn: "Bản đồ",
+    layersTitle: "Chế độ bản đồ",
+    showRoutes: "Hiện tuyến đường",
+    routeHint: "Chặng di chuyển tới điểm đang chọn sẽ được tô đậm trên bản đồ.",
+    styleOneMap: "OneMap SG",
+    styleNight: "Bản đồ đêm",
+    styleSat: "Vệ tinh",
     rainBtn: "Phương án Mưa",
-    rainOn: "Đang bật Mưa",
-    rainPrefix: "🌧️ Khi trời mưa: ",
+    rainOn: "Phương án Mưa",
+    rainPrefix: "Phương án Mưa",
+    tipsBtn: "Lưu ý",
     gpsBtn: "Vị trí tôi",
     gpsActive: "Đang định vị",
     gpsDenied: "GPS tắt",
     overviewBtn: "Toàn tuyến",
-    expandMap: "Mở rộng bản đồ",
-    collapseMap: "Thu gọn",
-    exploreMap: "Xem bản đồ tự do",
-    backStory: "Về lịch trình",
+    timelineBtn: "Lịch trình",
+    cardsBtn: "Chi tiết",
+    mapOnly: "Toàn màn hình",
+    backGuide: "Hiện thẻ",
+    hideGuide: "Bản đồ",
+    guideBtn: "Lịch trình",
+    detailsBtn: "Chi tiết",
+    hideDetailsBtn: "Đóng",
     navBtn: "Chỉ đường ngay",
     planRouteBtn: "Từ điểm trước",
-    detailsBtn: "Chi tiết",
-    hideDetailsBtn: "Xem bản đồ",
-    tipsBtn: "Mẹo đi SG",
-    pinBtn: "Vị trí",
-    focusBtn: "Xem trên bản đồ",
-    returnBtn: "Về → 140161",
     walkBtn: "Đường đi bộ",
+    returnBtn: "Về 140161",
     copyOk: "Đã chép",
     nowTag: "HIỆN TẠI",
-    away: (km) => km < 1 ? `Cách ${Math.round(km * 1000)} m` : `Cách ${km.toFixed(1)} km`,
-    sunsetIn: (m) => m > 0 ? `Còn ${Math.floor(m/60)}g ${m%60}p tới hoàng hôn` : "Hoàng hôn / Tối",
-    nextStop: "Điểm kế",
-    allDone: "Hoàn thành 8/8!",
     visited: "Đã đi",
     markVisited: "Đánh dấu",
-    styleOneMap: "OneMap SG",
-    style3D: "Vệ tinh",
-    styleClean: "Đêm",
-    tipsTitle: "Lưu ý nhanh khi đi chơi Singapore",
+    allDone: "Hoàn thành 8/8 điểm",
+    secWhy: "Vì sao chọn nơi này",
+    secSee: "Trải nghiệm & Điểm nhấn",
+    secTransit: "Cách di chuyển",
+    secNote: "Lưu ý từ chủ nhà",
+    exitPinTitle: "Cổng Nam Tanglin Gate (259569)",
+    timingSensitive: "Lưu ý giờ giấc",
+    away: (km) => km < 1 ? `Cách ${Math.round(km * 1000)} m` : `Cách ${km.toFixed(1)} km`,
+    sunsetIn: (m) => m > 0 ? `Hoàng hôn sau ${Math.floor(m/60)}g ${m%60}p` : "Buổi tối",
+    timelineTitle: "Lịch Trình Cả Ngày",
+    timelineSub: "09:30 – 21:05 · Tổng di chuyển ~3g 15p qua 8 điểm",
+    startNode: "09:30 · Xuất phát Queenstown (140161)",
+    endNode: "20:20 → 21:05 · Về lại 140161 (~45 phút qua Sentosa Express + Bus/MRT)",
+    tipsTitle: "Lưu Ý Khi Đi Chơi Singapore",
     tips: [
-      "💳 Chạm thẳng thẻ Visa / Mastercard / Apple Pay / Google Pay tại cổng MRT & xe buýt, không cần mua thẻ riêng.",
-      "🌧️ Tháng 12 là mùa mưa gió mùa: mang ô nhỏ và bật nút Phương án Mưa bất cứ lúc nào.",
-      "🥟 Xe đẩy dim sum Red Star nghỉ khoảng 14:00 (đóng 15:00)—nên tới trước 13:40 và đặt bàn trước.",
-      "🌳 Fort Canning Tree Tunnel trưa Chủ nhật hay xếp hàng 20–40 phút—căn giờ để kịp ăn trưa.",
-      "🏝️ Chiều về từ đảo Sentosa ra VivoCity bằng Sentosa Express hoàn toàn MIỄN PHÍ."
+      { head: "Đi tàu & xe buýt không cần thẻ riêng", body: "Chạm trực tiếp Visa, Mastercard, Apple Pay hoặc Google Pay tại cổng MRT và xe buýt." },
+      { head: "Mùa mưa tháng 12", body: "Nên mang ô nhỏ; bật nút Phương án Mưa ở góc trên bất cứ lúc nào để xem điểm trú mưa cho từng chặng." },
+      { head: "Red Star Dim Sum (14:00 dừng xe đẩy)", body: "Xe đẩy nghỉ khoảng 14:00 (đóng 15:00). Nên ngồi bàn trước 13:40 và đặt bàn trước." },
+      { head: "Xếp hàng Fort Canning", body: "Trưa Chủ nhật Tree Tunnel hay chờ 20–40 phút—căn giờ để kịp ăn trưa." },
+      { head: "Chiều ra đảo Sentosa miễn phí", body: "Tàu Sentosa Express chiều về lại VivoCity hoàn toàn miễn phí." }
     ]
   },
   id: {
-    title: "Rute 1 Hari Singapura",
-    sub: "Minggu, 6 Des · 8 Stop · MRT & Bus",
+    title: "Panduan Sehari Singapura",
+    sub: "Minggu, 6 Des · 8 Destinasi Pilihan",
+    layersBtn: "Peta",
+    layersTitle: "Gaya Peta",
+    showRoutes: "Tampilkan Rute",
+    routeHint: "Rute menuju destinasi aktif akan disorot pada peta.",
+    styleOneMap: "OneMap SG",
+    styleNight: "Peta Malam",
+    styleSat: "Satelit",
     rainBtn: "Opsi Hujan",
-    rainOn: "Mode Hujan",
-    rainPrefix: "🌧️ Jika hujan: ",
+    rainOn: "Opsi Hujan",
+    rainPrefix: "Opsi Hujan",
+    tipsBtn: "Info Penting",
     gpsBtn: "Lokasi Saya",
     gpsActive: "GPS Aktif",
     gpsDenied: "GPS Mati",
     overviewBtn: "Semua Rute",
-    expandMap: "Peta Penuh",
-    collapseMap: "Bagi Layar",
-    exploreMap: "Jelajah Peta",
-    backStory: "Kembali",
+    timelineBtn: "Timeline",
+    cardsBtn: "Panduan",
+    mapOnly: "Peta Penuh",
+    backGuide: "Lihat Kartu",
+    hideGuide: "Peta",
+    guideBtn: "Panduan",
+    detailsBtn: "Detail",
+    hideDetailsBtn: "Tutup",
     navBtn: "Navigasi",
     planRouteBtn: "Dari Stop Lalu",
-    detailsBtn: "Detail",
-    hideDetailsBtn: "Lihat Peta",
-    tipsBtn: "Tips SG",
-    pinBtn: "Pin Peta",
-    focusBtn: "Lihat di Peta",
-    returnBtn: "Pulang → 140161",
     walkBtn: "Rute Jalan",
+    returnBtn: "Pulang ke 140161",
     copyOk: "Tersalin",
     nowTag: "SEKARANG",
-    away: (km) => km < 1 ? `${Math.round(km * 1000)} m lagi` : `${km.toFixed(1)} km lagi`,
-    sunsetIn: (m) => m > 0 ? `Sunset ${Math.floor(m/60)}j ${m%60}m lagi` : "Sunset / Malam",
-    nextStop: "Berikutnya",
-    allDone: "Selesai 8/8!",
     visited: "Selesai",
     markVisited: "Tandai",
-    styleOneMap: "OneMap SG",
-    style3D: "Satelit",
-    styleClean: "Malam",
-    tipsTitle: "Tips Praktis Hari Minggu di Singapura",
+    allDone: "Semua 8 Stop Selesai",
+    secWhy: "Mengapa Tempat Ini",
+    secSee: "Yang Dilihat & Dinikmati",
+    secTransit: "Cara Menuju ke Sini",
+    secNote: "Catatan Tuan Rumah",
+    exitPinTitle: "Pintu Selatan Tanglin Gate (259569)",
+    timingSensitive: "Perhatikan waktu",
+    away: (km) => km < 1 ? `${Math.round(km * 1000)} m lagi` : `${km.toFixed(1)} km lagi`,
+    sunsetIn: (m) => m > 0 ? `Sunset ${Math.floor(m/60)}j ${m%60}m lagi` : "Malam",
+    timelineTitle: "Timeline Seharian",
+    timelineSub: "09:30 – 21:05 · Total perjalanan ~3j 15m (8 stop)",
+    startNode: "09:30 · Berangkat dari Queenstown (140161)",
+    endNode: "20:20 → 21:05 · Pulang ke 140161 (~45 mnt via Sentosa Express + Bus/MRT)",
+    tipsTitle: "Info Praktis Hari Minggu",
     tips: [
-      "💳 Langsung tap Visa / Mastercard / Apple Pay / Google Pay di gerbang MRT & bus—tidak perlu beli kartu khusus.",
-      "🌧️ Desember musim hujan monsun: bawa payung lipat dan aktifkan Opsi Hujan kapan saja.",
-      "🥟 Kereta dim sum Red Star berhenti ~14:00 (tutup 15:00)—usahakan tiba sebelum 13:40 & reservasi dulu.",
-      "🌳 Antrean Tree Tunnel Fort Canning bisa 20–40 menit saat Minggu siang—jaga waktu sebelum makan siang.",
-      "🏝️ Sentosa Express arah KELUAR dari Sentosa kembali ke VivoCity GRATIS."
+      { head: "Transportasi Tanpa Kartu Khusus", body: "Langsung tap Visa, Mastercard, Apple Pay, atau Google Pay di gerbang MRT & bus." },
+      { head: "Musim Hujan Desember", body: "Bawa payung lipat; aktifkan tombol Opsi Hujan kapan saja untuk alternatif indoor tiap destinasi." },
+      { head: "Red Star Dim Sum (Tutup Kereta 14:00)", body: "Kereta dim sum berhenti sekitar 14:00 (tutup 15:00). Usahakan tiba sebelum 13:40 dan reservasi dulu." },
+      { head: "Antrean Fort Canning", body: "Minggu siang antrean Tree Tunnel bisa 20–40 menit—jaga waktu sebelum makan siang." },
+      { head: "Sentosa Express Pulang Gratis", body: "Perjalanan keluar dari Sentosa kembali ke VivoCity sepenuhnya gratis." }
     ]
   },
   zh: {
-    title: "新加坡一日实景导览",
-    sub: "12月6日 周日 · 8站 · 地铁 + 公交",
+    title: "新加坡一日私享导览",
+    sub: "12月6日 周日 · 8 站精选路线",
+    layersBtn: "图层",
+    layersTitle: "切换底图",
+    showRoutes: "显示路线轨迹",
+    routeHint: "当前选中站点的交通段将在地图上高亮显示。",
+    styleOneMap: "新加坡官方图",
+    styleNight: "暗夜官方图",
+    styleSat: "实景卫星",
     rainBtn: "雨天预案",
-    rainOn: "已开雨天预案",
-    rainPrefix: "🌧️ 雨天 Plan B：",
+    rainOn: "雨天预案",
+    rainPrefix: "雨天预案",
+    tipsBtn: "出行贴士",
     gpsBtn: "我的位置",
     gpsActive: "定位中",
     gpsDenied: "未开定位",
     overviewBtn: "看全程",
-    expandMap: "放大地图",
-    collapseMap: "恢复分屏",
-    exploreMap: "自由缩放地图",
-    backStory: "返回行程",
-    navBtn: "实时导航去这里",
+    timelineBtn: "时间轴",
+    cardsBtn: "导览",
+    mapOnly: "全屏看图",
+    backGuide: "显示卡片",
+    hideGuide: "看地图",
+    guideBtn: "导览",
+    detailsBtn: "详情",
+    hideDetailsBtn: "收起",
+    navBtn: "实时导航",
     planRouteBtn: "上一站路线",
-    detailsBtn: "展开详情",
-    hideDetailsBtn: "收起看图",
-    tipsBtn: "实用贴士",
-    pinBtn: "地图定位",
-    focusBtn: "地图聚焦",
-    returnBtn: "返程 → 140161",
     walkBtn: "步行路线",
+    returnBtn: "返程 140161",
     copyOk: "已复制",
     nowTag: "当前",
-    away: (km) => km < 1 ? `距你 ${Math.round(km * 1000)} m` : `距你 ${km.toFixed(1)} km`,
-    sunsetIn: (m) => m > 0 ? `距日落 ${Math.floor(m/60)}h ${m%60}m` : "日落 / 夜景时段",
-    nextStop: "下一站",
-    allDone: "8 站全部打卡完成！",
     visited: "已打卡",
-    markVisited: "打卡",
-    styleOneMap: "官方图",
-    style3D: "卫星图",
-    styleClean: "暗夜图",
-    tipsTitle: "新加坡周日出行实用贴士",
+    markVisited: "标记已去",
+    allDone: "8 站全部完成",
+    secWhy: "为什么选这里",
+    secSee: "核心看点与体验",
+    secTransit: "交通路线",
+    secNote: "主人贴士",
+    exitPinTitle: "植物园南门出口 Tanglin Gate (259569)",
+    timingSensitive: "注意时间节点",
+    away: (km) => km < 1 ? `距你 ${Math.round(km * 1000)} m` : `距你 ${km.toFixed(1)} km`,
+    sunsetIn: (m) => m > 0 ? `距日落 ${Math.floor(m/60)}h ${m%60}m` : "夜间时段",
+    timelineTitle: "全天完整时间轴",
+    timelineSub: "09:30 – 21:05 · 8 站累计通行约 3 小时 15 分钟",
+    startNode: "09:30 · 从女皇镇出发（140161）",
+    endNode: "20:20 → 21:05 · 返程回 140161（圣淘沙捷运 + 61/100 巴士或地铁，约 45 分钟）",
+    tipsTitle: "新加坡周日出行贴士",
     tips: [
-      "💳 地铁和公交直接刷 Visa / Mastercard / Apple Pay / Google Pay，无需另买交通卡。",
-      "🌧️ 12 月东北季风易有午后阵雨，随身带晴雨伞，顶部可随时一键开启「雨天预案」。",
-      "🥟 红星酒家手推车约 14:00 收车（午市 15:00 结束），建议提前订位并争取 13:40 前落座。",
-      "🌳 福康宁树洞周日中午常排队 20–40 分钟，注意控制时间避免错过红星推车点心。",
-      "🏝️ 圣淘沙捷运「出岛回 VivoCity」完全免费。"
+      { head: "直接刷卡乘车", body: "地铁和公交直接刷 Visa、Mastercard、Apple Pay 或 Google Pay，无需另买交通卡。" },
+      { head: "12 月季风阵雨", body: "随身带轻便晴雨伞，顶部可随时一键开启「雨天预案」查看每站室内替代方案。" },
+      { head: "红星酒家 14:00 截车", body: "手推车点心约 14:00 收车（午市 15:00 结束），建议提前订位并争取 13:40 前落座。" },
+      { head: "福康宁树洞排队", body: "周日中午排队常需 20–40 分钟，注意把控时间以免错过红星早茶。" },
+      { head: "圣淘沙出岛免费", body: "圣淘沙捷运从岛上返回 VivoCity 全程免费，刷卡不扣费。" }
     ]
   }
 };
@@ -833,9 +1053,6 @@ window.sgLiveNavUrl = (stop) =>
 
 window.sgNavUrl = (stop) =>
   `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent("Singapore " + stop.originPostal)}&destination=${encodeURIComponent(stop.destQuery)}&travelmode=${stop.mode}`;
-
-window.sgPinUrl = (stop) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stop.destQuery)}`;
 
 window.sgHaversineKm = (lat1, lon1, lat2, lon2) => {
   const R = 6371;
@@ -863,206 +1080,14 @@ window.sgCopyText = async (text, btn) => {
     document.execCommand("copy");
     ta.remove();
   }
-  const orig = btn.dataset.orig || btn.textContent;
+  const labelSpan = btn.querySelector(".copy-label");
+  if (!labelSpan) return;
+  const orig = btn.dataset.orig || labelSpan.textContent;
   btn.dataset.orig = orig;
   btn.classList.add("copied");
-  btn.textContent = "✓ " + text;
+  labelSpan.textContent = text + " · " + SG_UI[window.__SG_LANG || "en"].copyOk;
   setTimeout(() => {
     btn.classList.remove("copied");
-    btn.textContent = orig;
+    labelSpan.textContent = orig;
   }, 1500);
-};
-
-
-window.SG_BADGES_I18N = {
-  1: {
-    en: [["EW Green","#009645"],["CC Yellow","#d97706"],["30 min","#475569"]],
-    vi: [["Tuyến Xanh EW","#009645"],["Tuyến Vàng CC","#d97706"],["30 phút","#475569"]],
-    id: [["Hijau EW","#009645"],["Kuning CC","#d97706"],["30 mnt","#475569"]],
-    zh: [["绿线 EW","#009645"],["黄线 CC","#d97706"],["约 30 分钟","#475569"]]
-  },
-  2: {
-    en: [["CC Yellow · 2 stops","#d97706"],["North → South Walk","#15803d"]],
-    vi: [["Tuyến Vàng CC · 2 trạm","#d97706"],["Đi bộ Bắc → Nam","#15803d"]],
-    id: [["Kuning CC · 2 stop","#d97706"],["Jalan Utara → Selatan","#15803d"]],
-    zh: [["黄线 CC · 2 站","#d97706"],["北进南出不走回头路","#15803d"]]
-  },
-  3: {
-    en: [["Bus 123 Direct","#0f766e"],["26 min","#475569"]],
-    vi: [["Xe buýt 123 thẳng","#0f766e"],["26 phút","#475569"]],
-    id: [["Bus 123 Langsung","#0f766e"],["26 mnt","#475569"]],
-    zh: [["123 路巴士直达","#0f766e"],["约 26 分钟","#475569"]]
-  },
-  4: {
-    en: [["DT Blue · 1 stop","#005ec4"],["18 min","#475569"],["⚠️ 14:00 Cart Cutoff","#dc2626"]],
-    vi: [["Tuyến Xanh DT · 1 trạm","#005ec4"],["18 phút","#475569"],["⚠️ Xe đẩy nghỉ 14:00","#dc2626"]],
-    id: [["Biru DT · 1 stop","#005ec4"],["18 mnt","#475569"],["⚠️ Kereta tutup 14:00","#dc2626"]],
-    zh: [["蓝线 DT · 1 站","#005ec4"],["约 18 分钟","#475569"],["⚠️ 推车 14:00 收车","#dc2626"]]
-  },
-  5: {
-    en: [["City Walk","#475569"],["Coffee + HDB + Art Deco","#9d5b25"]],
-    vi: [["Đi bộ dạo phố","#475569"],["Cà phê + HDB + Phố cổ","#9d5b25"]],
-    id: [["Jalan Santai","#475569"],["Kopi + HDB + Art Deco","#9d5b25"]],
-    zh: [["城市漫步","#475569"],["咖啡 + 组屋 + 老建筑","#9d5b25"]]
-  },
-  6: {
-    en: [["TE Brown · 1 stop","#9d5b25"],["NE Purple · 1 stop","#9900aa"],["26 min","#475569"]],
-    vi: [["Tuyến Nâu TE · 1 trạm","#9d5b25"],["Tuyến Tím NE · 1 trạm","#9900aa"],["26 phút","#475569"]],
-    id: [["Cokelat TE · 1 stop","#9d5b25"],["Ungu NE · 1 stop","#9900aa"],["26 mnt","#475569"]],
-    zh: [["棕线 TE · 1 站","#9d5b25"],["紫线 NE · 1 站","#9900aa"],["约 26 分钟","#475569"]]
-  },
-  7: {
-    en: [["Sentosa Express","#ea580c"],["Free Beach Shuttle","#0284c7"],["🌅 Sunset ~19:00","#d97706"]],
-    vi: [["Tàu Sentosa Express","#ea580c"],["Xe bãi biển miễn phí","#0284c7"],["🌅 Hoàng hôn ~19:00","#d97706"]],
-    id: [["Sentosa Express","#ea580c"],["Shuttle Pantai Gratis","#0284c7"],["🌅 Sunset ~19:00","#d97706"]],
-    zh: [["圣淘沙捷运","#ea580c"],["免费海滩接驳车","#0284c7"],["🌅 日落约 19:00","#d97706"]]
-  },
-  8: {
-    en: [["Free Plaza Photo","#6366f1"],["Return ~45m","#475569"]],
-    vi: [["Quảng trường miễn phí","#6366f1"],["Về nhà ~45p","#475569"]],
-    id: [["Plaza Gratis","#6366f1"],["Pulang ~45 mnt","#475569"]],
-    zh: [["外广场免费打卡","#6366f1"],["返程约 45 分钟","#475569"]]
-  }
-};
-
-window.SG_EXTRA_UI = {
-  en: {
-    layersBtn: "Map",
-    layersTitle: "Map Style",
-    showRoutes: "Show Route Path",
-    routeHint: "Highlighted line = current stop's MRT/bus/walk leg",
-    mapOnly: "Map Only",
-    guideBtn: "Guide",
-    hideGuide: "Map",
-    exitPinTitle: "Tanglin Gate South Exit (259569)"
-  },
-  vi: {
-    layersBtn: "Bản đồ",
-    layersTitle: "Chế độ bản đồ",
-    showRoutes: "Hiện tuyến đường",
-    routeHint: "Đường tô đậm = chặng MRT/xe buýt/đi bộ tới điểm đang chọn",
-    mapOnly: "Chỉ bản đồ",
-    guideBtn: "Lịch trình",
-    hideGuide: "Bản đồ",
-    exitPinTitle: "Cổng Nam Tanglin Gate (259569)"
-  },
-  id: {
-    layersBtn: "Peta",
-    layersTitle: "Tampilan Peta",
-    showRoutes: "Tampilkan Rute",
-    routeHint: "Garis terang = rute MRT/bus/jalan menuju stop aktif",
-    mapOnly: "Peta Saja",
-    guideBtn: "Panduan",
-    hideGuide: "Peta",
-    exitPinTitle: "Pintu Selatan Tanglin Gate (259569)"
-  },
-  zh: {
-    layersBtn: "图层",
-    layersTitle: "切换底图",
-    showRoutes: "显示路线轨迹",
-    routeHint: "高亮彩线 = 当前这一站的地铁/公交/步行段（按新加坡地铁线路配色）",
-    mapOnly: "全屏看图",
-    guideBtn: "行程",
-    hideGuide: "看地图",
-    exitPinTitle: "植物园南门出口 Tanglin Gate (259569)"
-  }
-};
-
-
-window.SG_TIMING = {
-  1: {
-    icon: "🚇",
-    en: { commute: "30m transit", stay: "35m stay", leg: "Walk 11m + EW→CC MRT · 30 min" },
-    vi: { commute: "30p đi chuyển", stay: "35p ăn sáng", leg: "Đi bộ 11p + MRT EW→CC · 30 phút" },
-    id: { commute: "30m perjalanan", stay: "35m santai", leg: "Jalan 11m + MRT EW→CC · 30 mnt" },
-    zh: { commute: "通勤 30 分钟", stay: "停留 35 分钟", leg: "步行 11 分 + 绿线换黄线 · 30 分钟" }
-  },
-  2: {
-    icon: "🚇",
-    en: { commute: "10m transit", stay: "90m walk", leg: "CC Yellow 2 stops · 10 min" },
-    vi: { commute: "10p tàu MRT", stay: "90p dạo vườn", leg: "Tuyến Vàng CC 2 trạm · 10 phút" },
-    id: { commute: "10m MRT", stay: "90m jalan", leg: "Kuning CC 2 stop · 10 mnt" },
-    zh: { commute: "通勤 10 分钟", stay: "穿园 90 分钟", leg: "黄线 CC 2 站直达北门 · 10 分钟" }
-  },
-  3: {
-    icon: "🚌",
-    en: { commute: "26m bus", stay: "45m visit", leg: "Walk 4m + Bus 123 direct · 26 min" },
-    vi: { commute: "26p xe buýt", stay: "45p tham quan", leg: "Đi bộ 4p + Xe buýt 123 · 26 phút" },
-    id: { commute: "26m bus", stay: "45m kunjungan", leg: "Jalan 4m + Bus 123 · 26 mnt" },
-    zh: { commute: "通勤 26 分钟", stay: "游玩 45 分钟", leg: "步行 4 分 + 123 路巴士直达 · 26 分钟" }
-  },
-  4: {
-    icon: "🚇",
-    en: { commute: "18m transit", stay: "70m lunch", leg: "Walk 7m + DT Blue 1 stop · 18 min" },
-    vi: { commute: "18p tàu MRT", stay: "70p ăn trưa", leg: "Đi bộ 7p + Tuyến Xanh DT · 18 phút" },
-    id: { commute: "18m MRT", stay: "70m makan", leg: "Jalan 7m + Biru DT 1 stop · 18 mnt" },
-    zh: { commute: "通勤 18 分钟", stay: "用餐 70 分钟", leg: "步行 7 分 + 蓝线 DT 1 站 · 18 分钟" }
-  },
-  5: {
-    icon: "🚶",
-    en: { commute: "22m walk", stay: "68m explore", leg: "Walk 10m coffee + 12m Tiong Bahru · 22 min" },
-    vi: { commute: "22p đi bộ", stay: "68p dạo phố", leg: "Đi bộ 10p cà phê + 12p phố cổ · 22 phút" },
-    id: { commute: "22m jalan", stay: "68m jelajah", leg: "Jalan 10m kopi + 12m Tiong Bahru · 22 mnt" },
-    zh: { commute: "步行 22 分钟", stay: "逛拍 68 分钟", leg: "步行 10 分咖啡 + 12 分进中峇鲁 · 22 分钟" }
-  },
-  6: {
-    icon: "🚇",
-    en: { commute: "26m transit", stay: "50m shop", leg: "TE Brown 1 stop → NE Purple 1 stop · 26 min" },
-    vi: { commute: "26p tàu MRT", stay: "50p mua đồ", leg: "Nâu TE → Tím NE · 26 phút" },
-    id: { commute: "26m MRT", stay: "50m belanja", leg: "Cokelat TE → Ungu NE · 26 mnt" },
-    zh: { commute: "通勤 26 分钟", stay: "采购 50 分钟", leg: "棕线 TE → 紫线 NE 直通商场 · 26 分钟" }
-  },
-  7: {
-    icon: "🚝",
-    en: { commute: "20m monorail", stay: "75m sunset", leg: "Sentosa Express + Free Beach Shuttle · 20 min" },
-    vi: { commute: "20p tàu đảo", stay: "75p hoàng hôn", leg: "Sentosa Express + Xe miễn phí · 20 phút" },
-    id: { commute: "20m monorel", stay: "75m sunset", leg: "Sentosa Express + Shuttle gratis · 20 mnt" },
-    zh: { commute: "进岛 20 分钟", stay: "日落 75 分钟", leg: "圣淘沙捷运 + 免费海滩接驳车 · 20 分钟" }
-  },
-  8: {
-    icon: "🚝",
-    en: { commute: "20m + 45m home", stay: "40m photos", leg: "Shuttle + Express 1 stop · 20 min (Return 45m)" },
-    vi: { commute: "20p + 45p về", stay: "40p chụp đêm", leg: "Xe trung chuyển + 1 trạm · 20p (Về 45p)" },
-    id: { commute: "20m + 45m pulang", stay: "40m foto", leg: "Shuttle + 1 stop · 20 mnt (Pulang 45m)" },
-    zh: { commute: "20 分 + 返程 45 分", stay: "夜景 40 分钟", leg: "接驳车 + 捷运 1 站 · 20 分钟（返程 45 分）" }
-  }
-};
-
-window.SG_TL_UI = {
-  en: {
-    timelineBtn: "Timeline",
-    cardsBtn: "Cards",
-    timelineTitle: "Full Day Timeline",
-    timelineSub: "09:30 – 21:05 · Total transit ~3h 15m across 8 stops",
-    startNode: "09:30 · Depart Queenstown (140161)",
-    endNode: "20:20 → 21:05 · Return to 140161 (~45 min via Sentosa Express + Bus 61/100 or MRT)",
-    tapHint: "Tap any stop to fly there on the map"
-  },
-  vi: {
-    timelineBtn: "Lịch trình",
-    cardsBtn: "Thẻ chi tiết",
-    timelineTitle: "Lịch Trình Cả Ngày",
-    timelineSub: "09:30 – 21:05 · Tổng di chuyển ~3g 15p qua 8 điểm",
-    startNode: "09:30 · Xuất phát từ Queenstown (140161)",
-    endNode: "20:20 → 21:05 · Về lại 140161 (~45 phút qua Sentosa Express + Bus/MRT)",
-    tapHint: "Chạm bất kỳ điểm nào để bản đồ bay tới"
-  },
-  id: {
-    timelineBtn: "Timeline",
-    cardsBtn: "Kartu",
-    timelineTitle: "Timeline Seharian",
-    timelineSub: "09:30 – 21:05 · Total perjalanan ~3j 15m (8 stop)",
-    startNode: "09:30 · Berangkat dari Queenstown (140161)",
-    endNode: "20:20 → 21:05 · Pulang ke 140161 (~45 mnt via Sentosa Express + Bus/MRT)",
-    tapHint: "Ketuk destinasi mana saja untuk melihat di peta"
-  },
-  zh: {
-    timelineBtn: "时间轴",
-    cardsBtn: "卡片视图",
-    timelineTitle: "全天完整时间轴",
-    timelineSub: "09:30 – 21:05 · 8 站累计通行约 3 小时 15 分钟",
-    startNode: "09:30 · 从女皇镇出发（140161）",
-    endNode: "20:20 → 21:05 · 返程回 140161（圣淘沙捷运 + 61/100 巴士或地铁，约 45 分钟）",
-    tapHint: "点任意一站即可在地图上飞行聚焦"
-  }
 };
