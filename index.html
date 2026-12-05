@@ -219,7 +219,21 @@
       cursor: pointer; transition: transform 0.22s cubic-bezier(.22,1,.36,1), background 0.18s;
     }
     .pin-marker.start-pin {
-      width: 26px; height: 26px; border-radius: 8px; background: var(--ink);
+      width: 24px; height: 24px; border-radius: 50%; background: #475569; border-width: 2px;
+    }
+    .anchor-pin {
+      display: inline-flex; align-items: center; gap: 5px;
+      height: 26px; padding: 0 9px 0 7px; border-radius: 999px;
+      font-family: var(--font-sans); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.01em; white-space: nowrap; cursor: pointer;
+      border: 1.5px solid #fff; box-shadow: 0 3px 10px rgba(20,24,31,0.22);
+      transition: transform 0.18s ease;
+    }
+    .anchor-pin:hover { transform: scale(1.06); z-index: 26; }
+    .anchor-pin.home { background: #14181f; color: #fff; }
+    .anchor-pin.office { background: #ffffff; color: #14181f; border-color: rgba(0, 177, 79, 0.45); }
+    .anchor-pin.office .grab-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #00b14f; flex-shrink: 0;
     }
     .pin-marker.exit-pin {
       width: 22px; height: 22px; background: var(--accent); border-width: 1.5px;
@@ -920,7 +934,7 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="./data.js?v=11"></script>
+  <script src="./data.js?v=12"></script>
   <script src="./rain-data.js?v=1"></script>
   <script>
     // Uniform monochrome inline SVG icon system (zero emoji icon soup)
@@ -932,6 +946,7 @@
       copy: `<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
       check: `<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
       home: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+      flag: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>`,
       leaf: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`,
       chevUp: `<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>`,
       chevDown: `<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
@@ -1016,6 +1031,7 @@
 
     let markers = {};
     let extraMarkers = [];
+    let anchorRefs = [];
     let startMarkerEl = null;
     let exitMarkerEl = null;
     let activePopup = null;
@@ -1098,18 +1114,65 @@
       markers = {};
       extraMarkers.forEach(m => m.remove());
       extraMarkers = [];
+      anchorRefs = [];
       startMarkerEl = null;
       exitMarkerEl = null;
+    }
+
+    function showAnchorPopup(anchor) {
+      if (activePopup) activePopup.remove();
+      const t = SG_UI[lang];
+      const distStr = userCoords
+        ? ` · ${t.away(sgHaversineKm(userCoords.lat, userCoords.lon, anchor.coords[1], anchor.coords[0]))}`
+        : "";
+      const navHref = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(anchor.destQuery)}&travelmode=transit`;
+      activePopup = new maplibregl.Popup({ offset: 16, closeButton: true, closeOnClick: false })
+        .setLngLat(anchor.coords)
+        .setHTML(`
+          <div class="pop-meta">${anchor.meta[lang]}${distStr}</div>
+          <div class="pop-title">${anchor.title[lang]}</div>
+          <a class="pop-link" href="${navHref}" target="_blank" rel="noopener">${ICONS.nav} ${t.navBtn}</a>
+        `)
+        .addTo(map);
     }
 
     function createMarkers() {
       clearAllMarkers();
 
+      // Start Departure Pin (140161 Queenstown)
       startMarkerEl = document.createElement("div");
       startMarkerEl.className = "pin-marker start-pin";
-      startMarkerEl.innerHTML = ICONS.home;
+      startMarkerEl.innerHTML = ICONS.flag;
       startMarkerEl.title = SG_START.label[lang];
+      startMarkerEl.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (activePopup) activePopup.remove();
+        activePopup = new maplibregl.Popup({ offset: 14, closeButton: true })
+          .setLngLat(SG_START.coords)
+          .setHTML(`<div class="pop-meta">09:30</div><div class="pop-title">${SG_START.label[lang]}</div>`)
+          .addTo(map);
+      });
       extraMarkers.push(new maplibregl.Marker({ element: startMarkerEl }).setLngLat(SG_START.coords).addTo(map));
+
+      // Personal Reference Anchors: Home (Emerald Park 169588) & Company (Grab HQ one-north 138498)
+      (window.SG_ANCHORS || []).forEach(anchor => {
+        const el = document.createElement("div");
+        el.className = `anchor-pin ${anchor.kind}`;
+        el.title = anchor.title[lang];
+        if (anchor.kind === "home") {
+          el.innerHTML = `${ICONS.home}<span class="anchor-label">${anchor.chip[lang]}</span>`;
+        } else {
+          el.innerHTML = `<span class="grab-dot"></span><span class="anchor-label">${anchor.chip[lang]}</span>`;
+        }
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          map.flyTo({ center: anchor.coords, zoom: 15.6, pitch: 20, padding: getMapPadding(), duration: 750 });
+          showAnchorPopup(anchor);
+        });
+        const m = new maplibregl.Marker({ element: el }).setLngLat(anchor.coords).addTo(map);
+        extraMarkers.push(m);
+        anchorRefs.push({ anchor, el });
+      });
 
       // Only show Botanic Gardens Tanglin Gate south exit on Sunny Plan A
       if (!rainMode) {
@@ -1152,6 +1215,7 @@
       if (activePopup) { activePopup.remove(); activePopup = null; }
       const bounds = new maplibregl.LngLatBounds();
       bounds.extend(SG_START.coords);
+      (window.SG_ANCHORS || []).forEach(a => bounds.extend(a.coords));
       getStops().forEach(s => bounds.extend(s.coords));
       map.fitBounds(bounds, {
         padding: getMapPadding(),
@@ -1489,6 +1553,11 @@
 
       if (startMarkerEl) startMarkerEl.title = SG_START.label[lang];
       if (exitMarkerEl) exitMarkerEl.title = t.exitPinTitle;
+      anchorRefs.forEach(({ anchor, el }) => {
+        el.title = anchor.title[lang];
+        const lbl = el.querySelector(".anchor-label");
+        if (lbl) lbl.textContent = anchor.chip[lang];
+      });
 
       const stops = getStops();
       const ds = getDoneSet();

@@ -105,9 +105,52 @@ window.SG_START = {
     en: "Start · Queenstown (140161)",
     vi: "Xuất phát · Queenstown (140161)",
     id: "Mulai · Queenstown (140161)",
-    zh: "出发点 · 女皇镇 (140161)"
+    zh: "集合出发 · 女皇镇 (140161)"
   }
 };
+
+window.SG_ANCHORS = [
+  {
+    id: "home",
+    kind: "home",
+    postal: "169588",
+    coords: [103.830071, 1.289610],
+    destQuery: "Emerald Park Singapore 169588",
+    chip: { en: "Home", vi: "Nhà", id: "Rumah", zh: "住处" },
+    title: {
+      en: "Home · Emerald Park",
+      vi: "Chỗ ở · Emerald Park",
+      id: "Tempat Tinggal · Emerald Park",
+      zh: "住处 · Emerald Park"
+    },
+    meta: {
+      en: "SG 169588 · Indus Road",
+      vi: "SG 169588 · Indus Road",
+      id: "SG 169588 · Indus Road",
+      zh: "SG 169588 · Indus Road"
+    }
+  },
+  {
+    id: "grab",
+    kind: "office",
+    postal: "138498",
+    coords: [103.792935, 1.291748],
+    destQuery: "Grab Headquarters 3 Media Close Singapore 138498",
+    chip: { en: "Grab HQ", vi: "Grab HQ", id: "Grab HQ", zh: "Grab 总部" },
+    title: {
+      en: "Grab Headquarters · one-north",
+      vi: "Trụ sở Grab · one-north",
+      id: "Kantor Pusat Grab · one-north",
+      zh: "Grab 总部 · one-north"
+    },
+    meta: {
+      en: "SG 138498 · 3 Media Close",
+      vi: "SG 138498 · 3 Media Close",
+      id: "SG 138498 · 3 Media Close",
+      zh: "SG 138498 · 3 Media Close"
+    }
+  }
+];
 
 window.SG_STOPS = [
   {
@@ -496,7 +539,7 @@ window.SG_STOPS = [
     legDashed: true,
     routeCoords: [
       [103.841171, 1.287459],
-      [103.836427, 1.288915],
+      [103.830071, 1.289610],
       [103.830280, 1.286427],
       [103.834289, 1.284089]
     ],
