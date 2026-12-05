@@ -372,8 +372,8 @@
     const map = new maplibregl.Map({
       container: "map",
       style: SG_MAP_STYLES.onemap,
-      center: [103.822, 1.288],
-      zoom: 12.2,
+      center: [103.819, 1.288],
+      zoom: 11.5,
       minZoom: 11,
       maxZoom: 18.5,
       attributionControl: true
@@ -542,11 +542,11 @@
         .addTo(map);
     }
 
-    function fitOverview() {
+    function fitOverview(instant = false) {
       const bounds = new maplibregl.LngLatBounds();
       bounds.extend(SG_START.coords);
       SG_STOPS.forEach(s => bounds.extend(s.coords));
-      map.fitBounds(bounds, { padding: { top: 56, bottom: 56, left: 48, right: 48 }, pitch: 0, bearing: 0, duration: 800 });
+      map.fitBounds(bounds, { padding: { top: 48, bottom: 48, left: 44, right: 44 }, pitch: 0, bearing: 0, duration: instant ? 0 : 750 });
     }
 
     function selectStop(num, fly = true, scrollCard = true) {
@@ -720,7 +720,8 @@
       addRouteLayers();
       if (!didInitialFit) {
         didInitialFit = true;
-        fitOverview();
+        fitOverview(true);
+        return;
       }
       if (currentStyleKey === "satellite") {
         map.easeTo({ pitch: 38, duration: 500 });

@@ -255,10 +255,10 @@
     const map = new maplibregl.Map({
       container: "map",
       style: SG_MAP_STYLES.voyager,
-      center: [103.822, 1.286],
-      zoom: 12.2,
-      pitch: 36,
-      bearing: -10,
+      center: [103.819, 1.288],
+      zoom: 11.8,
+      pitch: 28,
+      bearing: -8,
       minZoom: 11,
       maxZoom: 18.5
     });
@@ -404,15 +404,15 @@
       });
     }
 
-    function fitOverview() {
+    function fitOverview(instant = false) {
       const bounds = new maplibregl.LngLatBounds();
       bounds.extend(SG_START.coords);
       SG_STOPS.forEach(s => bounds.extend(s.coords));
       map.fitBounds(bounds, {
-        padding: window.innerWidth >= 960 ? { top: 80, bottom: 80, left: 480, right: 60 } : 50,
-        pitch: currentStyleKey === "liberty" ? 32 : 0,
+        padding: window.innerWidth >= 960 ? { top: 80, bottom: 80, left: 480, right: 60 } : 48,
+        pitch: currentStyleKey === "onemap" ? 0 : 28,
         bearing: 0,
-        duration: 950
+        duration: instant ? 0 : 800
       });
     }
 
@@ -560,10 +560,11 @@
       setupLayers();
       if (!didInitialFit) {
         didInitialFit = true;
-        fitOverview();
+        fitOverview(true);
+        return;
       }
       if (currentStyleKey === "onemap") map.easeTo({ pitch: 0, bearing: 0, duration: 400 });
-      else map.easeTo({ pitch: 45, duration: 400 });
+      else map.easeTo({ pitch: 38, duration: 400 });
     });
 
     createMarkers();
