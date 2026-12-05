@@ -18,9 +18,29 @@ window.SG_STORAGE = {
 };
 
 window.SG_MAP_STYLES = {
+  minimal: {
+    version: 8,
+    name: "Editorial Minimal (OneMap Grey)",
+    sources: {
+      onemapGrey: {
+        type: "raster",
+        tiles: ["https://www.onemap.gov.sg/maps/tiles/Grey/{z}/{x}/{y}.png"],
+        tileSize: 256,
+        minzoom: 11,
+        maxzoom: 19,
+        attribution: "© Singapore Land Authority (OneMap)"
+      }
+    },
+    layers: [{
+      id: "onemap-grey",
+      type: "raster",
+      source: "onemapGrey",
+      paint: { "raster-contrast": 0.04, "raster-brightness-min": 0.02 }
+    }]
+  },
   onemap: {
     version: 8,
-    name: "Singapore OneMap Official",
+    name: "Singapore OneMap Full",
     sources: {
       onemap: {
         type: "raster",
@@ -31,7 +51,12 @@ window.SG_MAP_STYLES = {
         attribution: "© Singapore Land Authority (OneMap)"
       }
     },
-    layers: [{ id: "onemap-base", type: "raster", source: "onemap" }]
+    layers: [{
+      id: "onemap-base",
+      type: "raster",
+      source: "onemap",
+      paint: { "raster-saturation": -0.22, "raster-contrast": -0.04 }
+    }]
   },
   voyager: {
     version: 8,
@@ -213,7 +238,7 @@ window.SG_STOPS = [
         short: "Botanic Gardens",
         name: "Singapore Botanic Gardens",
         subtitle: "UNESCO World Heritage rainforest traverse, north to south",
-        why: "Founded in 1859—older than modern Singapore itself—this is the country's only UNESCO World Heritage site and the birthplace of Southeast Asia's rubber trade. Entering at Bukit Timah Gate and walking straight south to Tanglin Gate lets us experience the finest landscapes in one seamless flow with zero backtracking.",
+        why: "Founded in 1859—older than modern Singapore itself—this is the country's only UNESCO World Heritage site and the birthplace of Southeast Asia's rubber trade. Entering at Bukit Timah Gate and walking straight south to Tanglin Gate covers the best landscapes in one continuous north-to-south walk.",
         highlights: [
           "Eco Lake & Palm Valley: sweeping tropical lawns shaded by century-old rain trees and giant palms.",
           "Primary Rainforest Boardwalk: a rare 6-hectare patch of original equatorial forest preserved right inside the city.",
@@ -395,14 +420,15 @@ window.SG_STOPS = [
         short: "Red Star Dim Sum",
         name: "Red Star Restaurant · Heritage Dim Sum",
         subtitle: "One of Singapore's last surviving 1974 pushcart Cantonese halls",
-        why: "Founded in 1974 by Singapore's legendary 'Four Heavenly Kings' of Cantonese cuisine, Red Star is a living time capsule tucked on the 7th floor of a Chinatown HDB block. Unlike modern QR-code eateries, you still flag down veteran aunties wheeling steaming bamboo carts across a grand red-and-gold banquet hall.",
+        why: "Founded in 1974 by Singapore's legendary 'Four Heavenly Kings' of Cantonese cuisine, Red Star sits on the 7th floor of a Chinatown HDB block. Unlike modern QR-code eateries, veteran aunties still wheel steaming bamboo carts across a red-and-gold banquet hall.",
         highlights: [
           "Pushcart theatre: lift the lids on passing carts for piping-hot har gow (prawn dumplings), siew mai, and char siew bao.",
           "Old-school favourites: order crispy yam puffs (wu gok), freshly baked egg tarts, and steamed cheong fun.",
           "Atmospheric rest: a lively, authentic Chinatown lunch where everyone can recharge in cool air-conditioning."
         ],
         transit: "Walk 7 min to Fort Canning MRT → DT Blue Line (1 stop) to Chinatown MRT → 7 min walk to Blk 54 Chin Swee Rd, Level 7.",
-        note: "Critical cutoff: pushcarts wrap up around 14:00 (lunch closes 15:00). Aim to be seated by 13:40 and book ahead for Sunday.",
+        note: "Pushcart cutoff is ~14:00 (lunch closes 15:00). Leave Fort Canning by 13:20 so we are seated by 13:40—book a Sunday table in advance.",
+        warnTag: "14:00 cart cutoff",
         warn: true,
         rain: "Completely indoor heritage banquet hall—an ideal midday rain shelter. Take a 5-minute ride from Fort Canning if pouring."
       },
@@ -670,7 +696,7 @@ window.SG_STOPS = [
         short: "Siloso Sunset",
         name: "Siloso Beach · Golden Hour Picnic",
         subtitle: "Sea breeze, Singapore Strait horizon, and a laid-back island sunset",
-        why: "After a full day of gardens, heritage halls, and city neighbourhoods, shifting to an island coastline creates the emotional crescendo of the trip. Siloso faces west across the Singapore Strait—dotted with anchored vessels glowing gold as the sun drops between 18:50 and 19:10.",
+        why: "After a full day of gardens, heritage halls, and city neighbourhoods, ending on an island coastline shifts the pace completely. Siloso faces west across the Singapore Strait—dotted with anchored vessels glowing gold as the sun drops between 18:50 and 19:10.",
         highlights: [
           "Unpack the VivoCity spread along the clean beachfront steps or soft sand as the afternoon heat fades.",
           "Watch the golden-hour light shift across palm silhouettes and the busy maritime horizon of the Singapore Strait.",
@@ -761,7 +787,7 @@ window.SG_STOPS = [
         short: "USS Globe & Home",
         name: "Universal Studios Globe · Night Finale",
         subtitle: "The illuminated rotating globe in the open plaza—a crisp group sign-off",
-        why: "Located right along our return route on the Sentosa Express, the Universal Studios outer plaza is completely free to visit and looks its most dramatic after dark. Stopping here for 40 minutes gives guests an unmistakable Singapore keepsake photo before an effortless ride home.",
+        why: "Located right along our return route on the Sentosa Express, the Universal Studios outer plaza is free to enter and looks sharpest after dark. Stopping for 40 minutes gives guests an unmistakable Singapore keepsake photo before heading back to Queenstown.",
         highlights: [
           "Night group portrait in front of the mist-lit rotating Universal Globe—no park ticket required.",
           "Stroll the breezy Resorts World waterfront promenade and grab a quick gelato or dessert.",
@@ -828,8 +854,9 @@ window.SG_UI = {
     layersBtn: "Map",
     layersTitle: "Map Style",
     showRoutes: "Show Route Path",
-    routeHint: "Active stop's transit leg highlights on the map.",
-    styleOneMap: "OneMap SG",
+    routeHint: "Approximate path; active stop's transit leg highlights in green.",
+    styleMinimal: "Minimal Grey",
+    styleOneMap: "Detailed Transit",
     styleNight: "Night Map",
     styleSat: "Satellite",
     rainBtn: "Rain Plan B",
@@ -884,8 +911,9 @@ window.SG_UI = {
     layersBtn: "Bản đồ",
     layersTitle: "Chế độ bản đồ",
     showRoutes: "Hiện tuyến đường",
-    routeHint: "Chặng di chuyển tới điểm đang chọn sẽ được tô đậm trên bản đồ.",
-    styleOneMap: "OneMap SG",
+    routeHint: "Tuyến minh họa; chặng tới điểm đang chọn sẽ được tô xanh.",
+    styleMinimal: "Tối giản",
+    styleOneMap: "Chi tiết MRT",
     styleNight: "Bản đồ đêm",
     styleSat: "Vệ tinh",
     rainBtn: "Phương án Mưa",
@@ -940,8 +968,9 @@ window.SG_UI = {
     layersBtn: "Peta",
     layersTitle: "Gaya Peta",
     showRoutes: "Tampilkan Rute",
-    routeHint: "Rute menuju destinasi aktif akan disorot pada peta.",
-    styleOneMap: "OneMap SG",
+    routeHint: "Rute perkiraan; jalur menuju stop aktif disorot hijau.",
+    styleMinimal: "Minimalis",
+    styleOneMap: "Detail MRT",
     styleNight: "Peta Malam",
     styleSat: "Satelit",
     rainBtn: "Opsi Hujan",
@@ -996,8 +1025,9 @@ window.SG_UI = {
     layersBtn: "图层",
     layersTitle: "切换底图",
     showRoutes: "显示路线轨迹",
-    routeHint: "当前选中站点的交通段将在地图上高亮显示。",
-    styleOneMap: "新加坡官方图",
+    routeHint: "示意轨迹；当前选中站点的交通段将在地图上绿色高亮。",
+    styleMinimal: "极简灰调",
+    styleOneMap: "官方详图（含地铁）",
     styleNight: "暗夜官方图",
     styleSat: "实景卫星",
     rainBtn: "雨天预案",
