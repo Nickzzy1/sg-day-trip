@@ -241,7 +241,7 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="./data.js"></script>
+  <script src="./data.js?v=2"></script>
   <script>
     let lang = SG_STORAGE.get("sg_v2_lang", "zh");
     if (!SG_UI[lang]) lang = "zh";
@@ -553,18 +553,18 @@
       if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
     });
 
+    let didInitialFit = false;
     map.on("style.load", () => {
       setupLayers();
+      if (!didInitialFit) {
+        didInitialFit = true;
+        fitOverview();
+      }
       if (currentStyleKey === "onemap") map.easeTo({ pitch: 0, bearing: 0, duration: 400 });
       else map.easeTo({ pitch: 45, duration: 400 });
     });
 
-    map.on("load", () => {
-      createMarkers();
-      setupLayers();
-      fitOverview();
-    });
-
+    createMarkers();
     renderChapters();
   </script>
 </body>

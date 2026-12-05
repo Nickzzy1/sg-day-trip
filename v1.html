@@ -186,14 +186,16 @@
 
     /* Scrollable Cards List */
     .list-scroll {
-      flex: 1; overflow-y: auto; padding: 12px 12px 84px;
-      display: flex; flex-direction: column; gap: 12px;
+      flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 12px 12px 92px;
+      display: block;
     }
 
     .card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); overflow: hidden; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
       transition: border-color 0.2s, box-shadow 0.2s;
+      margin-bottom: 12px;
     }
     .card.active {
       border-color: var(--orange);
@@ -355,7 +357,7 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="./data.js"></script>
+  <script src="./data.js?v=2"></script>
   <script>
     let lang = SG_STORAGE.get("sg_v1_lang", "zh");
     if (!SG_UI[lang]) lang = "zh";
@@ -713,8 +715,13 @@
       setTimeout(() => map.resize(), 300);
     });
 
+    let didInitialFit = false;
     map.on("style.load", () => {
       addRouteLayers();
+      if (!didInitialFit) {
+        didInitialFit = true;
+        fitOverview();
+      }
       if (currentStyleKey === "liberty") {
         map.easeTo({ pitch: 45, duration: 500 });
       } else {
@@ -722,12 +729,7 @@
       }
     });
 
-    map.on("load", () => {
-      createMarkers();
-      addRouteLayers();
-      fitOverview();
-    });
-
+    createMarkers();
     renderUI();
   </script>
 </body>
