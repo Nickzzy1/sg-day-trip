@@ -20,7 +20,27 @@ window.SG_STORAGE = {
 window.SG_MAP_STYLES = {
   minimal: {
     version: 8,
-    name: "Editorial Minimal (OneMap Grey)",
+    name: "Editorial Soft Color (OneMap)",
+    sources: {
+      onemap: {
+        type: "raster",
+        tiles: ["https://www.onemap.gov.sg/maps/tiles/Default/{z}/{x}/{y}.png"],
+        tileSize: 256,
+        minzoom: 11,
+        maxzoom: 19,
+        attribution: "© Singapore Land Authority (OneMap)"
+      }
+    },
+    layers: [{
+      id: "onemap-soft",
+      type: "raster",
+      source: "onemap",
+      paint: { "raster-saturation": -0.34, "raster-contrast": -0.06, "raster-brightness-min": 0.06 }
+    }]
+  },
+  onemap: {
+    version: 8,
+    name: "Minimal Grey (OneMap Grey)",
     sources: {
       onemapGrey: {
         type: "raster",
@@ -36,26 +56,6 @@ window.SG_MAP_STYLES = {
       type: "raster",
       source: "onemapGrey",
       paint: { "raster-contrast": 0.04, "raster-brightness-min": 0.02 }
-    }]
-  },
-  onemap: {
-    version: 8,
-    name: "Singapore OneMap Full",
-    sources: {
-      onemap: {
-        type: "raster",
-        tiles: ["https://www.onemap.gov.sg/maps/tiles/Default/{z}/{x}/{y}.png"],
-        tileSize: 256,
-        minzoom: 11,
-        maxzoom: 19,
-        attribution: "© Singapore Land Authority (OneMap)"
-      }
-    },
-    layers: [{
-      id: "onemap-base",
-      type: "raster",
-      source: "onemap",
-      paint: { "raster-saturation": -0.22, "raster-contrast": -0.04 }
     }]
   },
   voyager: {
@@ -859,8 +859,8 @@ window.SG_UI = {
     layersTitle: "Map Style",
     showRoutes: "Show Route Path",
     routeHint: "Approximate path; active stop's transit leg highlights in green.",
-    styleMinimal: "Minimal Grey",
-    styleOneMap: "Detailed Transit",
+    styleMinimal: "Soft Color",
+    styleOneMap: "Minimal Grey",
     styleNight: "Night Map",
     styleSat: "Satellite",
     rainBtn: "Rain Plan B",
@@ -920,8 +920,8 @@ window.SG_UI = {
     layersTitle: "Chế độ bản đồ",
     showRoutes: "Hiện tuyến đường",
     routeHint: "Tuyến minh họa; chặng tới điểm đang chọn sẽ được tô xanh.",
-    styleMinimal: "Tối giản",
-    styleOneMap: "Chi tiết MRT",
+    styleMinimal: "Màu dịu nhẹ",
+    styleOneMap: "Xám tối giản",
     styleNight: "Bản đồ đêm",
     styleSat: "Vệ tinh",
     rainBtn: "Phương án Mưa",
@@ -981,8 +981,8 @@ window.SG_UI = {
     layersTitle: "Gaya Peta",
     showRoutes: "Tampilkan Rute",
     routeHint: "Rute perkiraan; jalur menuju stop aktif disorot hijau.",
-    styleMinimal: "Minimalis",
-    styleOneMap: "Detail MRT",
+    styleMinimal: "Warna Lembut",
+    styleOneMap: "Abu Minimalis",
     styleNight: "Peta Malam",
     styleSat: "Satelit",
     rainBtn: "Opsi Hujan",
@@ -1042,8 +1042,8 @@ window.SG_UI = {
     layersTitle: "切换底图",
     showRoutes: "显示路线轨迹",
     routeHint: "示意轨迹；当前选中站点的交通段将在地图上绿色高亮。",
-    styleMinimal: "极简灰调",
-    styleOneMap: "官方详图（含地铁）",
+    styleMinimal: "柔和彩图（默认）",
+    styleOneMap: "极简银灰",
     styleNight: "暗夜官方图",
     styleSat: "实景卫星",
     rainBtn: "雨天预案",
