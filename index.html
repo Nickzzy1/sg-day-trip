@@ -1019,6 +1019,7 @@
     function setupLayers() {
       const vis = showRoutes ? "visible" : "none";
       const activeColor = rainMode ? "#1e3a8a" : "#1b4d3e";
+      if (!map.getSource("sg-routes") && !map.isStyleLoaded()) return;
       if (map.getSource("sg-routes")) {
         map.getSource("sg-routes").setData(buildGeoJSON());
         ["sg-routes-casing", "sg-routes-line", "sg-routes-walk"].forEach(id => {
@@ -1599,8 +1600,8 @@
       setMobileExpanded(false);
       closePopovers();
       createMarkers();
-      setupLayers();
       renderAll();
+      try { setupLayers(); } catch (_) {}
       fitOverview(false);
     }
 
