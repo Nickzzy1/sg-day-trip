@@ -670,7 +670,11 @@ window.SG_UI = {
     collapseMap: "Split View",
     exploreMap: "Explore Map",
     backStory: "Back to Guide",
-    navBtn: "Google Maps",
+    navBtn: "Navigate Here",
+    planRouteBtn: "From Prev Stop",
+    detailsBtn: "Details",
+    hideDetailsBtn: "Map View",
+    tipsBtn: "SG Tips",
     pinBtn: "Map Pin",
     focusBtn: "Show on Map",
     returnBtn: "Return → 140161",
@@ -685,7 +689,15 @@ window.SG_UI = {
     markVisited: "Mark done",
     styleOneMap: "OneMap SG",
     style3D: "Satellite",
-    styleClean: "Night Map"
+    styleClean: "Night",
+    tipsTitle: "Singapore Sunday Essentials",
+    tips: [
+      "💳 Tap any Visa / Mastercard / Apple Pay / Google Pay directly at MRT & bus gates—no transit card needed.",
+      "🌧️ December is Northeast Monsoon season: carry a compact umbrella and toggle Rain Plan B anytime.",
+      "🥟 Red Star pushcart dim sum stops around 14:00 (lunch ends 15:00)—aim to arrive by 13:40 & book ahead.",
+      "🌳 Fort Canning Tree Tunnel gets 20–40 min queues at Sunday midday—watch the clock before dim sum.",
+      "🏝️ Sentosa Express ride OUT from Sentosa back to VivoCity is completely FREE."
+    ]
   },
   vi: {
     title: "Hành Trình 1 Ngày Singapore",
@@ -701,7 +713,11 @@ window.SG_UI = {
     collapseMap: "Thu gọn",
     exploreMap: "Xem bản đồ tự do",
     backStory: "Về lịch trình",
-    navBtn: "Chỉ đường",
+    navBtn: "Chỉ đường ngay",
+    planRouteBtn: "Từ điểm trước",
+    detailsBtn: "Chi tiết",
+    hideDetailsBtn: "Xem bản đồ",
+    tipsBtn: "Mẹo đi SG",
     pinBtn: "Vị trí",
     focusBtn: "Xem trên bản đồ",
     returnBtn: "Về → 140161",
@@ -716,7 +732,15 @@ window.SG_UI = {
     markVisited: "Đánh dấu",
     styleOneMap: "OneMap SG",
     style3D: "Vệ tinh",
-    styleClean: "Bản đồ đêm"
+    styleClean: "Đêm",
+    tipsTitle: "Lưu ý nhanh khi đi chơi Singapore",
+    tips: [
+      "💳 Chạm thẳng thẻ Visa / Mastercard / Apple Pay / Google Pay tại cổng MRT & xe buýt, không cần mua thẻ riêng.",
+      "🌧️ Tháng 12 là mùa mưa gió mùa: mang ô nhỏ và bật nút Phương án Mưa bất cứ lúc nào.",
+      "🥟 Xe đẩy dim sum Red Star nghỉ khoảng 14:00 (đóng 15:00)—nên tới trước 13:40 và đặt bàn trước.",
+      "🌳 Fort Canning Tree Tunnel trưa Chủ nhật hay xếp hàng 20–40 phút—căn giờ để kịp ăn trưa.",
+      "🏝️ Chiều về từ đảo Sentosa ra VivoCity bằng Sentosa Express hoàn toàn MIỄN PHÍ."
+    ]
   },
   id: {
     title: "Rute 1 Hari Singapura",
@@ -732,7 +756,11 @@ window.SG_UI = {
     collapseMap: "Bagi Layar",
     exploreMap: "Jelajah Peta",
     backStory: "Kembali",
-    navBtn: "Google Maps",
+    navBtn: "Navigasi",
+    planRouteBtn: "Dari Stop Lalu",
+    detailsBtn: "Detail",
+    hideDetailsBtn: "Lihat Peta",
+    tipsBtn: "Tips SG",
     pinBtn: "Pin Peta",
     focusBtn: "Lihat di Peta",
     returnBtn: "Pulang → 140161",
@@ -747,7 +775,15 @@ window.SG_UI = {
     markVisited: "Tandai",
     styleOneMap: "OneMap SG",
     style3D: "Satelit",
-    styleClean: "Peta Malam"
+    styleClean: "Malam",
+    tipsTitle: "Tips Praktis Hari Minggu di Singapura",
+    tips: [
+      "💳 Langsung tap Visa / Mastercard / Apple Pay / Google Pay di gerbang MRT & bus—tidak perlu beli kartu khusus.",
+      "🌧️ Desember musim hujan monsun: bawa payung lipat dan aktifkan Opsi Hujan kapan saja.",
+      "🥟 Kereta dim sum Red Star berhenti ~14:00 (tutup 15:00)—usahakan tiba sebelum 13:40 & reservasi dulu.",
+      "🌳 Antrean Tree Tunnel Fort Canning bisa 20–40 menit saat Minggu siang—jaga waktu sebelum makan siang.",
+      "🏝️ Sentosa Express arah KELUAR dari Sentosa kembali ke VivoCity GRATIS."
+    ]
   },
   zh: {
     title: "新加坡一日实景导览",
@@ -763,7 +799,11 @@ window.SG_UI = {
     collapseMap: "恢复分屏",
     exploreMap: "自由缩放地图",
     backStory: "返回行程",
-    navBtn: "Google 导航",
+    navBtn: "实时导航去这里",
+    planRouteBtn: "上一站路线",
+    detailsBtn: "展开详情",
+    hideDetailsBtn: "收起看图",
+    tipsBtn: "实用贴士",
     pinBtn: "地图定位",
     focusBtn: "地图聚焦",
     returnBtn: "返程 → 140161",
@@ -776,11 +816,22 @@ window.SG_UI = {
     allDone: "8 站全部打卡完成！",
     visited: "已打卡",
     markVisited: "打卡",
-    styleOneMap: "新加坡官方图",
-    style3D: "实景卫星",
-    styleClean: "暗夜官方图"
+    styleOneMap: "官方图",
+    style3D: "卫星图",
+    styleClean: "暗夜图",
+    tipsTitle: "新加坡周日出行实用贴士",
+    tips: [
+      "💳 地铁和公交直接刷 Visa / Mastercard / Apple Pay / Google Pay，无需另买交通卡。",
+      "🌧️ 12 月东北季风易有午后阵雨，随身带晴雨伞，顶部可随时一键开启「雨天预案」。",
+      "🥟 红星酒家手推车约 14:00 收车（午市 15:00 结束），建议提前订位并争取 13:40 前落座。",
+      "🌳 福康宁树洞周日中午常排队 20–40 分钟，注意控制时间避免错过红星推车点心。",
+      "🏝️ 圣淘沙捷运「出岛回 VivoCity」完全免费。"
+    ]
   }
 };
+
+window.sgLiveNavUrl = (stop) =>
+  `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(stop.destQuery)}&travelmode=${stop.mode}`;
 
 window.sgNavUrl = (stop) =>
   `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent("Singapore " + stop.originPostal)}&destination=${encodeURIComponent(stop.destQuery)}&travelmode=${stop.mode}`;

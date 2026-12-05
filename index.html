@@ -1,89 +1,1041 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>新加坡一日游实景地图 · 双版本对比</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Singapore One-Day Trail · Interactive Map Guide</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; padding: 24px 16px 40px; min-height: 100dvh;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", sans-serif;
-      background: #f8fafc; color: #0f172a;
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --orange: #ea580c;
+      --rain: #1d4ed8;
+      --rain-soft: #eff6ff;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --surface: rgba(255, 255, 255, 0.96);
+      --border: rgba(15, 23, 42, 0.1);
+      --shadow-lg: 0 14px 38px rgba(15, 23, 42, 0.22);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.14);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Segoe UI", sans-serif;
+      color: var(--ink); background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    /* Fullscreen Map Canvas */
+    #map {
+      position: fixed; inset: 0; width: 100%; height: 100dvh; z-index: 1;
+    }
+
+    /* Top Floating HUD (slim, unobtrusive) */
+    .hud-top {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+      padding: calc(8px + env(safe-area-inset-top)) 10px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      pointer-events: none;
+    }
+    @media (min-width: 960px) {
+      .hud-top { left: 396px; padding: 12px 16px 0; transition: left 0.25s ease; }
+      body.sidebar-collapsed .hud-top { left: 16px; }
+    }
+    .hud-pill {
+      pointer-events: auto;
+      display: inline-flex; align-items: center; gap: 2px;
+      background: rgba(15, 23, 42, 0.86); backdrop-filter: blur(12px);
+      padding: 3px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: var(--shadow-sm);
+      max-width: 100%; overflow-x: auto; scrollbar-width: none;
+    }
+    .hud-pill::-webkit-scrollbar { display: none; }
+    .hud-btn {
+      border: none; background: transparent; color: rgba(255,255,255,0.85);
+      font-size: 11px; font-weight: 700; padding: 5px 8px; border-radius: 8px;
+      cursor: pointer; white-space: nowrap; transition: background 0.15s, color 0.15s;
+    }
+    .hud-btn.active { background: #fff; color: var(--ink); }
+    .hud-btn.rain-on { background: #2563eb; color: #fff; }
+    .hud-btn:hover:not(.active):not(.rain-on) { background: rgba(255,255,255,0.12); }
+    @media (max-width: 640px) {
+      .hud-btn { font-size: 11px; padding: 5px 6.5px; }
+      .hide-xs { display: none; }
+    }
+
+    /* Move MapLibre built-in controls nicely below top HUD */
+    .maplibregl-ctrl-top-right { top: calc(52px + env(safe-area-inset-top)) !important; right: 10px !important; }
+    @media (min-width: 960px) {
+      .maplibregl-ctrl-top-right { top: 60px !important; right: 16px !important; }
+    }
+    .maplibregl-ctrl-bottom-right { display: none !important; }
+
+    /* Custom Map Pins */
+    .pin-marker {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; color: #fff;
+      background: var(--accent); border: 2.5px solid #fff;
+      box-shadow: 0 3px 12px rgba(15,23,42,0.34);
+      cursor: pointer; transition: transform 0.2s cubic-bezier(.22,1,.36,1), background 0.2s;
+    }
+    .pin-marker.start-pin {
+      width: 28px; height: 28px; background: #0f172a; font-size: 12px;
+    }
+    .pin-marker.exit-pin {
+      width: 22px; height: 22px; background: #15803d; font-size: 10px; border-width: 2px;
+    }
+    .pin-marker.active {
+      background: var(--orange); transform: scale(1.26); z-index: 25;
+      box-shadow: 0 0 0 6px rgba(234,88,12,0.28), 0 5px 14px rgba(15,23,42,0.38);
+    }
+    .pin-marker.visited { background: #16a34a; }
+
+    /* Popup */
+    .maplibregl-popup-content {
+      padding: 10px 12px; border-radius: 12px; box-shadow: var(--shadow-lg);
+      font-family: inherit; max-width: 230px;
+    }
+    .pop-kicker { font-size: 11px; font-weight: 700; color: var(--accent); }
+    .pop-title { font-size: 13px; font-weight: 800; margin: 2px 0 7px; line-height: 1.3; color: var(--ink); }
+    .pop-btn {
+      display: inline-block; font-size: 11.5px; font-weight: 700; color: #fff;
+      background: var(--ink); padding: 5px 10px; border-radius: 7px; text-decoration: none;
+    }
+
+    /* ============================================================
+       DESKTOP DOCKED LEFT STORY RAIL (>= 960px) — Zero Map Obstruction
+       ============================================================ */
+    .desktop-rail {
+      display: none;
+    }
+    @media (min-width: 960px) {
+      .desktop-rail {
+        position: fixed; top: 12px; bottom: 12px; left: 12px; width: 372px; z-index: 25;
+        display: flex; flex-direction: column;
+        background: var(--surface); backdrop-filter: blur(16px);
+        border: 1px solid var(--border); border-radius: 18px;
+        box-shadow: var(--shadow-lg); overflow: hidden;
+        transition: transform 0.25s cubic-bezier(.22,1,.36,1);
+      }
+      body.sidebar-collapsed .desktop-rail {
+        transform: translateX(-396px);
+      }
+    }
+
+    .rail-toggle-open {
+      display: none;
+    }
+    @media (min-width: 960px) {
+      body.sidebar-collapsed .rail-toggle-open {
+        display: inline-flex; position: fixed; top: 64px; left: 16px; z-index: 26;
+        align-items: center; gap: 6px;
+        background: rgba(15,23,42,0.9); color: #fff; border: 1px solid rgba(255,255,255,0.16);
+        font-size: 12px; font-weight: 700; padding: 8px 13px; border-radius: 10px;
+        cursor: pointer; box-shadow: var(--shadow-sm);
+      }
+    }
+
+    .rail-header {
+      padding: 14px 14px 10px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+      background: #fff;
+    }
+    .rail-head-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .rail-title { font-size: 17px; font-weight: 800; margin: 0; line-height: 1.25; }
+    .rail-sub { font-size: 12px; color: var(--muted); margin-top: 3px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .rail-sunset { color: #b45309; font-weight: 700; }
+    .icon-btn {
+      border: 1px solid var(--border); background: #f8fafc; color: var(--ink);
+      font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 8px; cursor: pointer;
+      white-space: nowrap;
+    }
+    .icon-btn:hover { background: #e2e8f0; }
+
+    .rail-tools {
+      display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap;
+    }
+    .tool-chip {
+      border: 1px solid var(--border); background: #fff; color: var(--ink);
+      font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .tool-chip.gps-on { background: #2563eb; color: #fff; border-color: #1d4ed8; }
+    .tool-chip:hover:not(.gps-on) { background: #f1f5f9; }
+
+    .rail-progress {
+      margin-top: 10px; display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 700; color: var(--muted);
+    }
+    .prog-bar { flex: 1; height: 5px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .prog-fill { height: 100%; background: var(--accent); transition: width 0.25s; }
+
+    .rail-list {
+      flex: 1; overflow-y: auto; padding: 10px 12px 24px; display: block;
+    }
+
+    /* Full Stop Card (used in Desktop Rail & Mobile Expanded Sheet) */
+    .story-card {
+      background: #fff; border: 1.5px solid #e2e8f0; border-radius: 15px;
+      overflow: hidden; margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.05);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .story-card.active {
+      border-color: var(--orange);
+      box-shadow: 0 8px 22px rgba(234,88,12,0.14);
+    }
+    .story-card.visited { opacity: 0.86; }
+    .sc-photo {
+      position: relative; height: 138px; width: 100%; background: #1e293b; overflow: hidden; cursor: pointer;
+    }
+    .sc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sc-grad {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.12) 55%, transparent 100%);
+      padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .sc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .sc-pill {
+      background: rgba(15,23,42,0.84); color: #fff; font-size: 11px; font-weight: 800;
+      padding: 3px 8px; border-radius: 999px;
+    }
+    .story-card.active .sc-pill { background: var(--orange); }
+    .dist-badge {
+      background: rgba(37,99,235,0.94); color: #fff; font-size: 10.5px; font-weight: 700;
+      padding: 3px 8px; border-radius: 999px;
+    }
+    .sc-title { color: #fff; font-size: 15px; font-weight: 800; line-height: 1.25; }
+
+    .sc-body { padding: 11px 12px 12px; }
+    .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .postal-btn {
+      border: 1px dashed #cbd5e1; background: #f8fafc; color: var(--ink);
+      font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; cursor: pointer;
+    }
+    .postal-btn.copied { background: #dcfce7; border-color: #22c55e; color: #166534; }
+    .now-badge {
+      background: #fee2e2; color: #dc2626; font-size: 10px; font-weight: 800;
+      padding: 2px 6px; border-radius: 5px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .badge { font-size: 10.5px; font-weight: 700; color: #fff; padding: 2px 7px; border-radius: 5px; }
+    .transit-box {
+      background: #f8fafc; border-left: 3px solid var(--accent);
+      padding: 7px 9px; border-radius: 0 8px 8px 0;
+      font-size: 12.5px; line-height: 1.48; color: #334155; margin-bottom: 8px;
+    }
+    .why-text { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0 0 8px; }
+    .tip-box {
+      font-size: 12px; line-height: 1.45; padding: 7px 9px; border-radius: 8px;
+      background: #fffbeb; color: #92400e; border: 1px solid #fde68a; margin-bottom: 8px;
+    }
+    .tip-box.warn { background: var(--danger-soft); color: #991b1b; border-color: #fecaca; font-weight: 600; }
+    .rain-box {
+      display: none; font-size: 12px; line-height: 1.45; padding: 7px 9px; border-radius: 8px;
+      background: var(--rain-soft); color: #1e40af; border: 1px solid #bfdbfe; margin-bottom: 8px;
+    }
+    body.rain-mode .rain-box { display: block; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      font-size: 12px; font-weight: 700; padding: 8px 11px; border-radius: 9px;
+      text-decoration: none; cursor: pointer; border: 1px solid #cbd5e1;
+      background: #fff; color: var(--ink);
+    }
+    .btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); flex: 1; min-width: 120px; }
+    .btn-check.done { background: #16a34a; color: #fff; border-color: #16a34a; }
+
+    /* ============================================================
+       MOBILE BOTTOM FLOATING DECK (< 960px) — Map 70% Unobstructed!
+       ============================================================ */
+    .mobile-dock-wrap {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 28;
+      padding: 0 10px calc(10px + env(safe-area-inset-bottom));
+      pointer-events: none;
+    }
+    @media (min-width: 960px) {
+      .mobile-dock-wrap { display: none; }
+    }
+
+    /* Quick Floating Map Action Pills right above the bottom card */
+    .mobile-map-tools {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      margin-bottom: 8px; pointer-events: none;
+    }
+    .m-tool-group { display: flex; gap: 6px; pointer-events: auto; }
+    .m-fab {
+      border: 1px solid rgba(15,23,42,0.12); background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px); color: var(--ink);
+      font-size: 12px; font-weight: 700; padding: 7px 11px; border-radius: 999px;
+      box-shadow: var(--shadow-sm); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .m-fab.gps-on { background: #2563eb; color: #fff; border-color: #1d4ed8; }
+    .m-fab.dark { background: rgba(15,23,42,0.9); color: #fff; border-color: rgba(255,255,255,0.15); }
+
+    /* Compact Peek Sheet (Default: ONLY ~172px tall, never blocks map!) */
+    .mobile-sheet {
+      pointer-events: auto;
+      background: var(--surface); backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: var(--shadow-lg); overflow: hidden;
+      transition: transform 0.26s cubic-bezier(.22,1,.36,1), opacity 0.2s ease;
+    }
+    body.map-only .mobile-sheet {
+      display: none;
+    }
+
+    /* Stop Number Selector Strip inside bottom card */
+    .num-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      padding: 8px 10px 6px; border-bottom: 1px solid #f1f5f9;
+      background: rgba(248,250,252,0.9);
+    }
+    .num-dots { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .num-dots::-webkit-scrollbar { display: none; }
+    .num-dot {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 1px solid #cbd5e1; background: #fff; color: var(--muted);
+      font-size: 11.5px; font-weight: 800; cursor: pointer; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
     }
-    .wrap { max-width: 760px; width: 100%; }
-    .kicker {
-      font-size: 12px; font-weight: 800; color: #0f766e; letter-spacing: 0.6px; text-transform: uppercase;
-      margin-bottom: 6px;
+    .num-dot.active { background: var(--orange); color: #fff; border-color: var(--orange); }
+    .num-dot.visited { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .sunset-mini { font-size: 10.5px; font-weight: 700; color: #b45309; white-space: nowrap; }
+
+    /* Compact Card Body */
+    .peek-body {
+      padding: 10px 11px 11px;
     }
-    h1 { font-size: 24px; font-weight: 800; margin: 0 0 8px; line-height: 1.25; }
-    .sub { font-size: 14px; color: #475569; margin: 0 0 22px; line-height: 1.55; }
-    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 680px) { .grid { grid-template-columns: 1fr 1fr; } }
-    .card {
-      background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px;
-      box-shadow: 0 6px 24px rgba(15,23,42,0.06);
-      display: flex; flex-direction: column; justify-content: space-between;
-      text-decoration: none; color: inherit; transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+    .peek-main {
+      display: flex; gap: 10px; align-items: center; cursor: pointer;
     }
-    .card:hover { transform: translateY(-2px); border-color: #0f766e; box-shadow: 0 12px 30px rgba(15,23,42,0.1); }
-    .tag {
-      display: inline-block; font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
-      margin-bottom: 10px;
+    .peek-thumb {
+      width: 66px; height: 66px; border-radius: 11px; overflow: hidden; flex-shrink: 0;
+      background: #1e293b; position: relative;
     }
-    .tag-v1 { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
-    .tag-v2 { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
-    .card h2 { font-size: 18px; font-weight: 800; margin: 0 0 8px; }
-    .card p { font-size: 13px; color: #475569; line-height: 1.55; margin: 0 0 12px; }
-    ul { margin: 0 0 18px; padding-left: 18px; font-size: 12.5px; color: #334155; line-height: 1.65; }
-    .cta {
-      display: block; text-align: center; font-size: 13.5px; font-weight: 800;
-      padding: 11px 14px; border-radius: 11px; background: #0f172a; color: #fff;
+    .peek-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .peek-info { min-width: 0; flex: 1; }
+    .peek-meta {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      font-size: 11px; font-weight: 800; color: var(--accent); margin-bottom: 2px;
     }
-    .card.v1 .cta { background: #0f766e; }
-    .note {
-      margin-top: 18px; font-size: 12px; color: #64748b; text-align: center; line-height: 1.5;
+    .peek-title {
+      font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.25;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .peek-vibe {
+      font-size: 11.5px; color: var(--muted); line-height: 1.35; margin-top: 2px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+
+    .peek-actions {
+      display: flex; align-items: center; gap: 6px; margin-top: 9px;
+    }
+    .peek-nav {
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      background: var(--ink); color: #fff; text-decoration: none;
+      font-size: 12.5px; font-weight: 700; padding: 9px 10px; border-radius: 10px;
+    }
+    .peek-btn {
+      border: 1px solid #cbd5e1; background: #fff; color: var(--ink);
+      font-size: 12px; font-weight: 700; padding: 9px 10px; border-radius: 10px; cursor: pointer;
+      white-space: nowrap;
+    }
+    .peek-btn.done { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .step-arrow {
+      width: 36px; height: 36px; border-radius: 10px;
+      border: 1px solid #cbd5e1; background: #f8fafc; color: var(--ink);
+      font-size: 16px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* Mobile Expanded Details Sheet */
+    .mobile-expanded {
+      display: none; max-height: 62dvh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      border-top: 1px solid #e2e8f0;
+    }
+    .mobile-sheet.expanded .peek-body { display: none; }
+    .mobile-sheet.expanded .mobile-expanded { display: block; }
+    .exp-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px; background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+      position: sticky; top: 0; z-index: 5;
+    }
+    .exp-inner { padding: 10px 12px 14px; }
+    .exp-inner .story-card { margin-bottom: 0; border: none; box-shadow: none; }
+
+    /* Tips Modal */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 50;
+      background: rgba(15, 23, 42, 0.52); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff; border-radius: 18px; max-width: 440px; width: 100%;
+      padding: 18px; box-shadow: var(--shadow-lg);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+    .modal-list { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .modal-list li {
+      font-size: 13px; line-height: 1.5; color: #334155;
+      background: #f8fafc; padding: 9px 11px; border-radius: 10px; border: 1px solid #e2e8f0;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="kicker">SINGAPORE ONE-DAY TRAIL · 2026-12-06</div>
-    <h1>两个真实地图原型，先体验再选主力方向</h1>
-    <p class="sub">两个版本均已接入真实可缩放新加坡地图（OneMap 官方详图 / 暗夜官方图 / 实景卫星航拍）、手机 GPS 实时定位、8 站真实地标实拍图、四语切换与一键 Google Maps 导航。你在手机上分别点开感受一下，告诉我选哪一版来深度打磨。</p>
+  <div id="map"></div>
 
-    <div class="grid">
-      <a class="card v1" href="./v1.html">
-        <div>
-          <span class="tag tag-v1">版本 1 · 推荐现场实战</span>
-          <h2>实用导航地图风（Wanderlog / Apple Maps）</h2>
-          <p>适合拿在手里边走边看：上半屏常驻真实交互地图（可一键放大全屏），下半屏紧凑列出 8 站路线与打卡。</p>
-          <ul>
-            <li>默认 <b>Singapore OneMap 官方详图</b>（带组屋楼号、公交站、MRT 出口），可切暗夜图与实景卫星</li>
-            <li>一键开启手机 <b>GPS 蓝点</b>，每站实时显示「距你多少米」</li>
-            <li>顶部横向站点快跳条 + 邮编一键复制 + 底部打卡进度条</li>
-          </ul>
-        </div>
-        <span class="cta">打开版本 1（实战导航地图）→</span>
-      </a>
+  <!-- Top Floating Controls (Slim Single-Row, Unobstructive) -->
+  <div class="hud-top">
+    <div class="hud-pill" role="group" aria-label="Language">
+      <button class="hud-btn active" data-lang="en">EN</button>
+      <button class="hud-btn" data-lang="vi">VI</button>
+      <button class="hud-btn" data-lang="id">ID</button>
+      <button class="hud-btn" data-lang="zh">中文</button>
+    </div>
+    <div class="hud-pill" role="group" aria-label="Map style and controls">
+      <button class="hud-btn active" data-style="onemap" id="stOneMap">OneMap</button>
+      <button class="hud-btn" data-style="voyager" id="stClean">Night</button>
+      <button class="hud-btn" data-style="satellite" id="st3D">Sat</button>
+      <button class="hud-btn" id="rainBtn" title="Rain Plan B">🌧️<span class="hide-xs"> <span id="rainBtnText">Rain B</span></span></button>
+      <button class="hud-btn" id="tipsBtn" title="Singapore Tips">ℹ️<span class="hide-xs"> <span id="tipsBtnText">Tips</span></span></button>
+    </div>
+  </div>
 
-      <a class="card v2" href="./v2.html">
+  <!-- Desktop Re-open Rail Button -->
+  <button class="rail-toggle-open" id="openRailBtn">» <span id="openRailText">Guide</span></button>
+
+  <!-- Desktop Docked Left Story Rail -->
+  <aside class="desktop-rail" id="desktopRail">
+    <div class="rail-header">
+      <div class="rail-head-top">
         <div>
-          <span class="tag tag-v2">版本 2 · 沉浸视觉展示</span>
-          <h2>3D 叙事飞行地图风（Story Map）</h2>
-          <p>适合发给同事预热种草：全屏真实 3D 新加坡建筑底图，往下滑行程时镜头自动平滑飞向下一站。</p>
-          <ul>
-            <li>默认 <b>OneMap 暗夜官方图倾斜视角</b>，滚动章节触发丝滑 <code>flyTo</code> 镜头飞行，支持切实景卫星</li>
-            <li>底部「自由缩放地图」一键收起卡片，全屏拖动 + 切换 OneMap 官方图</li>
-            <li>同样支持手机 GPS 实时定位、四语切换、雨天 Plan B 与实景大图</li>
-          </ul>
+          <h1 class="rail-title" id="railTitle">Singapore One-Day Trail</h1>
+          <div class="rail-sub">
+            <span id="railSub">Sun, 6 Dec · 8 Stops · MRT & Bus</span>
+            <span class="rail-sunset" id="railSunset"></span>
+          </div>
         </div>
-        <span class="cta">打开版本 2（3D 叙事飞行地图）→</span>
-      </a>
+        <button class="icon-btn" id="closeRailBtn" title="Hide guide panel">« Map</button>
+      </div>
+      <div class="rail-tools">
+        <button class="tool-chip" id="dGpsBtn">📍 <span id="dGpsText">Locate Me</span></button>
+        <button class="tool-chip" id="dOverviewBtn">🗺️ <span id="dOverviewText">Overview</span></button>
+      </div>
+      <div class="rail-progress">
+        <span id="dProgText">0 / 8</span>
+        <div class="prog-bar"><div class="prog-fill" id="dProgFill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="rail-list" id="railList"></div>
+  </aside>
+
+  <!-- Mobile Bottom Unobstructed Peek Card + Expandable Drawer -->
+  <div class="mobile-dock-wrap" id="mobileDockWrap">
+    <div class="mobile-map-tools">
+      <div class="m-tool-group">
+        <button class="m-fab" id="mGpsBtn">📍 <span id="mGpsText">Locate Me</span></button>
+        <button class="m-fab" id="mOverviewBtn">🗺️ <span id="mOverviewText">Overview</span></button>
+      </div>
+      <div class="m-tool-group">
+        <button class="m-fab dark" id="mMapOnlyBtn"><span id="mMapOnlyText">⤢ Map Only</span></button>
+      </div>
     </div>
 
-    <div class="note">托管于 GitHub Pages（独立 HTTPS，无沙盒 iframe 限制，原生支持手机 GPS 定位与本地进度保存）。两个页面右上角也可随时互切。</div>
+    <section class="mobile-sheet" id="mobileSheet">
+      <div class="num-strip">
+        <div class="num-dots" id="mNumDots"></div>
+        <span class="sunset-mini" id="mSunset"></span>
+      </div>
+
+      <!-- Compact Peek View (Default) -->
+      <div class="peek-body" id="mPeekBody">
+        <div class="peek-main" id="mPeekMain">
+          <div class="peek-thumb" id="mThumbWrap">
+            <img id="mThumb" src="" alt="" onerror="this.style.display='none'" />
+          </div>
+          <div class="peek-info">
+            <div class="peek-meta" id="mPeekMeta"></div>
+            <div class="peek-title" id="mPeekTitle"></div>
+            <div class="peek-vibe" id="mPeekVibe"></div>
+          </div>
+        </div>
+        <div class="peek-actions">
+          <button class="step-arrow" id="mPrevBtn" aria-label="Previous stop">‹</button>
+          <a class="peek-nav" id="mNavBtn" href="#" target="_blank" rel="noopener">🧭 Navigate Here</a>
+          <button class="peek-btn" id="mDetailsBtn">Details ↑</button>
+          <button class="peek-btn" id="mCheckBtn" aria-label="Mark visited">○</button>
+          <button class="step-arrow" id="mNextBtn" aria-label="Next stop">›</button>
+        </div>
+      </div>
+
+      <!-- Expanded Full Story Details -->
+      <div class="mobile-expanded" id="mExpanded">
+        <div class="exp-header">
+          <span style="font-size:12px;font-weight:800;color:#475569;" id="mExpProgress">0 / 8</span>
+          <button class="icon-btn" id="mCollapseBtn">↓ Map View</button>
+        </div>
+        <div class="exp-inner" id="mExpInner"></div>
+      </div>
+    </section>
   </div>
+
+  <!-- Tips Modal -->
+  <div class="modal-backdrop" id="tipsModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="tipsModalTitle">Singapore Sunday Essentials</h3>
+        <button class="icon-btn" id="closeTipsBtn">✕</button>
+      </div>
+      <ul class="modal-list" id="tipsModalList"></ul>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="./data.js?v=5"></script>
+  <script>
+    // Default language = English ("en")
+    let lang = SG_STORAGE.get("sg_lang_v3", "en");
+    if (!SG_UI[lang]) lang = "en";
+    let rainMode = SG_STORAGE.get("sg_rain_v3", "0") === "1";
+    let doneSet = new Set(JSON.parse(SG_STORAGE.get("sg_done_v3", "[]")));
+    let activeStop = 1;
+    let currentStyleKey = "onemap";
+    let userCoords = null;
+    let mobileExpanded = false;
+    let mapOnlyMode = false;
+    let sidebarCollapsed = false;
+
+    const isDesktop = () => window.innerWidth >= 960;
+
+    // Smart camera padding so pins NEVER hide behind UI cards
+    function getMapPadding() {
+      if (isDesktop()) {
+        return {
+          top: 72,
+          bottom: 48,
+          left: sidebarCollapsed ? 48 : 408,
+          right: 52
+        };
+      }
+      if (mapOnlyMode) {
+        return { top: 68, bottom: 72, left: 28, right: 28 };
+      }
+      return {
+        top: 64,
+        bottom: mobileExpanded ? Math.round(window.innerHeight * 0.56) : 235,
+        left: 28,
+        right: 28
+      };
+    }
+
+    const map = new maplibregl.Map({
+      container: "map",
+      style: SG_MAP_STYLES.onemap,
+      center: [103.819, 1.288],
+      zoom: 12.1,
+      pitch: 0,
+      bearing: 0,
+      minZoom: 11.4,
+      maxZoom: 18.5,
+      attributionControl: true
+    });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-right");
+
+    const geolocate = new maplibregl.GeolocateControl({
+      positionOptions: { enableHighAccuracy: true },
+      trackUserLocation: true,
+      showUserHeading: true,
+      showAccuracyCircle: true
+    });
+    map.addControl(geolocate, "bottom-right");
+
+    geolocate.on("geolocate", (pos) => {
+      userCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+      updateGpsButtons(true);
+      renderAll();
+    });
+    geolocate.on("error", () => {
+      updateGpsButtons(false, true);
+    });
+
+    function updateGpsButtons(on, denied = false) {
+      const t = SG_UI[lang];
+      const txt = on ? t.gpsActive : (denied ? t.gpsDenied : t.gpsBtn);
+      ["dGpsBtn", "mGpsBtn"].forEach(id => document.getElementById(id).classList.toggle("gps-on", on));
+      ["dGpsText", "mGpsText"].forEach(id => document.getElementById(id).textContent = txt);
+    }
+
+    const markers = {};
+    let activePopup = null;
+
+    function buildGeoJSON() {
+      return {
+        type: "FeatureCollection",
+        features: SG_STOPS.map(s => ({
+          type: "Feature",
+          properties: {
+            num: s.num,
+            color: s.legColor,
+            dashed: s.legDashed ? 1 : 0,
+            active: s.num === activeStop ? 1 : 0
+          },
+          geometry: { type: "LineString", coordinates: s.routeCoords }
+        }))
+      };
+    }
+
+    function setupLayers() {
+      if (map.getSource("sg-routes")) {
+        map.getSource("sg-routes").setData(buildGeoJSON());
+        return;
+      }
+      map.addSource("sg-routes", { type: "geojson", data: buildGeoJSON() });
+
+      map.addLayer({
+        id: "sg-routes-casing",
+        type: "line",
+        source: "sg-routes",
+        layout: { "line-join": "round", "line-cap": "round" },
+        paint: {
+          "line-color": "#ffffff",
+          "line-width": ["case", ["==", ["get", "active"], 1], 8.5, 5],
+          "line-opacity": 0.92
+        }
+      });
+
+      map.addLayer({
+        id: "sg-routes-line",
+        type: "line",
+        source: "sg-routes",
+        filter: ["==", ["get", "dashed"], 0],
+        layout: { "line-join": "round", "line-cap": "round" },
+        paint: {
+          "line-color": ["get", "color"],
+          "line-width": ["case", ["==", ["get", "active"], 1], 5, 3],
+          "line-opacity": ["case", ["==", ["get", "active"], 1], 1, 0.7]
+        }
+      });
+
+      map.addLayer({
+        id: "sg-routes-walk",
+        type: "line",
+        source: "sg-routes",
+        filter: ["==", ["get", "dashed"], 1],
+        layout: { "line-join": "round", "line-cap": "round" },
+        paint: {
+          "line-color": ["get", "color"],
+          "line-width": ["case", ["==", ["get", "active"], 1], 4.5, 3],
+          "line-dasharray": [2, 2]
+        }
+      });
+    }
+
+    function createMarkers() {
+      // Start Home pin
+      const startEl = document.createElement("div");
+      startEl.className = "pin-marker start-pin";
+      startEl.textContent = "🏠";
+      startEl.title = SG_START.label[lang];
+      new maplibregl.Marker({ element: startEl }).setLngLat(SG_START.coords).addTo(map);
+
+      // Botanic Gardens Tanglin Gate south exit marker
+      const exitEl = document.createElement("div");
+      exitEl.className = "pin-marker exit-pin";
+      exitEl.textContent = "🌿";
+      exitEl.title = "Tanglin Gate South Exit (259569)";
+      new maplibregl.Marker({ element: exitEl }).setLngLat([103.8178, 1.3075]).addTo(map);
+
+      // 8 Stops
+      SG_STOPS.forEach(s => {
+        const el = document.createElement("div");
+        el.className = "pin-marker";
+        el.textContent = String(s.num);
+        el.dataset.stop = String(s.num);
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (mapOnlyMode) toggleMapOnly(false);
+          selectStop(s.num, { fly: true, scrollRail: true, showPopup: true });
+        });
+        const m = new maplibregl.Marker({ element: el }).setLngLat(s.coords).addTo(map);
+        markers[s.num] = { m, el };
+      });
+    }
+
+    function updateMarkerStates() {
+      SG_STOPS.forEach(s => {
+        const entry = markers[s.num];
+        if (!entry) return;
+        entry.el.classList.toggle("active", s.num === activeStop);
+        entry.el.classList.toggle("visited", doneSet.has(s.num) && s.num !== activeStop);
+        entry.el.textContent = doneSet.has(s.num) ? "✓" : String(s.num);
+      });
+      if (map.getSource("sg-routes")) {
+        map.getSource("sg-routes").setData(buildGeoJSON());
+      }
+    }
+
+    function fitOverview(instant = false) {
+      if (activePopup) { activePopup.remove(); activePopup = null; }
+      const bounds = new maplibregl.LngLatBounds();
+      bounds.extend(SG_START.coords);
+      SG_STOPS.forEach(s => bounds.extend(s.coords));
+      map.fitBounds(bounds, {
+        padding: getMapPadding(),
+        pitch: 0,
+        bearing: 0,
+        maxZoom: 12.6,
+        duration: instant ? 0 : 800
+      });
+    }
+
+    function showStopPopup(stop) {
+      if (activePopup) activePopup.remove();
+      const si = stop.i18n[lang];
+      const t = SG_UI[lang];
+      const distStr = userCoords
+        ? ` · ${t.away(sgHaversineKm(userCoords.lat, userCoords.lon, stop.coords[1], stop.coords[0]))}`
+        : "";
+      activePopup = new maplibregl.Popup({ offset: 18, closeButton: true, closeOnClick: false })
+        .setLngLat(stop.coords)
+        .setHTML(`
+          <div class="pop-kicker">#${stop.num} · ${stop.time}${distStr}</div>
+          <div class="pop-title">${si.name}</div>
+          <a class="pop-btn" href="${sgLiveNavUrl(stop)}" target="_blank" rel="noopener">🧭 ${t.navBtn}</a>
+        `)
+        .addTo(map);
+    }
+
+    let isProgrammaticScroll = false;
+
+    function selectStop(num, opts = {}) {
+      const { fly = true, scrollRail = false, showPopup = false } = opts;
+      activeStop = num;
+      const s = SG_STOPS.find(x => x.num === num) || SG_STOPS[0];
+      updateMarkerStates();
+      renderMobileSheet();
+
+      document.querySelectorAll("#railList .story-card").forEach(c => {
+        c.classList.toggle("active", Number(c.dataset.stop) === num);
+      });
+
+      if (fly) {
+        map.flyTo({
+          center: s.coords,
+          zoom: Math.max(15.2, s.camera.zoom - 0.4),
+          pitch: currentStyleKey === "satellite" ? 36 : 24,
+          bearing: s.camera.bearing * 0.5,
+          padding: getMapPadding(),
+          speed: 1.0,
+          curve: 1.3
+        });
+      }
+      if (showPopup) showStopPopup(s);
+
+      if (scrollRail && isDesktop()) {
+        const card = document.getElementById("rail-card-" + num);
+        if (card) {
+          isProgrammaticScroll = true;
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => { isProgrammaticScroll = false; }, 650);
+        }
+      }
+    }
+
+    function buildFullCardHtml(s, prefix) {
+      const t = SG_UI[lang];
+      const si = s.i18n[lang];
+      const mins = sgGetSgtMinutes();
+      const isNow = mins >= s.startMin && mins < s.endMin;
+      const isDone = doneSet.has(s.num);
+      const firstPostal = s.postal.split(" ")[0];
+      const distHtml = userCoords
+        ? `<span class="dist-badge">📍 ${t.away(sgHaversineKm(userCoords.lat, userCoords.lon, s.coords[1], s.coords[0]))}</span>`
+        : "";
+      const badgesHtml = s.badges.map(b => `<span class="badge" style="background:${b.color}">${b.label}</span>`).join("");
+      const extraBtn = s.extraWalkUrl
+        ? `<a class="btn" href="${s.extraWalkUrl}" target="_blank" rel="noopener">🚶 ${t.walkBtn}</a>`
+        : s.extraHomeUrl
+        ? `<a class="btn" href="${s.extraHomeUrl}" target="_blank" rel="noopener">🏠 ${t.returnBtn}</a>`
+        : "";
+
+      return `
+        <article class="story-card ${s.num === activeStop ? "active" : ""} ${isDone ? "visited" : ""}" id="${prefix}-card-${s.num}" data-stop="${s.num}">
+          <div class="sc-photo" style="background:${s.photoFallback}" onclick="focusStopFromCard(${s.num})">
+            <img src="${s.photo}" alt="${si.name}" onerror="this.style.display='none'" />
+            <div class="sc-grad">
+              <div class="sc-top">
+                <span class="sc-pill">#${s.num} · ${s.time}</span>
+                ${distHtml}
+              </div>
+              <div class="sc-title">${si.name}</div>
+            </div>
+          </div>
+          <div class="sc-body">
+            <div class="meta-row">
+              <button class="postal-btn" type="button" onclick="sgCopyText('${firstPostal}', this)">📋 SG ${s.postal}</button>
+              ${isNow ? `<span class="now-badge">${t.nowTag}</span>` : ""}
+            </div>
+            <div class="badges">${badgesHtml}</div>
+            <div class="transit-box">${si.transit}</div>
+            <p class="why-text">${si.why}</p>
+            ${si.tip ? `<div class="tip-box ${si.warn ? "warn" : ""}">💡 ${si.tip}</div>` : ""}
+            <div class="rain-box"><strong>${t.rainPrefix}</strong>${si.rain}</div>
+            <div class="actions">
+              <a class="btn btn-primary" href="${sgLiveNavUrl(s)}" target="_blank" rel="noopener">🧭 ${t.navBtn}</a>
+              <a class="btn" href="${sgNavUrl(s)}" target="_blank" rel="noopener">🗺️ ${t.planRouteBtn}</a>
+              ${extraBtn}
+              <button class="btn btn-check ${isDone ? "done" : ""}" type="button" onclick="toggleDone(${s.num})">${isDone ? "✓ " + t.visited : "○ " + t.markVisited}</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderMobileSheet() {
+      const t = SG_UI[lang];
+      const s = SG_STOPS.find(x => x.num === activeStop) || SG_STOPS[0];
+      const si = s.i18n[lang];
+      const isDone = doneSet.has(s.num);
+      const mins = sgGetSgtMinutes();
+
+      // Number dots 1..8
+      document.getElementById("mNumDots").innerHTML = SG_STOPS.map(st => `
+        <button class="num-dot ${st.num === activeStop ? "active" : ""} ${doneSet.has(st.num) && st.num !== activeStop ? "visited" : ""}" data-stop="${st.num}">
+          ${doneSet.has(st.num) ? "✓" : st.num}
+        </button>
+      `).join("");
+      document.querySelectorAll("#mNumDots .num-dot").forEach(dot => {
+        dot.addEventListener("click", () => selectStop(Number(dot.dataset.stop), { fly: true, showPopup: false }));
+      });
+
+      document.getElementById("mSunset").textContent = "🌅 " + t.sunsetIn(19 * 60 - mins);
+
+      // Peek body
+      const thumb = document.getElementById("mThumb");
+      thumb.style.display = "block";
+      thumb.src = s.photo;
+      thumb.alt = si.name;
+      document.getElementById("mThumbWrap").style.background = s.photoFallback;
+
+      const distTag = userCoords
+        ? `<span style="color:#2563eb;">· 📍 ${t.away(sgHaversineKm(userCoords.lat, userCoords.lon, s.coords[1], s.coords[0]))}</span>`
+        : "";
+      const warnTag = si.warn ? `<span style="color:#dc2626;">· ⚠️</span>` : "";
+      document.getElementById("mPeekMeta").innerHTML = `<span>#${s.num} · ${s.time}</span> ${distTag} ${warnTag}`;
+      document.getElementById("mPeekTitle").textContent = si.name;
+      document.getElementById("mPeekVibe").textContent = si.vibe;
+
+      const navBtn = document.getElementById("mNavBtn");
+      navBtn.href = sgLiveNavUrl(s);
+      navBtn.textContent = "🧭 " + t.navBtn;
+      document.getElementById("mDetailsBtn").textContent = t.detailsBtn + " ↑";
+      document.getElementById("mCollapseBtn").textContent = "↓ " + t.hideDetailsBtn;
+
+      const chk = document.getElementById("mCheckBtn");
+      chk.classList.toggle("done", isDone);
+      chk.textContent = isDone ? "✓" : "○";
+
+      document.getElementById("mExpProgress").textContent = `${doneSet.size} / ${SG_STOPS.length} ${t.visited}`;
+      document.getElementById("mExpInner").innerHTML = buildFullCardHtml(s, "mob");
+    }
+
+    let railObserver = null;
+    function setupRailScrollSync() {
+      if (railObserver) railObserver.disconnect();
+      const rootEl = document.getElementById("railList");
+      railObserver = new IntersectionObserver((entries) => {
+        if (!isDesktop() || isProgrammaticScroll || sidebarCollapsed) return;
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const num = Number(entry.target.dataset.stop);
+            if (num !== activeStop) {
+              selectStop(num, { fly: true, scrollRail: false, showPopup: false });
+            }
+          }
+        });
+      }, { root: rootEl, rootMargin: "-38% 0px -38% 0px", threshold: 0.1 });
+
+      rootEl.querySelectorAll(".story-card").forEach(el => railObserver.observe(el));
+    }
+
+    function renderAll() {
+      const t = SG_UI[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+      document.body.classList.toggle("rain-mode", rainMode);
+
+      // Top HUD labels
+      document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      document.getElementById("stOneMap").textContent = t.styleOneMap;
+      document.getElementById("stClean").textContent = t.styleClean;
+      document.getElementById("st3D").textContent = t.style3D;
+      document.getElementById("rainBtn").classList.toggle("rain-on", rainMode);
+      document.getElementById("rainBtnText").textContent = rainMode ? t.rainOn : t.rainBtn;
+      document.getElementById("tipsBtnText").textContent = t.tipsBtn;
+
+      // Desktop rail
+      document.getElementById("railTitle").textContent = t.title;
+      document.getElementById("railSub").textContent = t.sub;
+      document.getElementById("railSunset").textContent = "🌅 " + t.sunsetIn(19 * 60 - sgGetSgtMinutes());
+      document.getElementById("dOverviewText").textContent = t.overviewBtn;
+      document.getElementById("mOverviewText").textContent = t.overviewBtn;
+      updateGpsButtons(!!userCoords);
+
+      const doneCount = doneSet.size;
+      document.getElementById("dProgText").textContent = doneCount === SG_STOPS.length ? t.allDone : `${doneCount} / ${SG_STOPS.length} ${t.visited}`;
+      document.getElementById("dProgFill").style.width = `${(doneCount / SG_STOPS.length) * 100}%`;
+
+      document.getElementById("railList").innerHTML = SG_STOPS.map(s => buildFullCardHtml(s, "rail")).join("");
+      setupRailScrollSync();
+
+      // Mobile sheet
+      renderMobileSheet();
+
+      // Tips modal
+      document.getElementById("tipsModalTitle").textContent = t.tipsTitle;
+      document.getElementById("tipsModalList").innerHTML = t.tips.map(x => `<li>${x}</li>`).join("");
+
+      updateMarkerStates();
+    }
+
+    window.focusStopFromCard = (num) => {
+      selectStop(num, { fly: true, scrollRail: false, showPopup: true });
+    };
+
+    window.toggleDone = (num) => {
+      if (doneSet.has(num)) doneSet.delete(num);
+      else doneSet.add(num);
+      SG_STORAGE.set("sg_done_v3", JSON.stringify([...doneSet]));
+      renderAll();
+    };
+
+    function setMobileExpanded(exp) {
+      mobileExpanded = exp;
+      document.getElementById("mobileSheet").classList.toggle("expanded", exp);
+    }
+
+    function toggleMapOnly(forceVal) {
+      mapOnlyMode = typeof forceVal === "boolean" ? forceVal : !mapOnlyMode;
+      if (mapOnlyMode) setMobileExpanded(false);
+      document.body.classList.toggle("map-only", mapOnlyMode);
+      const t = SG_UI[lang];
+      document.getElementById("mMapOnlyText").textContent = mapOnlyMode ? ("📖 " + t.backStory) : ("⤢ " + t.exploreMap);
+    }
+
+    // Event bindings
+    document.querySelectorAll("[data-lang]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        lang = btn.dataset.lang;
+        SG_STORAGE.set("sg_lang_v3", lang);
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll("[data-style]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.style;
+        if (key === currentStyleKey) return;
+        currentStyleKey = key;
+        document.querySelectorAll("[data-style]").forEach(b => b.classList.toggle("active", b.dataset.style === key));
+        map.setStyle(SG_MAP_STYLES[key]);
+      });
+    });
+
+    document.getElementById("rainBtn").addEventListener("click", () => {
+      rainMode = !rainMode;
+      SG_STORAGE.set("sg_rain_v3", rainMode ? "1" : "0");
+      renderAll();
+    });
+
+    // GPS buttons
+    ["dGpsBtn", "mGpsBtn"].forEach(id => {
+      document.getElementById(id).addEventListener("click", () => geolocate.trigger());
+    });
+
+    // Overview buttons
+    ["dOverviewBtn", "mOverviewBtn"].forEach(id => {
+      document.getElementById(id).addEventListener("click", () => {
+        setMobileExpanded(false);
+        fitOverview(false);
+      });
+    });
+
+    // Desktop sidebar toggle
+    document.getElementById("closeRailBtn").addEventListener("click", () => {
+      sidebarCollapsed = true;
+      document.body.classList.add("sidebar-collapsed");
+      setTimeout(() => fitOverview(false), 200);
+    });
+    document.getElementById("openRailBtn").addEventListener("click", () => {
+      sidebarCollapsed = false;
+      document.body.classList.remove("sidebar-collapsed");
+      setTimeout(() => fitOverview(false), 200);
+    });
+
+    // Mobile sheet controls
+    document.getElementById("mPeekMain").addEventListener("click", () => setMobileExpanded(true));
+    document.getElementById("mDetailsBtn").addEventListener("click", () => setMobileExpanded(true));
+    document.getElementById("mCollapseBtn").addEventListener("click", () => setMobileExpanded(false));
+    document.getElementById("mMapOnlyBtn").addEventListener("click", () => toggleMapOnly());
+    document.getElementById("mCheckBtn").addEventListener("click", () => window.toggleDone(activeStop));
+    document.getElementById("mPrevBtn").addEventListener("click", () => {
+      const prev = activeStop > 1 ? activeStop - 1 : SG_STOPS.length;
+      selectStop(prev, { fly: true, showPopup: false });
+    });
+    document.getElementById("mNextBtn").addEventListener("click", () => {
+      const next = activeStop < SG_STOPS.length ? activeStop + 1 : 1;
+      selectStop(next, { fly: true, showPopup: false });
+    });
+
+    // Swipe left/right on mobile peek card
+    let touchX = null;
+    document.getElementById("mPeekBody").addEventListener("touchstart", (e) => {
+      touchX = e.touches[0].clientX;
+    }, { passive: true });
+    document.getElementById("mPeekBody").addEventListener("touchend", (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 45) {
+        if (dx < 0) document.getElementById("mNextBtn").click();
+        else document.getElementById("mPrevBtn").click();
+      }
+    }, { passive: true });
+
+    // Tapping open map collapses expanded mobile sheet
+    map.on("click", () => {
+      if (mobileExpanded) setMobileExpanded(false);
+    });
+
+    // Tips modal
+    document.getElementById("tipsBtn").addEventListener("click", () => {
+      document.getElementById("tipsModal").classList.add("open");
+    });
+    document.getElementById("closeTipsBtn").addEventListener("click", () => {
+      document.getElementById("tipsModal").classList.remove("open");
+    });
+    document.getElementById("tipsModal").addEventListener("click", (e) => {
+      if (e.target.id === "tipsModal") document.getElementById("tipsModal").classList.remove("open");
+    });
+
+    let didInitialFit = false;
+    map.on("style.load", () => {
+      setupLayers();
+      if (!didInitialFit) {
+        didInitialFit = true;
+        fitOverview(true);
+      }
+    });
+
+    createMarkers();
+    renderAll();
+  </script>
 </body>
 </html>
