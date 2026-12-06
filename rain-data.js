@@ -2,91 +2,89 @@
 // Verified Singapore coordinates + 4-language VIP editorial copy (en, vi, id, zh)
 
 window.SG_RAIN_STOPS = [
-  // Stop 1: Reuse Ya Kun @ One Holland Village (sheltered courtyard + indoor AC)
+  // Stop 1: Ya Kun @ Margaret Market (fully enclosed AC 1956 heritage market)
   {
     num: 1,
-    time: "09:30 – 10:35",
+    time: "09:30 – 10:25",
     startMin: 570,
-    endMin: 635,
-    postal: "275748",
+    endMin: 625,
+    postal: "141038",
     originPostal: "140161",
-    destQuery: "Ya Kun Kaya Toast One Holland Village Singapore 275748",
-    mode: "transit",
-    transitType: "mrt",
-    coords: [103.794207, 1.311065],
-    camera: { center: [103.794207, 1.311065], zoom: 16.0, pitch: 24, bearing: -10 },
+    destQuery: "Ya Kun Kaya Toast Margaret Market 38 Margaret Drive Singapore 141038",
+    mode: "walking",
+    transitType: "walk",
+    coords: [103.804329, 1.297751],
+    camera: { center: [103.804329, 1.297751], zoom: 16.0, pitch: 24, bearing: -10 },
     legColor: "#1E3A8A",
-    legDashed: false,
+    legDashed: true,
     routeCoords: [
       [103.803511, 1.291589],
-      [103.8060, 1.2945],
-      [103.7902, 1.3072],
-      [103.7962, 1.3122],
-      [103.794207, 1.311065]
+      [103.8054, 1.2943],
+      [103.804329, 1.297751]
     ],
     photo: "./images/stop-1.jpg",
     photoFallback: "linear-gradient(135deg,#1e3a5f,#14181f)",
     timing: {
-      en: { commute: "30 min transit", stay: "35 min stay", leg: "Walk 11m · EW Green → CC Yellow · 30 min" },
-      vi: { commute: "30p di chuyển", stay: "35p ăn sáng", leg: "Đi bộ 11p · MRT EW → CC · 30 phút" },
-      id: { commute: "30 mnt perjalanan", stay: "35 mnt sarapan", leg: "Jalan 11m · MRT EW → CC · 30 mnt" },
-      zh: { commute: "通勤 30 分钟", stay: "停留 35 分钟", leg: "步行 11 分 · 绿线换黄线 · 30 分钟" }
+      en: { commute: "12 min walk / 4m ride", stay: "43 min stay", leg: "Walk 12m (or 4m Grab in heavy rain)" },
+      vi: { commute: "12p đi bộ / 4p xe", stay: "43p ăn sáng", leg: "Đi bộ 12p (hoặc Grab 4p nếu mưa lớn)" },
+      id: { commute: "12m jalan / 4m mobil", stay: "43 mnt sarapan", leg: "Jalan 12m (atau Grab 4m saat hujan deras)" },
+      zh: { commute: "步行 12 分 / 打车 4 分", stay: "停留 43 分钟", leg: "步行 12 分钟（大雨可直接打车 4 分钟）" }
     },
     i18n: {
       en: {
         short: "Ya Kun Breakfast",
-        name: "Ya Kun Kaya Toast · One Holland Village",
-        subtitle: "Sheltered morning kaya toast & kopi before our indoor civic-district circuit",
-        why: "Even on a monsoon morning, Singapore's 1944 breakfast ritual stays completely comfortable under One Holland Village's covered walkways and air-conditioned seating—right on the Circle Line for a direct dry ride into the museum district.",
+        name: "Ya Kun Kaya Toast · Margaret Market",
+        subtitle: "Fully indoor 1956 heritage market breakfast before our civic-district museum circuit",
+        why: "Even on a monsoon morning, Singapore's 1944 breakfast ritual stays completely dry inside Margaret Market—Singapore's restored 1956 heritage wet market with full air-conditioning, just 4 minutes by car from your stay and a direct Green Line ride straight to City Hall.",
         highlights: [
           "Order Set A: charcoal-toasted kaya butter toast paired with soft-boiled eggs and hot sock-brewed kopi.",
-          "Stay completely dry inside the modern sheltered courtyard while checking the rain radar.",
-          "Step straight back into Holland Village MRT for a direct Circle Line ride to Bras Basah."
+          "Fully enclosed, air-conditioned 1956 heritage market—stay dry while checking the morning rain radar.",
+          "Just 6 minutes from Queenstown MRT for a zero-transfer Green Line ride straight to City Hall & National Museum."
         ],
-        transit: "Walk 11 min (or short covered ride if pouring) to Queenstown MRT → EW Green (1 stop) → CC Yellow (1 stop) to Holland Village.",
-        note: "Same relaxed 09:30 start—if rain is heavy right at departure, take a 7-minute Grab directly to One Holland Village drop-off.",
+        transit: "12 min walk from 140161 (or a quick 4-minute Grab straight to 38 Margaret Drive drop-off if pouring).",
+        note: "Open 07:30 – 19:00 on Sundays (#02-05). Relaxed 09:30 start with zero outdoor rush.",
         warn: false
       },
       vi: {
         short: "Bữa sáng Ya Kun",
-        name: "Ya Kun Kaya Toast · One Holland Village",
-        subtitle: "Bữa sáng ấm cúng có mái che trước hành trình bảo tàng trong nhà",
-        why: "Dù trời mưa gió mùa, bữa sáng bánh mì nướng kaya & kopi nóng từ năm 1944 tại One Holland Village vẫn hoàn toàn khô ráo, mát mẻ và nằm ngay tuyến MRT Vàng đi thẳng vào khu bảo tàng trung tâm.",
+        name: "Ya Kun Kaya Toast · Margaret Market",
+        subtitle: "Bữa sáng hoàn toàn trong nhà tại chợ di sản 1956 trước hành trình bảo tàng",
+        why: "Dù trời mưa gió mùa, bữa sáng bánh mì nướng kaya & kopi nóng từ năm 1944 tại Margaret Market vẫn hoàn toàn khô ráo trong không gian di sản 1956 có điều hòa, chỉ cách chỗ ở 4 phút đi xe và nối thẳng tuyến MRT Xanh tới trung tâm.",
         highlights: [
           "Gọi Set A bánh mì kaya bơ trứng lòng đào và ly kopi nóng giữa tiết trời mưa mát.",
-          "Khu thương mại có mái che rộng rãi, không lo ướt giày.",
-          "Từ ga Holland Village đi thẳng tuyến Vàng tới ga Bras Basah."
+          "Chợ di sản 1956 khép kín có điều hòa, không lo ướt giày.",
+          "Cách ga Queenstown 6 phút—đi thẳng tuyến Xanh EW không cần đổi tàu tới City Hall."
         ],
-        transit: "Từ 140161 đi MRT EW → CC tới Holland Village (~30p); nếu mưa lớn ngay lúc đi có thể gọi Grab 7 phút thẳng tới sảnh.",
-        note: "Vẫn khởi hành thong thả lúc 09:30, không cần vội.",
+        transit: "Từ 140161 đi bộ 12 phút tới 38 Margaret Drive (141038); nếu mưa lớn gọi Grab 4 phút thẳng tới cửa.",
+        note: "Mở cửa Chủ nhật 07:30 – 19:00 (#02-05). Khởi hành thong thả lúc 09:30.",
         warn: false
       },
       id: {
         short: "Sarapan Ya Kun",
-        name: "Ya Kun Kaya Toast · One Holland Village",
-        subtitle: "Sarapan hangat berteduh sebelum rangkaian museum & Marina Bay indoor",
-        why: "Meski hujan deras, sarapan klasik kaya toast dan kopi panas di One Holland Village tetap nyaman dan kering, tepat di Jalur Kuning MRT menuju kawasan museum.",
+        name: "Ya Kun Kaya Toast · Margaret Market",
+        subtitle: "Sarapan hangat sepenuhnya indoor di pasar warisan 1956 sebelum tur museum",
+        why: "Meski hujan deras, sarapan klasik kaya toast dan kopi panas di Margaret Market tetap kering di dalam bangunan warisan 1956 ber-AC penuh—hanya 4 menit naik mobil dari penginapan dengan akses langsung Jalur Hijau MRT ke City Hall.",
         highlights: [
-          "Pesan Set A kaya toast hangat, telur setengah matang, dan kopi panas yang cocok untuk cuaca hujan.",
-          "Koridor berteduh & ruang ber-AC menjaga rombongan tetap nyaman.",
-          "Akses langsung Jalur Kuning MRT menuju Bras Basah / National Museum."
+          "Pesan Set A kaya toast hangat, telur setengah matang, dan kopi panas yang pas untuk cuaca hujan.",
+          "Bangunan warisan 1956 sepenuhnya tertutup dan ber-AC menjaga rombongan tetap nyaman.",
+          "Dekat MRT Queenstown untuk perjalanan langsung Jalur Hijau tanpa transit ke City Hall."
         ],
-        transit: "MRT EW → CC ke Holland Village (~30 mnt); bila hujan deras saat berangkat, cukup naik Grab 7 menit ke lobi.",
-        note: "Tetap mulai santai jam 09:30.",
+        transit: "Jalan 12 mnt dari 140161 ke 38 Margaret Drive (141038), atau naik Grab 4 menit bila hujan deras.",
+        note: "Buka Minggu 07:30 – 19:00 (#02-05). Tetap mulai santai jam 09:30.",
         warn: false
       },
       zh: {
         short: "亚坤早餐",
-        name: "亚坤咖椰吐司 · One Holland Village",
-        subtitle: "有遮雨连廊的国民早餐，开启全室内避雨路线",
-        why: "即便下起 12 月季风大雨，One Holland Village 也有宽大遮雨连廊和室内空调座位，喝杯热 Kopi 配咖椰吐司正合适；出门就是黄线地铁，直达市中心博物馆群。",
+        name: "亚坤咖椰吐司 · Margaret Market",
+        subtitle: "1956 年全室内冷气保育老巴刹，从容开启避雨路线",
+        why: "即便下起 12 月季风大雨，Margaret Market 作为全室内冷气的 1956 年保育老巴刹也完全不受天气影响；离住处打车仅 4 分钟，喝完热 Kopi 从 Queenstown 站乘绿线一站式直达市中心博物馆群，无需换乘。",
         highlights: [
           "雨天最治愈的 Set A：热炭烤咖椰黄油吐司、半熟蛋配热南洋咖啡。",
-          "全遮雨环境从容用完早餐，避免淋湿鞋子。",
-          "从荷兰村站乘黄线直达 Bras Basah 站，全程地下/室内接驳。"
+          "全室内冷气环境从容用完早餐，完全避免淋湿鞋子。",
+          "步行 6 分钟即到 Queenstown 地铁站，绿线直达 City Hall 零换乘。"
         ],
-        transit: "140161 乘绿线换黄线至荷兰村站（约 30 分钟）；若出门时正逢倾盆大雨，直接打车 7 分钟到商场落客区。",
-        note: "同样 09:30 轻松出发，全天零户外奔波。",
+        transit: "从 140161 步行 12 分钟至 38 Margaret Drive（141038）；若出门正逢大雨，直接打车 4 分钟直达门口。",
+        note: "周日营业 07:30 – 19:00（#02-05），09:30 轻松出发，全天零户外奔波。",
         warn: false
       }
     }
@@ -94,11 +92,11 @@ window.SG_RAIN_STOPS = [
   // Stop 2: National Museum of Singapore (Replaces Botanic Gardens)
   {
     num: 2,
-    time: "10:35 – 12:00",
-    startMin: 635,
+    time: "10:25 – 12:00",
+    startMin: 625,
     endMin: 720,
     postal: "178897",
-    originPostal: "275748",
+    originPostal: "141038",
     destQuery: "National Museum of Singapore 93 Stamford Road 178897",
     mode: "transit",
     transitType: "mrt",
@@ -107,18 +105,19 @@ window.SG_RAIN_STOPS = [
     legColor: "#1E3A8A",
     legDashed: false,
     routeCoords: [
-      [103.794207, 1.311065],
-      [103.8148, 1.3225],
-      [103.8458, 1.2990],
+      [103.804329, 1.297751],
+      [103.8060, 1.2945],
+      [103.8395, 1.2804],
+      [103.8525, 1.2932],
       [103.848317, 1.296548]
     ],
     photo: "./images/rain-2.jpg",
     photoFallback: "linear-gradient(135deg,#2c3e50,#14181f)",
     timing: {
-      en: { commute: "22 min transit", stay: "65 min visit", leg: "CC Yellow Line direct to Bras Basah · 22 min" },
-      vi: { commute: "22p tàu MRT", stay: "65p tham quan", leg: "Tuyến Vàng CC thẳng tới Bras Basah · 22 phút" },
-      id: { commute: "22 mnt MRT", stay: "65 mnt kunjungan", leg: "Jalur Kuning CC langsung ke Bras Basah · 22 mnt" },
-      zh: { commute: "通勤 22 分钟", stay: "参观 65 分钟", leg: "黄线 CC 直达 Bras Basah 站 · 22 分钟" }
+      en: { commute: "24 min transit", stay: "71 min visit", leg: "EW Green Line direct to City Hall · 24 min" },
+      vi: { commute: "24p tàu MRT", stay: "71p tham quan", leg: "Tuyến Xanh EW thẳng tới City Hall · 24 phút" },
+      id: { commute: "24 mnt MRT", stay: "71 mnt kunjungan", leg: "Jalur Hijau EW langsung ke City Hall · 24 mnt" },
+      zh: { commute: "通勤 24 分钟", stay: "参观 71 分钟", leg: "绿线 EW 零换乘直达 City Hall 站 · 24 分钟" }
     },
     i18n: {
       en: {
@@ -131,8 +130,8 @@ window.SG_RAIN_STOPS = [
           "Singapore History Gallery: immersive storytelling from ancient Temasek through colonial life to independence.",
           "Story of the Forest / rotating digital installations: lush tropical flora brought indoors on a grand scale."
         ],
-        transit: "Holland Village MRT → CC Yellow Line direct (6 stops) to Bras Basah MRT (Exit A) → 4 min sheltered walk to 93 Stamford Rd.",
-        note: "Completely air-conditioned with luggage/umbrella lockers at the lobby. Reserve ~65 minutes before moving 6 minutes south to National Gallery.",
+        transit: "Walk 6 min to Queenstown MRT → EW Green Line direct (6 stops, no transfer) to City Hall MRT (Exit A) → 7 min sheltered walk via Capitol Piazza to 93 Stamford Rd (or 12 min Grab door-to-door in heavy rain).",
+        note: "Completely air-conditioned with luggage/umbrella lockers at the lobby. Reserve ~70 minutes before moving 6 minutes south to National Gallery.",
         warn: false
       },
       vi: {
@@ -145,8 +144,8 @@ window.SG_RAIN_STOPS = [
           "Phòng trưng bày Lịch sử Singapore: cách kể chuyện sống động, hiện đại, dễ theo dõi.",
           "Không gian triển lãm số tương tác mát mẻ, tách biệt hoàn toàn với cơn mưa bên ngoài."
         ],
-        transit: "Từ ga Holland Village đi thẳng tuyến Vàng CC (6 trạm) tới Bras Basah (Lối ra A) → đi bộ có mái che 4 phút.",
-        note: "Có tủ gửi ô/đồ miễn phí tại sảnh; dành khoảng 65 phút trước khi sang National Gallery.",
+        transit: "Đi bộ 6 phút ra ga Queenstown → tuyến Xanh EW đi thẳng (6 trạm, không đổi tàu) tới City Hall (Lối ra A) → đi bộ có mái che 7 phút qua Capitol Piazza (hoặc Grab 12 phút nếu mưa to).",
+        note: "Có tủ gửi ô/đồ miễn phí tại sảnh; dành khoảng 70 phút trước khi sang National Gallery.",
         warn: false
       },
       id: {
@@ -159,8 +158,8 @@ window.SG_RAIN_STOPS = [
           "Singapore History Gallery: narasi imersif yang ringkas dan menarik bagi tamu luar negeri.",
           "Instalasi visual kontemporer bertema alam tropis di dalam ruangan."
         ],
-        transit: "MRT Holland Village → Jalur Kuning CC langsung (6 stop) ke Bras Basah (Exit A) → jalan teduh 4 menit.",
-        note: "Tersedia loker payung di lobi. Luangkan ~65 menit sebelum bergeser ke National Gallery.",
+        transit: "Jalan 6 mnt ke MRT Queenstown → Jalur Hijau EW langsung (6 stop, tanpa transit) ke City Hall (Exit A) → jalan teduh 7 mnt via Capitol Piazza (atau Grab 12 mnt bila hujan deras).",
+        note: "Tersedia loker payung di lobi. Luangkan ~70 menit sebelum bergeser ke National Gallery.",
         warn: false
       },
       zh: {
@@ -173,8 +172,8 @@ window.SG_RAIN_STOPS = [
           "新加坡历史常设展厅：动线清晰、配音与实物考究，非常适合招待海外宾客。",
           "雨天从容体验：全馆冷气与免费寄存伞具，完全告别淋雨狼狈。"
         ],
-        transit: "荷兰村站乘黄线 CC 直达 Bras Basah 站（A 口）→ 遮雨步行约 4 分钟至 93 Stamford Rd。",
-        note: "预留约 65 分钟，结束后步行或短驳几分钟即达国家美术馆。",
+        transit: "步行 6 分钟至 Queenstown 站 → 绿线 EW 零换乘直达（6 站）City Hall 站（A 口）→ 经 Capitol Piazza 遮雨步行约 7 分钟至 93 Stamford Rd（大雨可直接打车 12 分钟门到门）。",
+        note: "预留约 70 分钟，结束后步行或短驳几分钟即达国家美术馆。",
         warn: false
       }
     }

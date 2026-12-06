@@ -155,103 +155,101 @@ window.SG_ANCHORS = [
 window.SG_STOPS = [
   {
     num: 1,
-    time: "09:30 – 10:35",
+    time: "09:30 – 10:25",
     startMin: 570,
-    endMin: 635,
-    postal: "275748",
+    endMin: 625,
+    postal: "141038",
     originPostal: "140161",
-    destQuery: "Ya Kun Kaya Toast One Holland Village Singapore 275748",
-    mode: "transit",
-    transitType: "mrt",
-    coords: [103.794207, 1.311065],
-    camera: { center: [103.794207, 1.311065], zoom: 16.0, pitch: 26, bearing: -10 },
+    destQuery: "Ya Kun Kaya Toast Margaret Market 38 Margaret Drive Singapore 141038",
+    mode: "walking",
+    transitType: "walk",
+    coords: [103.804329, 1.297751],
+    camera: { center: [103.804329, 1.297751], zoom: 16.0, pitch: 26, bearing: -10 },
     legColor: "#1B4D3E",
-    legDashed: false,
+    legDashed: true,
     routeCoords: [
       [103.803511, 1.291589],
-      [103.8060, 1.2945],
-      [103.7902, 1.3072],
-      [103.7962, 1.3122],
-      [103.794207, 1.311065]
+      [103.8054, 1.2943],
+      [103.804329, 1.297751]
     ],
     photo: "./images/stop-1.jpg",
     photoFallback: "linear-gradient(135deg,#24342e,#14181f)",
     timing: {
-      en: { commute: "30 min transit", stay: "35 min stay", leg: "Walk 11m · EW Green → CC Yellow · 30 min" },
-      vi: { commute: "30p di chuyển", stay: "35p ăn sáng", leg: "Đi bộ 11p · MRT EW → CC · 30 phút" },
-      id: { commute: "30 mnt perjalanan", stay: "35 mnt sarapan", leg: "Jalan 11m · MRT EW → CC · 30 mnt" },
-      zh: { commute: "通勤 30 分钟", stay: "停留 35 分钟", leg: "步行 11 分 · 绿线 EW 换黄线 CC · 30 分钟" }
+      en: { commute: "12 min walk", stay: "43 min stay", leg: "Walk from 140161 via Queenstown · 12 min" },
+      vi: { commute: "12p đi bộ", stay: "43p ăn sáng", leg: "Đi bộ từ 140161 qua Queenstown · 12 phút" },
+      id: { commute: "12 mnt jalan", stay: "43 mnt sarapan", leg: "Jalan dari 140161 via Queenstown · 12 mnt" },
+      zh: { commute: "步行 12 分钟", stay: "停留 43 分钟", leg: "从 140161 步行至 Margaret Market · 12 分钟" }
     },
     i18n: {
       en: {
         short: "Ya Kun Breakfast",
-        name: "Ya Kun Kaya Toast · One Holland Village",
-        subtitle: "Singapore's 1944 morning ritual in a sunlit neighbourhood courtyard",
-        why: "Every Singaporean morning starts with kaya toast and sock-brewed kopi. Hosting it at One Holland Village—a breezy, design-led open courtyard mall—gives guests the authentic 1944 Ya Kun flavour in calm air-conditioned comfort, just two stops from the Botanic Gardens.",
+        name: "Ya Kun Kaya Toast · Margaret Market",
+        subtitle: "Singapore's 1944 morning ritual inside a restored 1956 heritage wet market",
+        why: "Every Singaporean morning starts with kaya toast and sock-brewed kopi. Hosting it at Margaret Market—Singapore's only conserved 1956 SIT wet market, thoughtfully restored into an air-conditioned neighbourhood landmark—gives guests authentic local heritage just a 12-minute stroll from your stay, with zero tourist crowds.",
         highlights: [
           "Order Set A: paper-thin charcoal-toasted bread layered with fragrant pandan-coconut kaya and cold salted butter.",
           "Try the local pairing: crack two soft-boiled eggs, season with dark soy sauce and white pepper, and dip the toast.",
-          "Customise your coffee like a local—ask for Kopi Siu Dai (less sweet) or Kopi C Kosong (evaporated milk, no sugar)."
+          "Enjoy the 1956 heritage market setting—customise your coffee with Kopi Siu Dai (less sweet) or Kopi C Kosong (evaporated milk, no sugar)."
         ],
-        transit: "Walk 11 min from 140161 to Queenstown MRT → EW Green Line (1 stop) to Buona Vista → CC Yellow Line (1 stop) to Holland Village → 3 min walk.",
-        note: "Arrive around 10:00 to skip the earliest rush and take a relaxed 35 minutes before heading into the gardens.",
+        transit: "12 min relaxed walk north from 140161 along Commonwealth Ave & Margaret Dr to 38 Margaret Drive (141038), or a 4-minute ride.",
+        note: "Open 07:30 – 19:00 on Sundays (#02-05). Starting right in the neighbourhood leaves a generous 43 minutes for breakfast before heading to the gardens.",
         warn: false,
-        rain: "One Holland Village is semi-sheltered with indoor seating throughout—stay dry over a second kopi for 15 minutes if a morning shower passes."
+        rain: "Margaret Market is fully enclosed and air-conditioned—stay dry over a second kopi if a morning shower passes."
       },
       vi: {
         short: "Bữa sáng Ya Kun",
-        name: "Ya Kun Kaya Toast · One Holland Village",
-        subtitle: "Nghi thức bữa sáng chuẩn Singapore từ năm 1944 giữa khu phố hiện đại",
-        why: "Bữa sáng đậm chất Singapore nhất luôn bắt đầu bằng bánh mì nướng kaya và cà phê kopi phin vải. Chọn chi nhánh One Holland Village—khu phức hợp mở thoáng đãng, có điều hòa mát mẻ—giúp cả đoàn thưởng thức hương vị truyền thống thật thư thả trước khi đi bộ vào Vườn Bách Thảo.",
+        name: "Ya Kun Kaya Toast · Margaret Market",
+        subtitle: "Nghi thức bữa sáng chuẩn Singapore từ 1944 trong ngôi chợ di sản 1956",
+        why: "Bữa sáng đậm chất Singapore nhất luôn bắt đầu bằng bánh mì nướng kaya và cà phê kopi phin vải. Margaret Market là ngôi chợ truyền thống năm 1956 duy nhất được bảo tồn và cải tạo có điều hòa mát mẻ—chỉ cách chỗ ở 12 phút đi bộ, rất gần gũi, sạch đẹp và không đông khách du lịch.",
         highlights: [
           "Gọi Set A kinh điển: bánh mì nướng giòn mỏng kẹp mứt dừa lá dứa kaya và lát bơ lạnh tan nhẹ.",
           "Ăn đúng điệu bản địa: thêm chút xì dầu đặc và tiêu trắng vào trứng lòng đào rồi chấm bánh mì.",
-          "Gọi cà phê chuẩn vị: Kopi Siu Dai (ít đường) hoặc Kopi C Kosong (sữa tươi không đường)."
+          "Trải nghiệm không gian chợ di sản 1956—gọi Kopi Siu Dai (ít đường) hoặc Kopi C Kosong (sữa tươi không đường)."
         ],
-        transit: "Đi bộ 11 phút từ 140161 tới ga Queenstown → tuyến Xanh EW (1 trạm) tới Buona Vista → đổi tuyến Vàng CC (1 trạm) tới Holland Village → đi bộ 3 phút.",
-        note: "Đến khoảng 10:00 sẽ tránh cao điểm sáng sớm, dành 35 phút ăn nhẹ thoải mái.",
+        transit: "Đi bộ thong thả 12 phút từ 140161 qua Commonwealth Ave & Margaret Dr tới 38 Margaret Drive (141038), hoặc đi xe 4 phút.",
+        note: "Mở cửa Chủ nhật 07:30 – 19:00 (#02-05). Ở ngay gần chỗ nghỉ nên cả đoàn có trọn 43 phút ăn sáng thư thả.",
         warn: false,
-        rain: "One Holland Village có mái che và nhiều quán cà phê trong nhà—nếu mưa có thể nán lại thêm 15 phút."
+        rain: "Margaret Market hoàn toàn trong nhà có điều hòa—nếu trời mưa có thể ngồi thưởng thức thêm ly kopi thật thoải mái."
       },
       id: {
         short: "Sarapan Ya Kun",
-        name: "Ya Kun Kaya Toast · One Holland Village",
-        subtitle: "Ritual sarapan klasik Singapura sejak 1944 di ruang terbuka modern",
-        why: "Pagi khas Singapura selalu dimulai dengan kaya toast dan kopi tradisional. Memilih lokasi One Holland Village—mal terbuka modern yang teduh dan ber-AC—memberi cita rasa autentik Ya Kun dengan suasana nyaman sebelum melangkah ke Botanic Gardens.",
+        name: "Ya Kun Kaya Toast · Margaret Market",
+        subtitle: "Ritual sarapan klasik Singapura 1944 di pasar warisan 1956 yang direstorasi",
+        why: "Pagi khas Singapura selalu dimulai dengan kaya toast dan kopi tradisional. Margaret Market adalah satu-satunya pasar bersejarah tahun 1956 yang dipugar menjadi ruang komunitas ber-AC—hanya 12 menit jalan kaki dari penginapan, autentik, tenang, dan jauh dari keramaian turis.",
         highlights: [
           "Pesan Set A: roti panggang renyah tipis berisi selai kaya pandan dan potongan mentega dingin.",
           "Cara makan lokal: bumbui telur setengah matang dengan kecap manis pekat dan lada putih, lalu celupkan roti.",
-          "Pesan kopi sesuai selera: Kopi Siu Dai (kurang manis) atau Kopi C Kosong (susu evaporasi tanpa gula)."
+          "Nikmati nuansa bangunan warisan 1956—pesan Kopi Siu Dai (kurang manis) atau Kopi C Kosong (susu evaporasi tanpa gula)."
         ],
-        transit: "Jalan 11 mnt dari 140161 ke MRT Queenstown → Jalur Hijau EW (1 stop) ke Buona Vista → Jalur Kuning CC (1 stop) ke Holland Village → jalan 3 mnt.",
-        note: "Tiba sekitar 10:00 untuk suasana lebih santai, luangkan 35 menit sebelum mulai tur.",
+        transit: "Jalan santai 12 mnt ke utara dari 140161 lewat Commonwealth Ave & Margaret Dr ke 38 Margaret Drive (141038), atau naik mobil 4 mnt.",
+        note: "Buka Minggu 07:30 – 19:00 (#02-05). Dekat dari titik berangkat sehingga ada 43 menit santai untuk sarapan.",
         warn: false,
-        rain: "One Holland Village memiliki koridor beratap dan kafe ber-AC—nyaman menunggu 15 menit bila turun hujan."
+        rain: "Margaret Market sepenuhnya indoor dan ber-AC—nyaman menunggu bila hujan pagi turun."
       },
       zh: {
         short: "亚坤早餐",
-        name: "亚坤咖椰吐司 · One Holland Village",
-        subtitle: "始于 1944 年的新加坡晨间仪式，在舒适的新地标开启一天",
-        why: "最地道的新加坡早晨，一定从一份咖椰吐司和南洋咖啡开始。特意选在荷兰村新落成的 One Holland Village，既有 1944 年老字号的正宗风味，又有清爽冷气与开阔庭院环境，离下一站植物园仅两站地铁，从容不赶场。",
+        name: "亚坤咖椰吐司 · Margaret Market",
+        subtitle: "始于 1944 年的新加坡晨间仪式，落脚 1956 年保育老巴刹新地标",
+        why: "最地道的新加坡早晨，一定从一份咖椰吐司和南洋咖啡开始。选在离住处仅步行 12 分钟的 Margaret Market——新加坡现存唯一完整保留的 1956 年古迹巴刹，改造为冷气舒适的社区地标，既有老南洋风情又避开游客扎堆，早起完全不用折腾换乘。",
         highlights: [
           "必点 Set A：薄脆炭烤吐司夹斑兰椰香咖椰酱与冰黄油，冷热交融。",
           "本地吃法：两颗半熟蛋淋黑酱油撒白胡椒，直接用吐司蘸着吃。",
-          "咖啡口令：少糖点 Kopi Siu Dai，无糖加淡奶点 Kopi C Kosong。"
+          "顺便感受 1956 年保育建筑氛围；咖啡口令：少糖点 Kopi Siu Dai，无糖加淡奶点 Kopi C Kosong。"
         ],
-        transit: "从 140161 步行 11 分钟至 Queenstown 站 → 绿线 EW 1 站到 Buona Vista → 换黄线 CC 1 站至 Holland Village → 步行 3 分钟。",
-        note: "约 10:00 抵达正好避开早高峰，预留 35 分钟悠闲用完早餐。",
+        transit: "从 140161 向北轻松步行 12 分钟（经 Commonwealth Ave 与 Margaret Dr）即达 38 Margaret Drive（141038），打车仅 4 分钟。",
+        note: "周日营业 07:30 – 19:00（#02-05）。就近开局，足足留出 43 分钟悠闲吃早饭。",
         warn: false,
-        rain: "One Holland Village 有连廊遮雨与室内咖啡馆，遇阵雨可多坐 15 分钟。"
+        rain: "Margaret Market 为全室内冷气空间，遇晨间阵雨可安心坐着多喝一杯 Kopi。"
       }
     }
   },
   {
     num: 2,
-    time: "10:35 – 12:15",
-    startMin: 635,
+    time: "10:25 – 12:15",
+    startMin: 625,
     endMin: 735,
     postal: "257499 → 259569",
-    originPostal: "275748",
+    originPostal: "141038",
     destQuery: "Bukit Timah Gate Singapore Botanic Gardens 257499",
     extraWalkUrl: "https://www.google.com/maps/dir/?api=1&origin=Singapore+257499&destination=Tanglin+Gate+Singapore+Botanic+Gardens+259569&travelmode=walking",
     mode: "transit",
@@ -261,7 +259,10 @@ window.SG_STOPS = [
     legColor: "#1B4D3E",
     legDashed: false,
     routeCoords: [
-      [103.794207, 1.311065],
+      [103.804329, 1.297751],
+      [103.8060, 1.2945],
+      [103.7902, 1.3072],
+      [103.7962, 1.3122],
       [103.8068, 1.3201],
       [103.814853, 1.322530],
       [103.8162, 1.3155],
@@ -271,10 +272,10 @@ window.SG_STOPS = [
     photo: "./images/stop-2.jpg",
     photoFallback: "linear-gradient(135deg,#1b4d3e,#0f2920)",
     timing: {
-      en: { commute: "10 min transit", stay: "90 min walk", leg: "CC Yellow Line · 2 stops · 10 min" },
-      vi: { commute: "10p tàu MRT", stay: "90p tản bộ", leg: "Tuyến Vàng CC · 2 trạm · 10 phút" },
-      id: { commute: "10 mnt MRT", stay: "90 mnt jalan", leg: "Jalur Kuning CC · 2 stop · 10 mnt" },
-      zh: { commute: "通勤 10 分钟", stay: "穿园 90 分钟", leg: "黄线 CC 2 站直达北门 · 10 分钟" }
+      en: { commute: "22 min transit", stay: "88 min walk", leg: "Walk 6m · EW Green → CC Yellow · 22 min" },
+      vi: { commute: "22p tàu MRT", stay: "88p tản bộ", leg: "Đi bộ 6p · MRT EW → CC · 22 phút" },
+      id: { commute: "22 mnt MRT", stay: "88 mnt jalan", leg: "Jalan 6m · MRT EW → CC · 22 mnt" },
+      zh: { commute: "通勤 22 分钟", stay: "穿园 88 分钟", leg: "步行 6 分 · 绿线 EW 换黄线 CC · 22 分钟" }
     },
     i18n: {
       en: {
@@ -287,7 +288,7 @@ window.SG_STOPS = [
           "Primary Rainforest Boardwalk: a rare 6-hectare patch of original equatorial forest preserved right inside the city.",
           "Symphony Lake & Swan Lake: tranquil water views and colonial bandstands leading directly to the Tanglin exit."
         ],
-        transit: "Holland Village MRT → CC Yellow Line (2 stops) to Botanic Gardens MRT, exiting straight into Bukit Timah Gate (257499). Exit at Tanglin Gate (259569) by 12:15.",
+        transit: "Walk 6 min from Margaret Market to Queenstown MRT → EW Green Line (2 stops) to Buona Vista → CC Yellow Line (3 stops) to Botanic Gardens MRT, exiting straight into Bukit Timah Gate (257499). Exit at Tanglin Gate (259569) by 12:15.",
         note: "Admission is free (National Orchid Garden inside is optional). Morning light before noon keeps the walk cool and comfortable.",
         warn: false,
         rain: "If a heavy downpour starts, step into the air-conditioned Cool House / Orchid Gallery or take a 10-minute ride straight to the National Museum."
@@ -302,7 +303,7 @@ window.SG_STOPS = [
           "Đường gỗ Rừng Mưa Nguyên Sinh: mảnh rừng xích đạo nguyên bản hiếm hoi ngay giữa lòng thành phố.",
           "Hồ Symphony & Hồ Thiên Nga: mặt nước phẳng lặng và kiến trúc cổ dẫn thẳng ra cổng Tanglin."
         ],
-        transit: "Từ ga Holland Village đi tuyến Vàng CC (2 trạm) tới ga Botanic Gardens, ra thẳng cổng Bắc (257499). Tản bộ 90 phút xuống cổng Nam Tanglin (259569) lúc 12:15.",
+        transit: "Đi bộ 6 phút từ Margaret Market ra ga Queenstown → tuyến Xanh EW (2 trạm) tới Buona Vista → đổi tuyến Vàng CC (3 trạm) tới Botanic Gardens, ra thẳng cổng Bắc (257499). Tản bộ xuống cổng Nam Tanglin (259569) lúc 12:15.",
         note: "Vào cửa miễn phí (Vườn Lan Quốc gia tùy chọn). Đi buổi sáng trước trưa trời mát và ánh sáng rất đẹp.",
         warn: false,
         rain: "Nếu mưa lớn, trú tại nhà kính Cool House hoặc gọi xe thẳng sang Bảo tàng Quốc gia Singapore."
@@ -317,7 +318,7 @@ window.SG_STOPS = [
           "Primary Rainforest Boardwalk: potongan hutan hujan asli seluas 6 hektar yang terjaga di tengah kota.",
           "Symphony Lake & Swan Lake: danau tenang dan paviliun kolonial yang mengarah langsung ke pintu keluar Tanglin."
         ],
-        transit: "MRT Holland Village → Jalur Kuning CC (2 stop) ke Botanic Gardens, keluar langsung di Bukit Timah Gate (257499). Keluar Tanglin Gate (259569) jam 12:15.",
+        transit: "Jalan 6 mnt dari Margaret Market ke MRT Queenstown → Jalur Hijau EW (2 stop) ke Buona Vista → Jalur Kuning CC (3 stop) ke Botanic Gardens, keluar langsung di Bukit Timah Gate (257499). Keluar Tanglin Gate (259569) jam 12:15.",
         note: "Gratis masuk (National Orchid Garden opsional). Berjalan sebelum tengah hari jauh lebih sejuk.",
         warn: false,
         rain: "Bila hujan lebat, berteduh di galeri/kafe taman atau langsung naik mobil ke National Museum."
@@ -332,7 +333,7 @@ window.SG_STOPS = [
           "原始热带雨林步道：藏在市中心的 6 公顷赤道原生雨林，高耸古树与木栈道层次极佳。",
           "交响乐湖与天鹅湖：静谧湖景配殖民时期音乐亭，顺路直接走出最南端 Tanglin Gate。"
         ],
-        transit: "荷兰村站乘黄线 CC（2 站）直达 Botanic Gardens 站，出站即北门（257499）。穿园约 90 分钟，12:15 从南门 Tanglin Gate（259569）出园。",
+        transit: "从 Margaret Market 步行 6 分钟至 Queenstown 站 → 绿线 EW（2 站）至 Buona Vista → 换黄线 CC（3 站）至 Botanic Gardens 站，出站即北门（257499）。穿园约 88 分钟，12:15 从南门 Tanglin Gate（259569）出园。",
         note: "园区免费开放（国家胡姬花园按兴趣自选），记得带饮用水与轻便晴雨伞。",
         warn: false,
         rain: "遇大雨可进园内室内兰花展馆/咖啡厅躲雨，或直接打车 10 分钟去国家博物馆。"
