@@ -363,23 +363,23 @@ window.SG_STOPS = [
     photo: "./images/stop-3.jpg",
     photoFallback: "linear-gradient(135deg,#1d4037,#14181f)",
     timing: {
-      en: { commute: "26 min bus", stay: "45 min visit", leg: "Walk 4m · Bus 123 direct · 26 min" },
-      vi: { commute: "26p xe buýt", stay: "45p tham quan", leg: "Đi bộ 4p · Xe buýt 123 thẳng · 26 phút" },
-      id: { commute: "26 mnt bus", stay: "45 mnt kunjungan", leg: "Jalan 4m · Bus 123 langsung · 26 mnt" },
-      zh: { commute: "通勤 26 分钟", stay: "游玩 45 分钟", leg: "步行 4 分 · 123 路巴士直达 · 26 分钟" }
+      en: { commute: "22 min DD bus", stay: "48 min visit", leg: "Stop 13019 · Double-Decker 7 / 106 / 174 · 22 min" },
+      vi: { commute: "22p xe 2 tầng", stay: "48p tham quan", leg: "Trạm 13019 · Xe 2 tầng 7 / 106 / 174 · 22 phút" },
+      id: { commute: "22 mnt bus DD", stay: "48 mnt kunjungan", leg: "Halte 13019 · Bus Tingkat 7 / 106 / 174 · 22 mnt" },
+      zh: { commute: "双层巴士 22 分钟", stay: "游玩 48 分钟", leg: "13019 站 · 双层 7 / 106 / 174 路 · 22 分钟" }
     },
     i18n: {
       en: {
         short: "Fort Canning",
         name: "Fort Canning Hill & Tree Tunnel",
-        subtitle: "14th-century royal hill crowned by Singapore's most photographed canopy",
-        why: "Long before skyscrapers lined Marina Bay, Fort Canning was Bukit Larangan—the Forbidden Hill of 14th-century Malay royalty—and later the British Far East command bunker in WWII. Taking Bus 123 down Orchard Road brings us straight to this quiet green ridge overlooking the civic district.",
+        subtitle: "14th-century royal hill reached via a scenic Orchard Road double-decker ride",
+        why: "Long before skyscrapers lined Marina Bay, Fort Canning was Bukit Larangan—the Forbidden Hill of 14th-century Malay royalty—and later the British Far East command bunker in WWII. Taking a double-decker bus (7, 106, or 174) from Tanglin down Orchard Road turns this transfer into a breezy upper-deck city sightseeing ride straight to the hill.",
         highlights: [
+          "Upper-Deck Sightseeing Ride: grab the front row upstairs on Bus 7, 106, or 174 for sweeping views of Tanglin's embassy greenery and Orchard Road's festive December streetscape.",
           "The Tree Tunnel: a sunken spiral staircase framing a glowing circular canopy of rain-tree foliage overhead.",
-          "Sang Nila Utama Garden: Javanese split gates and reflection pools evoking Singapore's pre-colonial palace.",
-          "Hilltop Spice Garden: fragrant nutmeg, clove, and pepper vines planted on the site of Raffles' original 1822 garden."
+          "Sang Nila Utama Garden & Spice Garden: Javanese split gates, reflection pools, and nutmeg/clove vines on Raffles' 1822 site."
         ],
-        transit: "Walk 4 min from Tanglin Gate to the bus stop → Bus 123 direct along Orchard Rd to Fort Canning (21 min ride + 5 min wait).",
+        transit: "Walk 4 min from Tanglin Gate to Napier Stn Exit 1 (Bus Stop 13019) → board the next Double-Decker (check 'DD' in Singabus/MyTransport) on Bus 7, 106, 174, or 123 → alight at Dhoby Ghaut Stn (~22 min) and take the underpass straight to the Tree Tunnel.",
         note: "Timing watch: Sunday midday Tree Tunnel queues often run 20–40 min. If long, capture a clean frame from the upper rim so we stay on time for Red Star dim sum.",
         warn: true,
         rain: "Walk 3 minutes indoors to the National Museum of Singapore (architectural rotunda & cool galleries) or Funan Mall."
@@ -387,14 +387,14 @@ window.SG_STOPS = [
       vi: {
         short: "Fort Canning",
         name: "Đồi Fort Canning & Giếng Trời Cây Xanh",
-        subtitle: "Ngọn đồi hoàng gia thế kỷ 14 với góc cầu thang vòm cây biểu tượng",
-        why: "Trước khi vịnh Marina có các tòa nhà chọc trời, Fort Canning từng là cung điện của các vị vua Mã Lai thế kỷ 14 và sau đó là hầm chỉ huy thời Thế chiến II. Tuyến xe buýt 123 chạy dọc đại lộ Orchard đưa chúng ta thẳng tới ngọn đồi xanh tĩnh lặng giữa trung tâm.",
+        subtitle: "Ngọn đồi hoàng gia thế kỷ 14 — kết hợp trải nghiệm xe buýt 2 tầng dọc Orchard",
+        why: "Trước khi vịnh Marina có các tòa nhà chọc trời, Fort Canning từng là cung điện của các vị vua Mã Lai thế kỷ 14 và hầm chỉ huy thời Thế chiến II. Đi xe buýt 2 tầng tuyến 7, 106 hoặc 174 từ cổng Tanglin chạy dọc đại lộ Orchard biến chặng di chuyển thành tour ngắm phố tuyệt đẹp.",
         highlights: [
+          "Ngắm phố từ tầng 2 hàng đầu: đi xe buýt 2 tầng 7 / 106 / 174 qua khu Tanglin xanh mát và đại lộ Orchard rực rỡ mùa lễ hội tháng 12.",
           "Tree Tunnel: cầu thang xoắn ốc nhìn thẳng lên vòm cây xanh hình tròn cực ấn tượng.",
-          "Vườn Sang Nila Utama: cổng đá kiểu Java và hồ nước tái hiện hoàng cung cổ xưa.",
-          "Vườn Gia Vị trên đồi: nơi lưu giữ quế, hồi, nhục đậu khấu từ vườn thực vật đầu tiên năm 1822."
+          "Vườn Sang Nila Utama & Vườn Gia Vị: cổng đá kiểu Java, hồ nước và vườn gia vị từ năm 1822."
         ],
-        transit: "Từ cổng Tanglin đi bộ 4 phút ra trạm → xe buýt 123 đi thẳng dọc đường Orchard tới Fort Canning (~26 phút).",
+        transit: "Từ Tanglin Gate đi bộ 4 phút ra trạm Napier Stn Exit 1 (Mã trạm 13019) → bắt chuyến xe 2 tầng (xem ký hiệu 'DD') tuyến 7, 106, 174 hoặc 123 → xuống ga Dhoby Ghaut (~22 phút), đi hầm bộ sang thẳng Tree Tunnel.",
         note: "Lưu ý giờ giấc: trưa Chủ nhật Tree Tunnel hay xếp hàng 20–40 phút. Nếu quá đông nên chụp nhanh từ trên để kịp giờ xe đẩy dim sum Red Star.",
         warn: true,
         rain: "Đi bộ 3 phút vào Bảo tàng Quốc gia Singapore (National Museum) có mái vòm rất đẹp và điều hòa mát."
@@ -402,14 +402,14 @@ window.SG_STOPS = [
       id: {
         short: "Fort Canning",
         name: "Fort Canning Hill & Tree Tunnel",
-        subtitle: "Bukit kerajaan abad ke-14 dengan kanopi tangga spiral paling ikonik",
-        why: "Jauh sebelum gedung pencakar langit berdiri, Fort Canning adalah Bukit Larangan—pusat kerajaan Melayu abad ke-14 sekaligus markas komando Perang Dunia II. Bus 123 menyusuri Orchard Road langsung menuju bukit hijau bersejarah ini.",
+        subtitle: "Bukit kerajaan abad ke-14 dengan perjalanan bus tingkat menyusuri Orchard Road",
+        why: "Jauh sebelum gedung pencakar langit berdiri, Fort Canning adalah Bukit Larangan—pusat kerajaan Melayu abad ke-14 sekaligus markas Perang Dunia II. Naik bus tingkat (7, 106, atau 174) dari Tanglin menyusuri Orchard Road menjadikan perjalanan ini tur kota mini dari dek atas.",
         highlights: [
+          "Tur Kota dari Dek Atas: pilih kursi baris depan lantai 2 pada Bus 7 / 106 / 174 untuk menikmati rindangnya Tanglin dan suasana meriah Orchard Road bulan Desember.",
           "Tree Tunnel: tangga spiral bawah tanah yang membingkai kanopi pohon raksasa menghadap langit.",
-          "Sang Nila Utama Garden: gerbang candi bergaya Jawa dan kolam refleksi bernuansa kerajaan kuno.",
-          "Spice Garden: kebun pala dan cengkeh di lokasi kebun botani pertama Raffles tahun 1822."
+          "Sang Nila Utama & Spice Garden: gerbang candi bergaya Jawa, kolam refleksi, dan kebun rempah 1822."
         ],
-        transit: "Jalan 4 mnt dari Tanglin Gate ke halte → naik Bus 123 langsung menyusuri Orchard Rd ke Fort Canning (~26 mnt).",
+        transit: "Jalan 4 mnt dari Tanglin Gate ke halte Napier Stn Exit 1 (Kode 13019) → naik bus tingkat berikutnya (cek label 'DD') nomor 7, 106, 174, atau 123 → turun di Dhoby Ghaut Stn (~22 mnt), lalu lewat terowongan langsung ke Tree Tunnel.",
         note: "Perhatian waktu: antrean Tree Tunnel Minggu siang bisa 20–40 menit. Jika terlalu panjang, ambil foto dari atas agar tidak terlambat makan siang di Red Star.",
         warn: true,
         rain: "Berjalan 3 menit ke dalam National Museum of Singapore atau Funan Mall yang ber-AC."
@@ -417,14 +417,14 @@ window.SG_STOPS = [
       zh: {
         short: "福康宁树洞",
         name: "福康宁山与网红树洞",
-        subtitle: "14 世纪古马来王宫遗址，城市中心最经典的立体绿意地标",
-        why: "在滨海湾高楼出现之前，福康宁山曾是 14 世纪新加坡古王室的「禁山」，也是二战远东司令部所在。从植物园南门搭 123 路巴士穿过乌节路直达山脚，既顺路又能一次感受历史建筑与热带光影。",
+        subtitle: "14 世纪古马来王宫遗址，顺路坐双层巴士二层纵览乌节路",
+        why: "在滨海湾高楼出现之前，福康宁山曾是 14 世纪新加坡古王室的「禁山」，也是二战远东司令部所在。从植物园南门搭 7 / 106 / 174 路双层巴士沿乌节路一路开往多美歌，相当于免费体验一段视野绝佳的城市观光巴士。",
         highlights: [
+          "双层巴士二层前排观光：7 / 106 / 174 路双层率极高，穿过 Tanglin 绿荫区与 12 月节日氛围拉满的乌节路，出片又舒服。",
           "网红树洞旋转楼梯：向下步入圆形天井，仰拍极具张力的热带巨树穹顶。",
-          "桑尼拉乌他玛花园：爪哇式石雕善恶门与静水倒影，还原殖民前的古宫气象。",
-          "山顶香料园：在莱佛士 1822 年首座植物园原址上，近距离闻肉豆蔻、丁香与胡椒藤。"
+          "桑尼拉乌他玛花园与山顶香料园：爪哇式石雕善恶门、静水倒影与 1822 年莱佛士香料园原址。"
         ],
-        transit: "植物园南门步行 4 分钟至车站 → 乘 123 路巴士沿乌节路直达福康宁附近（车程 21 分钟 + 候车 5 分钟）。",
+        transit: "植物园南门步行 4 分钟至 Napier Stn Exit 1 车站（站号 13019）→ 挑下一班标「DD」的双层 7 / 106 / 174 / 123 路 → 坐至 Dhoby Ghaut Stn（多美歌站，约 22 分钟），过马路走地下通道直通树洞。",
         note: "时间提醒：周日中午树洞排队常达 20–40 分钟，若队伍过长建议外围速拍，确保 14:00 前赶上红星酒家手推车点心。",
         warn: true,
         rain: "步行 3 分钟即可转入「新加坡国家博物馆」看建筑穹顶与展馆，或进 Funan 商场。"
