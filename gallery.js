@@ -2,7 +2,7 @@
 (function () {
   // Replaced automatically by sg-day-trip-worker/deploy.sh upon Cloudflare deployment.
   // Supports ?api=http://127.0.0.1:8787 override for local development & E2E verification.
-  const DEFAULT_API = "__SG_GALLERY_API_URL__";
+  const DEFAULT_API = "https://sg-day-trip-gallery.nickzzy1.workers.dev";
   const urlParams = new URLSearchParams(window.location.search);
   const overrideApi = urlParams.get("api");
   const API_BASE = (overrideApi && /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(overrideApi))
