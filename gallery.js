@@ -193,15 +193,17 @@
   }
 
   function updateGateCopy() {
+    // Keep the entry password gate strictly in English for international guests
+    const en = I18N.en;
     const tr = t();
     const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-    set("authGateBadge", tr.gateBadge);
-    set("authGateTitle", tr.gateTitle);
-    set("authGateSub", tr.gateSub);
-    set("authSubmitBtn", tr.gateBtn);
+    set("authGateBadge", en.gateBadge);
+    set("authGateTitle", en.gateTitle);
+    set("authGateSub", en.gateSub);
+    set("authSubmitBtn", en.gateBtn);
     set("signOutBtnText", tr.signOut);
     const inp = document.getElementById("authPasswordInput");
-    if (inp) inp.placeholder = tr.gatePlaceholder;
+    if (inp) inp.placeholder = en.gatePlaceholder;
   }
 
   async function apiFetch(path, opts = {}) {
@@ -453,13 +455,13 @@
     if (form) {
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const tr = t();
+        const en = I18N.en;
         const input = document.getElementById("authPasswordInput");
         const btn = document.getElementById("authSubmitBtn");
         const pwd = (input.value || "").trim();
         if (!pwd) return;
         btn.disabled = true;
-        btn.textContent = tr.gateUnlocking;
+        btn.textContent = en.gateUnlocking;
         showGate(true, "");
         try {
           const res = await fetch(`${API_BASE}/api/auth/login`, {
@@ -468,10 +470,10 @@
             body: JSON.stringify({ password: pwd })
           });
           if (res.status === 401) {
-            showGate(true, tr.gateWrong);
+            showGate(true, en.gateWrong);
             input.select();
           } else if (!res.ok) {
-            showGate(true, tr.gateNetErr);
+            showGate(true, en.gateNetErr);
           } else {
             const data = await res.json();
             state.token = data.token;
@@ -481,10 +483,10 @@
             await refreshPhotos();
           }
         } catch (_) {
-          showGate(true, tr.gateNetErr);
+          showGate(true, en.gateNetErr);
         } finally {
           btn.disabled = false;
-          btn.textContent = t().gateBtn;
+          btn.textContent = en.gateBtn;
         }
       });
     }

@@ -1165,7 +1165,7 @@
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="./data.js?v=16"></script>
   <script src="./rain-data.js?v=2"></script>
-  <script src="./gallery.js?v=1"></script>
+  <script src="./gallery.js?v=2"></script>
   <script>
     // Uniform monochrome inline SVG icon system (zero emoji icon soup)
     const ICONS = {
@@ -1186,7 +1186,7 @@
     const modeIcon = (s) => s.transitType === "walk" ? ICONS.walk : ICONS.transit;
 
     // Default language = English ("en")
-    let lang = SG_STORAGE.get("sg_lang_v4", "en");
+    let lang = SG_STORAGE.get("sg_lang_v5", "en");
     if (!SG_UI[lang]) lang = "en";
     window.__SG_LANG = lang;
     let rainMode = SG_STORAGE.get("sg_rain_v4", "0") === "1";
@@ -1886,7 +1886,7 @@
     document.querySelectorAll("[data-lang]").forEach(btn => {
       btn.addEventListener("click", () => {
         lang = btn.dataset.lang;
-        SG_STORAGE.set("sg_lang_v4", lang);
+        SG_STORAGE.set("sg_lang_v5", lang);
         closePopovers();
         renderAll();
       });
