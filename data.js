@@ -155,9 +155,9 @@ window.SG_ANCHORS = [
 window.SG_STOPS = [
   {
     num: 1,
-    time: "09:30 – 10:25",
-    startMin: 570,
-    endMin: 625,
+    time: "10:15 – 11:00",
+    startMin: 615,
+    endMin: 660,
     postal: "141038",
     originPostal: "140161",
     destQuery: "Ya Kun Kaya Toast Margaret Market 38 Margaret Drive Singapore 141038",
@@ -175,10 +175,10 @@ window.SG_STOPS = [
     photo: "./images/stop-1.jpg",
     photoFallback: "linear-gradient(135deg,#24342e,#14181f)",
     timing: {
-      en: { commute: "12 min walk", stay: "43 min stay", leg: "Walk from 140161 via Queenstown · 12 min" },
-      vi: { commute: "12p đi bộ", stay: "43p ăn sáng", leg: "Đi bộ từ 140161 qua Queenstown · 12 phút" },
-      id: { commute: "12 mnt jalan", stay: "43 mnt sarapan", leg: "Jalan dari 140161 via Queenstown · 12 mnt" },
-      zh: { commute: "步行 12 分钟", stay: "停留 43 分钟", leg: "从 140161 步行至 Margaret Market · 12 分钟" }
+      en: { commute: "12 min walk", stay: "35 min stay", leg: "Walk from 140161 via Queenstown · 12 min" },
+      vi: { commute: "12p đi bộ", stay: "35p ăn sáng", leg: "Đi bộ từ 140161 qua Queenstown · 12 phút" },
+      id: { commute: "12 mnt jalan", stay: "35 mnt sarapan", leg: "Jalan dari 140161 via Queenstown · 12 mnt" },
+      zh: { commute: "步行 12 分钟", stay: "停留 35 分钟", leg: "从 140161 步行至 Margaret Market · 12 分钟" }
     },
     i18n: {
       en: {
@@ -192,7 +192,7 @@ window.SG_STOPS = [
           "Enjoy the 1956 heritage market setting—customise your coffee with Kopi Siu Dai (less sweet) or Kopi C Kosong (evaporated milk, no sugar)."
         ],
         transit: "12 min relaxed walk north from 140161 along Commonwealth Ave & Margaret Dr to 38 Margaret Drive (141038), or a 4-minute ride.",
-        note: "Open 07:30 – 19:00 on Sundays (#02-05). Starting right in the neighbourhood leaves a generous 43 minutes for breakfast before heading to the gardens.",
+        note: "Open 07:30 – 19:00 on Sundays (#02-05). Wrap up breakfast around 11:00 to keep our midday Botanic Gardens & Red Star timing effortless.",
         warn: false,
         rain: "Margaret Market is fully enclosed and air-conditioned—stay dry over a second kopi if a morning shower passes."
       },
@@ -207,7 +207,7 @@ window.SG_STOPS = [
           "Trải nghiệm không gian chợ di sản 1956—gọi Kopi Siu Dai (ít đường) hoặc Kopi C Kosong (sữa tươi không đường)."
         ],
         transit: "Đi bộ thong thả 12 phút từ 140161 qua Commonwealth Ave & Margaret Dr tới 38 Margaret Drive (141038), hoặc đi xe 4 phút.",
-        note: "Mở cửa Chủ nhật 07:30 – 19:00 (#02-05). Ở ngay gần chỗ nghỉ nên cả đoàn có trọn 43 phút ăn sáng thư thả.",
+        note: "Mở cửa Chủ nhật 07:30 – 19:00 (#02-05). Ăn sáng gọn gàng và rời đi khoảng 11:00 để kịp trọn lịch trình trưa.",
         warn: false,
         rain: "Margaret Market hoàn toàn trong nhà có điều hòa—nếu trời mưa có thể ngồi thưởng thức thêm ly kopi thật thoải mái."
       },
@@ -222,7 +222,7 @@ window.SG_STOPS = [
           "Nikmati nuansa bangunan warisan 1956—pesan Kopi Siu Dai (kurang manis) atau Kopi C Kosong (susu evaporasi tanpa gula)."
         ],
         transit: "Jalan santai 12 mnt ke utara dari 140161 lewat Commonwealth Ave & Margaret Dr ke 38 Margaret Drive (141038), atau naik mobil 4 mnt.",
-        note: "Buka Minggu 07:30 – 19:00 (#02-05). Dekat dari titik berangkat sehingga ada 43 menit santai untuk sarapan.",
+        note: "Buka Minggu 07:30 – 19:00 (#02-05). Berangkat sekitar 11:00 agar jadwal Botanic Gardens & Red Star tetap pas.",
         warn: false,
         rain: "Margaret Market sepenuhnya indoor dan ber-AC—nyaman menunggu bila hujan pagi turun."
       },
@@ -237,7 +237,7 @@ window.SG_STOPS = [
           "顺便感受 1956 年保育建筑氛围；咖啡口令：少糖点 Kopi Siu Dai，无糖加淡奶点 Kopi C Kosong。"
         ],
         transit: "从 140161 向北轻松步行 12 分钟（经 Commonwealth Ave 与 Margaret Dr）即达 38 Margaret Drive（141038），打车仅 4 分钟。",
-        note: "周日营业 07:30 – 19:00（#02-05）。就近开局，足足留出 43 分钟悠闲吃早饭。",
+        note: "周日营业 07:30 – 19:00（#02-05）。约 11:00 用完早餐出发，中午及下午行程完全衔接顺畅。",
         warn: false,
         rain: "Margaret Market 为全室内冷气空间，遇晨间阵雨可安心坐着多喝一杯 Kopi。"
       }
@@ -245,9 +245,9 @@ window.SG_STOPS = [
   },
   {
     num: 2,
-    time: "10:25 – 12:15",
-    startMin: 625,
-    endMin: 735,
+    time: "11:00 – 12:25",
+    startMin: 660,
+    endMin: 745,
     postal: "257499 → 259569",
     originPostal: "141038",
     destQuery: "Bukit Timah Gate Singapore Botanic Gardens 257499",
@@ -272,10 +272,10 @@ window.SG_STOPS = [
     photo: "./images/stop-2.jpg",
     photoFallback: "linear-gradient(135deg,#1b4d3e,#0f2920)",
     timing: {
-      en: { commute: "22 min transit", stay: "88 min walk", leg: "Walk 6m · EW Green → CC Yellow · 22 min" },
-      vi: { commute: "22p tàu MRT", stay: "88p tản bộ", leg: "Đi bộ 6p · MRT EW → CC · 22 phút" },
-      id: { commute: "22 mnt MRT", stay: "88 mnt jalan", leg: "Jalan 6m · MRT EW → CC · 22 mnt" },
-      zh: { commute: "通勤 22 分钟", stay: "穿园 88 分钟", leg: "步行 6 分 · 绿线 EW 换黄线 CC · 22 分钟" }
+      en: { commute: "10m Grab / 22m MRT", stay: "65 min walk", leg: "Grab 10m or EW → CC MRT · 22 min" },
+      vi: { commute: "10p Grab / 22p MRT", stay: "65p tản bộ", leg: "Grab 10p hoặc MRT EW → CC · 22 phút" },
+      id: { commute: "10m Grab / 22m MRT", stay: "65 mnt jalan", leg: "Grab 10m atau MRT EW → CC · 22 mnt" },
+      zh: { commute: "打车 10 分 / 地铁 22 分", stay: "穿园 65 分钟", leg: "打车 10 分直达，或绿线换黄线 · 22 分钟" }
     },
     i18n: {
       en: {
@@ -288,8 +288,8 @@ window.SG_STOPS = [
           "Primary Rainforest Boardwalk: a rare 6-hectare patch of original equatorial forest preserved right inside the city.",
           "Symphony Lake & Swan Lake: tranquil water views and colonial bandstands leading directly to the Tanglin exit."
         ],
-        transit: "Walk 6 min from Margaret Market to Queenstown MRT → EW Green Line (2 stops) to Buona Vista → CC Yellow Line (3 stops) to Botanic Gardens MRT, exiting straight into Bukit Timah Gate (257499). Exit at Tanglin Gate (259569) by 12:15.",
-        note: "Admission is free (National Orchid Garden inside is optional). Morning light before noon keeps the walk cool and comfortable.",
+        transit: "10 min Grab directly from Margaret Market to Bukit Timah Gate (saves 12 min), or walk 6 min to Queenstown MRT → EW (2 stops) → CC (3 stops) to Botanic Gardens MRT (257499). Exit Tanglin Gate (259569) by 12:25.",
+        note: "Admission is free—skip the paid Orchid Garden today to keep a breezy 65-minute central traverse and exit Tanglin Gate right at 12:25.",
         warn: false,
         rain: "If a heavy downpour starts, step into the air-conditioned Cool House / Orchid Gallery or take a 10-minute ride straight to the National Museum."
       },
@@ -303,8 +303,8 @@ window.SG_STOPS = [
           "Đường gỗ Rừng Mưa Nguyên Sinh: mảnh rừng xích đạo nguyên bản hiếm hoi ngay giữa lòng thành phố.",
           "Hồ Symphony & Hồ Thiên Nga: mặt nước phẳng lặng và kiến trúc cổ dẫn thẳng ra cổng Tanglin."
         ],
-        transit: "Đi bộ 6 phút từ Margaret Market ra ga Queenstown → tuyến Xanh EW (2 trạm) tới Buona Vista → đổi tuyến Vàng CC (3 trạm) tới Botanic Gardens, ra thẳng cổng Bắc (257499). Tản bộ xuống cổng Nam Tanglin (259569) lúc 12:15.",
-        note: "Vào cửa miễn phí (Vườn Lan Quốc gia tùy chọn). Đi buổi sáng trước trưa trời mát và ánh sáng rất đẹp.",
+        transit: "Đi Grab 10 phút thẳng từ Margaret Market tới cổng Bắc (tiết kiệm 12 phút), hoặc đi bộ 6 phút ra ga Queenstown → MRT EW (2 trạm) → CC (3 trạm) tới Botanic Gardens (257499). Ra cổng Nam Tanglin (259569) đúng 12:25.",
+        note: "Vào cửa miễn phí—bỏ qua Vườn Lan thu phí để tản bộ gọn gàng 65 phút theo trục chính và ra cổng đúng 12:25.",
         warn: false,
         rain: "Nếu mưa lớn, trú tại nhà kính Cool House hoặc gọi xe thẳng sang Bảo tàng Quốc gia Singapore."
       },
@@ -318,8 +318,8 @@ window.SG_STOPS = [
           "Primary Rainforest Boardwalk: potongan hutan hujan asli seluas 6 hektar yang terjaga di tengah kota.",
           "Symphony Lake & Swan Lake: danau tenang dan paviliun kolonial yang mengarah langsung ke pintu keluar Tanglin."
         ],
-        transit: "Jalan 6 mnt dari Margaret Market ke MRT Queenstown → Jalur Hijau EW (2 stop) ke Buona Vista → Jalur Kuning CC (3 stop) ke Botanic Gardens, keluar langsung di Bukit Timah Gate (257499). Keluar Tanglin Gate (259569) jam 12:15.",
-        note: "Gratis masuk (National Orchid Garden opsional). Berjalan sebelum tengah hari jauh lebih sejuk.",
+        transit: "Naik Grab 10 mnt dari Margaret Market ke Bukit Timah Gate (hemat 12 mnt), atau jalan 6 mnt ke MRT Queenstown → EW (2 stop) → CC (3 stop) ke Botanic Gardens (257499). Keluar Tanglin Gate (259569) tepat jam 12:25.",
+        note: "Gratis masuk—lewati Orchid Garden berbayar agar rute 65 menit tetap santai dan keluar Tanglin Gate pukul 12:25.",
         warn: false,
         rain: "Bila hujan lebat, berteduh di galeri/kafe taman atau langsung naik mobil ke National Museum."
       },
@@ -327,14 +327,14 @@ window.SG_STOPS = [
         short: "新加坡植物园",
         name: "新加坡植物园（北进南出）",
         subtitle: "始建于 1859 年的 UNESCO 世界遗产，一路向南穿园不回头",
-        why: "新加坡唯一的世界文化遗产，历史比新加坡建国还早一个世纪，更是当年东南亚橡胶产业的发源地。采用「北门进、南门出」的单向动线，趁上午最凉爽的光线把核心热带景观一次看完，完全不走回头路。",
+        why: "新加坡唯一的世界文化遗产，历史比新加坡建国还早一个世纪，更是当年东南亚橡胶产业的发源地。采用「北门进、南门出」的单向动线，走核心主轴把热带景观一次看完，完全不走回头路。",
         highlights: [
           "生态湖与棕榈谷：百年雨树遮荫的开阔草坪，感受「花园城市」的真正底色。",
           "原始热带雨林步道：藏在市中心的 6 公顷赤道原生雨林，高耸古树与木栈道层次极佳。",
           "交响乐湖与天鹅湖：静谧湖景配殖民时期音乐亭，顺路直接走出最南端 Tanglin Gate。"
         ],
-        transit: "从 Margaret Market 步行 6 分钟至 Queenstown 站 → 绿线 EW（2 站）至 Buona Vista → 换黄线 CC（3 站）至 Botanic Gardens 站，出站即北门（257499）。穿园约 88 分钟，12:15 从南门 Tanglin Gate（259569）出园。",
-        note: "园区免费开放（国家胡姬花园按兴趣自选），记得带饮用水与轻便晴雨伞。",
+        transit: "从 Margaret Market 直接打车 10 分钟到北门（立省 12 分钟），或步行 6 分钟至 Queenstown 站乘绿线 EW（2 站）换黄线 CC（3 站）至北门（257499）。12:25 准时从南门 Tanglin Gate（259569）出园。",
+        note: "园区免费开放，今天不进收费胡姬花园，65 分钟走完精华中轴线，卡点 12:25 出南门。",
         warn: false,
         rain: "遇大雨可进园内室内兰花展馆/咖啡厅躲雨，或直接打车 10 分钟去国家博物馆。"
       }
@@ -342,9 +342,9 @@ window.SG_STOPS = [
   },
   {
     num: 3,
-    time: "12:15 – 13:30",
-    startMin: 735,
-    endMin: 810,
+    time: "12:25 – 13:20",
+    startMin: 745,
+    endMin: 800,
     postal: "179037",
     originPostal: "259569",
     destQuery: "Fort Canning Tree Tunnel Singapore 179037",
@@ -363,10 +363,10 @@ window.SG_STOPS = [
     photo: "./images/stop-3.jpg",
     photoFallback: "linear-gradient(135deg,#1d4037,#14181f)",
     timing: {
-      en: { commute: "22 min DD bus", stay: "48 min visit", leg: "Stop 13019 · Double-Decker 7 / 106 / 174 · 22 min" },
-      vi: { commute: "22p xe 2 tầng", stay: "48p tham quan", leg: "Trạm 13019 · Xe 2 tầng 7 / 106 / 174 · 22 phút" },
-      id: { commute: "22 mnt bus DD", stay: "48 mnt kunjungan", leg: "Halte 13019 · Bus Tingkat 7 / 106 / 174 · 22 mnt" },
-      zh: { commute: "双层巴士 22 分钟", stay: "游玩 48 分钟", leg: "13019 站 · 双层 7 / 106 / 174 路 · 22 分钟" }
+      en: { commute: "22 min DD bus", stay: "30 min visit", leg: "Stop 13019 · Double-Decker 7 / 106 / 174 · 22 min" },
+      vi: { commute: "22p xe 2 tầng", stay: "30p tham quan", leg: "Trạm 13019 · Xe 2 tầng 7 / 106 / 174 · 22 phút" },
+      id: { commute: "22 mnt bus DD", stay: "30 mnt kunjungan", leg: "Halte 13019 · Bus Tingkat 7 / 106 / 174 · 22 mnt" },
+      zh: { commute: "双层巴士 22 分钟", stay: "快游 30 分钟", leg: "13019 站 · 双层 7 / 106 / 174 路 · 22 分钟" }
     },
     i18n: {
       en: {
@@ -380,7 +380,8 @@ window.SG_STOPS = [
           "Sang Nila Utama Garden & Spice Garden: Javanese split gates, reflection pools, and nutmeg/clove vines on Raffles' 1822 site."
         ],
         transit: "Walk 4 min from Tanglin Gate to Napier Stn Exit 1 (Bus Stop 13019) → board the next Double-Decker (check 'DD' in Singabus/MyTransport) on Bus 7, 106, 174, or 123 → alight at Dhoby Ghaut Stn (~22 min) and take the underpass straight to the Tree Tunnel.",
-        note: "Timing watch: Sunday midday Tree Tunnel queues often run 20–40 min. If long, capture a clean frame from the upper rim so we stay on time for Red Star dim sum.",
+        note: "Hard cutoff 13:20: if the Tree Tunnel queue exceeds 15 min, shoot from the upper rim and stroll the gardens instead. Relaxed option: skip Fort Canning and stay on Double-Decker 174 past Dhoby Ghaut via Hill St & Clarke Quay straight to Chinatown for Red Star.",
+        warnTag: "Leave by 13:20",
         warn: true,
         rain: "Walk 3 minutes indoors to the National Museum of Singapore (architectural rotunda & cool galleries) or Funan Mall."
       },
@@ -395,7 +396,8 @@ window.SG_STOPS = [
           "Vườn Sang Nila Utama & Vườn Gia Vị: cổng đá kiểu Java, hồ nước và vườn gia vị từ năm 1822."
         ],
         transit: "Từ Tanglin Gate đi bộ 4 phút ra trạm Napier Stn Exit 1 (Mã trạm 13019) → bắt chuyến xe 2 tầng (xem ký hiệu 'DD') tuyến 7, 106, 174 hoặc 123 → xuống ga Dhoby Ghaut (~22 phút), đi hầm bộ sang thẳng Tree Tunnel.",
-        note: "Lưu ý giờ giấc: trưa Chủ nhật Tree Tunnel hay xếp hàng 20–40 phút. Nếu quá đông nên chụp nhanh từ trên để kịp giờ xe đẩy dim sum Red Star.",
+        note: "Mốc rời đi 13:20: nếu Tree Tunnel xếp hàng quá 15 phút thì chụp từ trên và dạo vườn. Hoặc bỏ qua Fort Canning, ngồi tiếp xe 2 tầng 174 qua Hill St & Clarke Quay thẳng tới Chinatown ăn Red Star.",
+        warnTag: "Rời lúc 13:20",
         warn: true,
         rain: "Đi bộ 3 phút vào Bảo tàng Quốc gia Singapore (National Museum) có mái vòm rất đẹp và điều hòa mát."
       },
@@ -410,7 +412,8 @@ window.SG_STOPS = [
           "Sang Nila Utama & Spice Garden: gerbang candi bergaya Jawa, kolam refleksi, dan kebun rempah 1822."
         ],
         transit: "Jalan 4 mnt dari Tanglin Gate ke halte Napier Stn Exit 1 (Kode 13019) → naik bus tingkat berikutnya (cek label 'DD') nomor 7, 106, 174, atau 123 → turun di Dhoby Ghaut Stn (~22 mnt), lalu lewat terowongan langsung ke Tree Tunnel.",
-        note: "Perhatian waktu: antrean Tree Tunnel Minggu siang bisa 20–40 menit. Jika terlalu panjang, ambil foto dari atas agar tidak terlambat makan siang di Red Star.",
+        note: "Batas berangkat 13:20: jika antrean Tree Tunnel >15 menit, foto dari atas saja. Opsi lebih santai: lewati Fort Canning dan terus naik Bus Tingkat 174 lewat Hill St & Clarke Quay langsung ke Chinatown.",
+        warnTag: "Pergi 13:20",
         warn: true,
         rain: "Berjalan 3 menit ke dalam National Museum of Singapore atau Funan Mall yang ber-AC."
       },
@@ -425,7 +428,8 @@ window.SG_STOPS = [
           "桑尼拉乌他玛花园与山顶香料园：爪哇式石雕善恶门、静水倒影与 1822 年莱佛士香料园原址。"
         ],
         transit: "植物园南门步行 4 分钟至 Napier Stn Exit 1 车站（站号 13019）→ 挑下一班标「DD」的双层 7 / 106 / 174 / 123 路 → 坐至 Dhoby Ghaut Stn（多美歌站，约 22 分钟），过马路走地下通道直通树洞。",
-        note: "时间提醒：周日中午树洞排队常达 20–40 分钟，若队伍过长建议外围速拍，确保 14:00 前赶上红星酒家手推车点心。",
+        note: "硬卡点 13:20 离开：树洞排队超 15 分钟直接外围仰拍不死等。更松弛备选：跳过福康宁，直接坐 174 路双层不下车，经禧街彩色旧警察局与克拉码头直达牛车水吃红星。",
+        warnTag: "13:20 必走",
         warn: true,
         rain: "步行 3 分钟即可转入「新加坡国家博物馆」看建筑穹顶与展馆，或进 Funan 商场。"
       }
@@ -433,8 +437,8 @@ window.SG_STOPS = [
   },
   {
     num: 4,
-    time: "13:30 – 15:00",
-    startMin: 810,
+    time: "13:20 – 15:00",
+    startMin: 800,
     endMin: 900,
     postal: "160054",
     originPostal: "179037",
@@ -454,10 +458,10 @@ window.SG_STOPS = [
     photo: "./images/stop-4.jpg",
     photoFallback: "linear-gradient(135deg,#4a1d1d,#14181f)",
     timing: {
-      en: { commute: "18 min transit", stay: "70 min lunch", leg: "Walk 7m · DT Blue 1 stop · 18 min" },
-      vi: { commute: "18p tàu MRT", stay: "70p ăn trưa", leg: "Đi bộ 7p · Tuyến Xanh DT 1 trạm · 18 phút" },
-      id: { commute: "18 mnt MRT", stay: "70 mnt makan", leg: "Jalan 7m · Biru DT 1 stop · 18 mnt" },
-      zh: { commute: "通勤 18 分钟", stay: "用餐 70 分钟", leg: "步行 7 分 · 蓝线 DT 1 站 · 18 分钟" }
+      en: { commute: "5m Grab / 18m MRT", stay: "80 min lunch", leg: "Grab 5m direct (or DT Blue 1 stop · 18m)" },
+      vi: { commute: "5p Grab / 18p MRT", stay: "80p ăn trưa", leg: "Grab 5p thẳng tới sảnh (hoặc MRT DT 1 trạm)" },
+      id: { commute: "5m Grab / 18m MRT", stay: "80 mnt makan", leg: "Grab 5m langsung (atau MRT DT 1 stop · 18m)" },
+      zh: { commute: "打车 5 分 / 地铁 18 分", stay: "用餐 80 分钟", leg: "推荐 Grab 5 分钟直达（或蓝线 DT 1 站）" }
     },
     i18n: {
       en: {
@@ -470,8 +474,8 @@ window.SG_STOPS = [
           "Old-school favourites: order crispy yam puffs (wu gok), freshly baked egg tarts, and steamed cheong fun.",
           "Atmospheric rest: a lively, authentic Chinatown lunch where everyone can recharge in cool air-conditioning."
         ],
-        transit: "Walk 7 min to Fort Canning MRT → DT Blue Line (1 stop) to Chinatown MRT → 7 min walk to Blk 54 Chin Swee Rd, Level 7.",
-        note: "Pushcart cutoff is ~14:00 (lunch closes 15:00). Leave Fort Canning by 13:20 so we are seated by 13:40—book a Sunday table in advance.",
+        transit: "Recommended: 5-min Grab directly from Fort Canning to Blk 54 Chin Swee Rd (seated by 13:30!). Or walk 7 min to Fort Canning MRT → DT Blue (1 stop) to Chinatown → 7 min walk.",
+        note: "Pushcart cutoff is ~14:00 (lunch closes 15:00). Being seated by 13:30 gets us the full pushcart wave—and from 15:00 onward, the entire afternoon & sunset schedule stays 100% on track.",
         warnTag: "14:00 cart cutoff",
         warn: true,
         rain: "Completely indoor heritage banquet hall—an ideal midday rain shelter. Take a 5-minute ride from Fort Canning if pouring."
@@ -486,8 +490,9 @@ window.SG_STOPS = [
           "Món nên thử: bánh khoai môn chiên giòn (wu gok), bánh trứng nướng và bánh cuốn tôm hấp.",
           "Không khí giao lưu: đại sảnh đỏ vàng cổ điển rất hợp ngồi ăn trưa, trò chuyện và nghỉ mát giữa ngày."
         ],
-        transit: "Đi bộ 7 phút tới ga Fort Canning → tuyến Xanh dương DT (1 trạm) tới Chinatown → đi bộ 7 phút tới Blk 54 Chin Swee Rd tầng 7.",
-        note: "Lưu ý quan trọng: xe đẩy nghỉ khoảng 14:00 (đóng cửa 15:00). Nên ngồi bàn trước 13:40 và đặt chỗ trước cho Chủ nhật.",
+        transit: "Khuyên dùng: đi Grab 5 phút thẳng từ Fort Canning tới Blk 54 Chin Swee Rd (ngồi bàn trước 13:30). Hoặc MRT xanh dương DT (1 trạm) tới Chinatown rồi đi bộ 7 phút.",
+        note: "Xe đẩy nghỉ khoảng 14:00 (đóng cửa 15:00). Ngồi bàn trước 13:30 ăn thoải mái tới 15:00—từ 15:00 trở đi toàn bộ lịch trình chiều & hoàng hôn giữ nguyên 100%.",
+        warnTag: "Xe đẩy nghỉ 14:00",
         warn: true,
         rain: "Hoàn toàn trong nhà—điểm trú mưa lý tưởng! Trời mưa có thể bắt xe 5 phút từ Fort Canning qua."
       },
@@ -501,8 +506,9 @@ window.SG_STOPS = [
           "Menu andalan: talas goreng renyah (wu gok), egg tart panggang, dan cheong fun kukus.",
           "Istirahat siang nyaman: makan bersama yang hangat dan autentik sambil mendinginkan diri di dalam ruangan."
         ],
-        transit: "Jalan 7 mnt ke MRT Fort Canning → Jalur Biru DT (1 stop) ke Chinatown → jalan 7 mnt ke Blk 54 Chin Swee Rd Lt. 7.",
-        note: "Batas waktu penting: kereta dim sum berhenti sekitar 14:00 (tutup 15:00). Usahakan tiba sebelum 13:40 dan reservasi lebih dulu.",
+        transit: "Disarankan: Grab 5 menit langsung dari Fort Canning ke Blk 54 Chin Swee Rd (duduk jam 13:30). Atau MRT Biru DT (1 stop) ke Chinatown lalu jalan 7 menit.",
+        note: "Kereta dim sum berhenti ~14:00 (tutup 15:00). Duduk sebelum 13:30 memberi waktu santai hingga 15:00—setelah itu seluruh jadwal sore & sunset tetap 100% sesuai rencana.",
+        warnTag: "Batas kereta 14:00",
         warn: true,
         rain: "100% indoor—tempat berteduh paling nyaman. Jika hujan deras, naik mobil 5 menit dari Fort Canning."
       },
@@ -516,8 +522,9 @@ window.SG_STOPS = [
           "必点招牌：蜂巢芋角、酥皮蛋挞与现拉鲜虾肠粉，老广手艺扎实。",
           "午间舒适歇脚：全室内冷气大酒楼，热闹敞亮，适合大家边喝茶聊天边恢复体力。"
         ],
-        transit: "步行 7 分钟至 Fort Canning 站 → 蓝线 DT（1 站）至 Chinatown 站 → 步行 7 分钟到 54 Chin Swee Rd 7 楼。",
-        note: "关键节点：手推车约 14:00 收车（午市 15:00 结束），建议提前订位并争取 13:40 前落座。",
+        transit: "强烈建议从福康宁直接打 Grab 5 分钟直达 54 Chin Swee Rd 楼下（13:30 前稳稳落座）；或乘蓝线 DT（1 站）至 Chinatown 步行 7 分钟。",
+        note: "关键节点：手推车约 14:00 收车（午市 15:00 结束）。13:30 前落座即可完整体验推车，15:00 吃完后整个下午与圣淘沙日落 100% 恢复原计划。",
+        warnTag: "14:00 收推车",
         warn: true,
         rain: "全室内老字号大酒楼，完全不受雨天影响；大雨可直接从福康宁打车 5 分钟直达楼下。"
       }
