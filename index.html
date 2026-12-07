@@ -855,6 +855,59 @@
       font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
     }
     .lb-btn.danger { border-color: rgba(248, 113, 113, 0.4); color: #fecaca; }
+
+    /* Unified "All Shared Photos" Album View */
+    .album-wrap { display: flex; flex-direction: column; gap: 14px; }
+    .album-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .album-summary { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+    .album-filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .album-filters::-webkit-scrollbar { display: none; }
+    .album-chip {
+      flex-shrink: 0; height: 28px; padding: 0 10px; border-radius: 99px;
+      border: 1px solid var(--line-strong); background: var(--paper); color: var(--muted);
+      font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .album-chip:hover { background: var(--stone); color: var(--ink); }
+    .album-chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .album-group {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 13px;
+      padding: 12px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .album-group-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .album-group-title { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .album-num {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .album-stop-name { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+    .album-stop-meta { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+    .album-rain-tag {
+      display: inline-block; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 99px;
+      background: var(--rain-bg); color: var(--rain-ink); margin-left: 4px; vertical-align: middle;
+    }
+    .album-mini-add {
+      width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+      border: 1px solid var(--line-strong); background: var(--stone); color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .album-mini-add:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .album-empty {
+      text-align: center; padding: 32px 18px; border-radius: 14px;
+      background: var(--stone); border: 1px dashed var(--line-strong);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .album-empty-ico {
+      width: 42px; height: 42px; border-radius: 12px; background: var(--paper); color: var(--accent);
+      border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
+    }
+    .album-empty-title { font-family: var(--font-serif); font-size: 17px; font-weight: 600; color: var(--ink); }
+    .album-empty-sub { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin: 0 0 6px; max-width: 280px; }
+    .modal-card.wide { max-width: 620px; }
+    @media (max-width: 420px) {
+      .m-fab { padding: 0 9px; font-size: 11.5px; gap: 4px; }
+    }
   </style>
 </head>
 <body>
@@ -913,6 +966,15 @@
       </label>
       <p class="lp-hint" id="lpHint"></p>
     </div>
+    <div class="lp-sec" id="menuPhotosSec" style="display:none;">
+      <button class="lp-row" id="menuPhotosBtn" type="button">
+        <span class="lp-row-left">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span id="menuPhotosText">All Photos</span>
+        </span>
+        <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
     <div class="lp-sec">
       <button class="lp-row" id="tipsBtn" type="button">
         <span class="lp-row-left">
@@ -958,6 +1020,7 @@
         <div class="seg-tabs" role="tablist">
           <button class="seg-tab active" id="tabCardsBtn" data-view="cards">Guide</button>
           <button class="seg-tab" id="tabTimelineBtn" data-view="timeline">Timeline</button>
+          <button class="seg-tab" id="tabPhotosBtn" data-view="photos">Photos</button>
         </div>
         <button class="ghost-btn" id="dOverviewBtn">
           <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
@@ -988,6 +1051,10 @@
         <button class="m-fab" id="mTimelineBtn">
           <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
           <span id="mTimelineText">Timeline</span>
+        </button>
+        <button class="m-fab" id="mPhotosBtn">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span id="mPhotosText">Photos</span>
         </button>
         <button class="m-fab" id="mOverviewBtn">
           <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
@@ -1101,17 +1168,37 @@
     </div>
   </div>
 
+  <!-- All Shared Photos Album Modal -->
+  <div class="modal-backdrop" id="allPhotosModal" role="dialog" aria-modal="true" aria-labelledby="allPhotosModalTitle">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <div>
+          <h3 id="allPhotosModalTitle">All Shared Photos</h3>
+          <div class="modal-sub" id="allPhotosModalSub"></div>
+        </div>
+        <button class="ghost-btn" id="closeAllPhotosBtn" type="button" aria-label="Close">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="allPhotosModalBody"></div>
+    </div>
+  </div>
+
   <!-- Per-Stop Photo Upload Modal -->
-  <div class="modal-backdrop" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="upModalTitle">
+  <div class="modal-backdrop" id="uploadModal" style="z-index:65;" role="dialog" aria-modal="true" aria-labelledby="upModalTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 id="upModalTitle">Add Photos</h3>
+        <h3 id="upModalTitle">Upload Photos</h3>
         <button class="ghost-btn" id="closeUploadBtn" type="button" aria-label="Close">
           <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="modal-body">
         <form id="uploadForm">
+          <div class="up-field">
+            <label id="upStopLabel" for="upStopSelect">Which stop?</label>
+            <select class="up-input" id="upStopSelect"></select>
+          </div>
           <label class="up-pick-label" for="upFileInput">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             <span id="upPickText">Choose Photos (Multi-select)</span>
@@ -1165,7 +1252,7 @@
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="./data.js?v=16"></script>
   <script src="./rain-data.js?v=2"></script>
-  <script src="./gallery.js?v=2"></script>
+  <script src="./gallery.js?v=3"></script>
   <script>
     // Uniform monochrome inline SVG icon system (zero emoji icon soup)
     const ICONS = {
@@ -1760,6 +1847,7 @@
       document.getElementById("tabTimelineBtn").textContent = t.timelineBtn;
       document.getElementById("tabCardsBtn").classList.toggle("active", railView === "cards");
       document.getElementById("tabTimelineBtn").classList.toggle("active", railView === "timeline");
+      document.getElementById("tabPhotosBtn").classList.toggle("active", railView === "photos");
       document.getElementById("mTimelineText").textContent = t.timelineBtn;
       document.getElementById("dOverviewText").textContent = t.overviewBtn;
       document.getElementById("mOverviewText").textContent = t.overviewBtn;
@@ -1786,6 +1874,9 @@
       if (railView === "timeline") {
         if (railObserver) railObserver.disconnect();
         document.getElementById("railList").innerHTML = buildTimelineHtml();
+      } else if (railView === "photos") {
+        if (railObserver) railObserver.disconnect();
+        document.getElementById("railList").innerHTML = window.SG_GALLERY ? window.SG_GALLERY.buildAllPhotosHtml() : "";
       } else {
         document.getElementById("railList").innerHTML = stops.map(s => buildEditorialArticle(s, "rail")).join("");
         setupRailScrollSync();
@@ -2009,6 +2100,13 @@
       layersPop.classList.remove("open");
       openModal("tipsModal", "closeTipsBtn");
     });
+    document.getElementById("menuPhotosBtn").addEventListener("click", () => {
+      layersPop.classList.remove("open");
+      if (window.SG_GALLERY) window.SG_GALLERY.openAllPhotosModal();
+    });
+    document.getElementById("mPhotosBtn").addEventListener("click", () => {
+      if (window.SG_GALLERY) window.SG_GALLERY.openAllPhotosModal();
+    });
     document.getElementById("closeTipsBtn").addEventListener("click", () => closeModal("tipsModal"));
     document.getElementById("tipsModal").addEventListener("click", (e) => {
       if (e.target.id === "tipsModal") closeModal("tipsModal");
@@ -2034,7 +2132,10 @@
     createMarkers();
     renderAll();
     if (window.SG_GALLERY) {
-      window.SG_GALLERY.init({ onChange: () => renderAll() });
+      window.SG_GALLERY.init({
+        onChange: () => renderAll(),
+        getContext: () => ({ stop: activeStop, plan: rainMode ? "rain" : "sunny" })
+      });
     }
   </script>
 </body>

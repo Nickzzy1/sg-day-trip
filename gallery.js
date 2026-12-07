@@ -1,7 +1,5 @@
-// Private Group Auth Gate (password: nosql on Cloudflare Worker) + Per-Stop Shared Photo Gallery
+// Private Group Auth Gate (password: nosql on Cloudflare Worker) + Per-Stop & All-Photos Shared Gallery
 (function () {
-  // Replaced automatically by sg-day-trip-worker/deploy.sh upon Cloudflare deployment.
-  // Supports ?api=http://127.0.0.1:8787 override for local development & E2E verification.
   const DEFAULT_API = "https://sg-day-trip-gallery.nickzzy1.workers.dev";
   const urlParams = new URLSearchParams(window.location.search);
   const overrideApi = urlParams.get("api");
@@ -25,7 +23,8 @@
       secPhotos: "Shared Moments",
       addPhotos: "Add Photos",
       emptyPhotos: "No photos at this stop yet — tap to share the first moment",
-      uploadTitle: "Add Photos to Stop",
+      uploadTitle: "Upload Photos",
+      stopLabel: "Which stop?",
       authorLabel: "Your name (optional)",
       authorPlaceholder: "e.g. Nick",
       captionLabel: "Caption (optional)",
@@ -39,22 +38,33 @@
       confirmDelete: "Remove this photo from the shared gallery?",
       saveBtn: "Open Full Image",
       signOut: "Lock Guide",
-      photoCount: (n) => `${n} photo${n > 1 ? "s" : ""}`,
+      photosTab: "Photos",
+      allPhotosTitle: "All Shared Photos",
+      allPhotosMenu: "All Photos",
+      allFilter: "All",
+      albumSummary: (n, stops) => n === 0
+        ? "No photos uploaded yet"
+        : `${n} photo${n > 1 ? "s" : ""} across ${stops} stop${stops > 1 ? "s" : ""}`,
+      albumEmptyTitle: "Your shared trip album is ready",
+      albumEmptySub: "Upload photos from any stop and view every moment of the day in one place.",
+      albumEmptyCta: "Upload First Photo",
+      rainTag: "Rain Plan",
       anonymous: "Team"
     },
     vi: {
-      gateBadge: "HƯỚNG DẪN RIÊNG TƯ",
+      gateBadge: "PRIVATE GROUP GUIDE",
       gateTitle: "Singapore One-Day Guide",
-      gateSub: "Nhập mật khẩu nhóm để mở bản đồ & album ảnh chung. Thiết bị sẽ tự động ghi nhớ đăng nhập.",
-      gatePlaceholder: "Nhập mật khẩu",
-      gateBtn: "Mở khóa",
-      gateUnlocking: "Đang kiểm tra...",
-      gateWrong: "Sai mật khẩu — vui lòng nhập chữ thường.",
-      gateNetErr: "Không thể kết nối máy chủ ảnh.",
+      gateSub: "Enter the group password to unlock the live map & shared photo journal. Your device stays signed in.",
+      gatePlaceholder: "Enter password",
+      gateBtn: "Unlock Guide",
+      gateUnlocking: "Checking...",
+      gateWrong: "Incorrect password — try lowercase.",
+      gateNetErr: "Cannot reach gallery server right now.",
       secPhotos: "Khoảnh khắc chung",
       addPhotos: "Thêm ảnh",
       emptyPhotos: "Chưa có ảnh tại điểm này — chạm để chia sẻ tấm đầu tiên",
-      uploadTitle: "Thêm ảnh cho chặng",
+      uploadTitle: "Tải ảnh lên",
+      stopLabel: "Chọn điểm dừng",
       authorLabel: "Tên của bạn (tùy chọn)",
       authorPlaceholder: "VD: Minh",
       captionLabel: "Chú thích (tùy chọn)",
@@ -68,22 +78,31 @@
       confirmDelete: "Xóa ảnh này khỏi album chung?",
       saveBtn: "Mở ảnh gốc",
       signOut: "Khóa trang",
-      photoCount: (n) => `${n} ảnh`,
+      photosTab: "Ảnh",
+      allPhotosTitle: "Tất cả ảnh chung",
+      allPhotosMenu: "Tất cả ảnh",
+      allFilter: "Tất cả",
+      albumSummary: (n, stops) => n === 0 ? "Chưa có ảnh nào" : `${n} ảnh tại ${stops} điểm dừng`,
+      albumEmptyTitle: "Album chung đã sẵn sàng",
+      albumEmptySub: "Tải ảnh từ bất kỳ điểm nào để xem trọn bộ kỷ niệm trong ngày tại một nơi.",
+      albumEmptyCta: "Tải tấm ảnh đầu tiên",
+      rainTag: "Mưa",
       anonymous: "Nhóm"
     },
     id: {
-      gateBadge: "PANDUAN GRUP PRIVAT",
+      gateBadge: "PRIVATE GROUP GUIDE",
       gateTitle: "Singapore One-Day Guide",
-      gateSub: "Masukkan kata sandi grup untuk membuka peta & galeri foto bersama. Login tersimpan otomatis.",
-      gatePlaceholder: "Masukkan kata sandi",
-      gateBtn: "Buka Panduan",
-      gateUnlocking: "Memeriksa...",
-      gateWrong: "Kata sandi salah — gunakan huruf kecil.",
-      gateNetErr: "Gagal terhubung ke server galeri.",
+      gateSub: "Enter the group password to unlock the live map & shared photo journal. Your device stays signed in.",
+      gatePlaceholder: "Enter password",
+      gateBtn: "Unlock Guide",
+      gateUnlocking: "Checking...",
+      gateWrong: "Incorrect password — try lowercase.",
+      gateNetErr: "Cannot reach gallery server right now.",
       secPhotos: "Momen Bersama",
       addPhotos: "Tambah Foto",
       emptyPhotos: "Belum ada foto di titik ini — ketuk untuk unggah foto pertama",
-      uploadTitle: "Unggah Foto ke Titik",
+      uploadTitle: "Unggah Foto",
+      stopLabel: "Pilih titik singgah",
       authorLabel: "Nama Anda (opsional)",
       authorPlaceholder: "mis. Budi",
       captionLabel: "Keterangan (opsional)",
@@ -97,22 +116,31 @@
       confirmDelete: "Hapus foto ini dari galeri bersama?",
       saveBtn: "Buka Gambar Penuh",
       signOut: "Kunci Panduan",
-      photoCount: (n) => `${n} foto`,
+      photosTab: "Foto",
+      allPhotosTitle: "Semua Foto Bersama",
+      allPhotosMenu: "Semua Foto",
+      allFilter: "Semua",
+      albumSummary: (n, stops) => n === 0 ? "Belum ada foto" : `${n} foto di ${stops} lokasi`,
+      albumEmptyTitle: "Album bersama siap diisi",
+      albumEmptySub: "Unggah foto dari lokasi mana saja dan lihat seluruh momen hari ini di satu tempat.",
+      albumEmptyCta: "Unggah Foto Pertama",
+      rainTag: "Hujan",
       anonymous: "Tim"
     },
     zh: {
-      gateBadge: "私密同行指南",
-      gateTitle: "新加坡一日私人向导",
-      gateSub: "输入同行暗号解锁行程地图与共享照片墙，本设备会自动记住登录状态。",
-      gatePlaceholder: "输入访问密码",
-      gateBtn: "解锁进入",
-      gateUnlocking: "验证中...",
-      gateWrong: "密码不对，请确认全小写。",
-      gateNetErr: "暂时连不上相册服务，请稍后再试。",
+      gateBadge: "PRIVATE GROUP GUIDE",
+      gateTitle: "Singapore One-Day Guide",
+      gateSub: "Enter the group password to unlock the live map & shared photo journal. Your device stays signed in.",
+      gatePlaceholder: "Enter password",
+      gateBtn: "Unlock Guide",
+      gateUnlocking: "Checking...",
+      gateWrong: "Incorrect password — try lowercase.",
+      gateNetErr: "Cannot reach gallery server right now.",
       secPhotos: "本站点共享照片",
       addPhotos: "上传照片",
       emptyPhotos: "这一站还没有照片，点击上传第一张合影吧",
-      uploadTitle: "上传照片到第",
+      uploadTitle: "上传照片",
+      stopLabel: "选择站点",
       authorLabel: "你的昵称（可选）",
       authorPlaceholder: "例如 Nick",
       captionLabel: "配文（可选）",
@@ -126,7 +154,15 @@
       confirmDelete: "确定从共享相册删除这张照片吗？",
       saveBtn: "查看原图 / 保存",
       signOut: "锁定退出",
-      photoCount: (n) => `${n} 张照片`,
+      photosTab: "照片墙",
+      allPhotosTitle: "全部共享照片",
+      allPhotosMenu: "全部照片",
+      allFilter: "全部",
+      albumSummary: (n, stops) => n === 0 ? "还没有上传照片" : `共 ${n} 张照片 · 覆盖 ${stops} 个站点`,
+      albumEmptyTitle: "团队共享相册已就绪",
+      albumEmptySub: "支持按站点上传，在这里一站式浏览今天所有的照片与回忆。",
+      albumEmptyCta: "上传第一张照片",
+      rainTag: "雨天方案",
       anonymous: "同行伙伴"
     }
   };
@@ -143,11 +179,13 @@
     token: (window.SG_STORAGE ? window.SG_STORAGE.get(TOKEN_KEY, "") : "") || "",
     photos: [],
     counts: {},
+    albumFilter: "all", // "all" or "<plan>:<stop>"
     uploadTarget: { stop: 1, plan: "sunny" },
     selectedFiles: [],
     lightboxList: [],
     lightboxIdx: 0,
-    onChange: null
+    onChange: null,
+    getContext: null
   };
 
   function getLang() {
@@ -176,6 +214,15 @@
     }
   }
 
+  function getStopMeta(plan, stopNum) {
+    const arr = plan === "rain" ? (window.SG_RAIN_STOPS || []) : (window.SG_STOPS || []);
+    const s = arr.find(x => Number(x.num) === Number(stopNum));
+    const lang = getLang();
+    if (!s) return { short: `Stop ${stopNum}`, name: `Stop ${stopNum}`, time: "" };
+    const si = s.i18n[lang] || s.i18n.en;
+    return { short: si.short || si.name, name: si.name, time: s.time || "" };
+  }
+
   function showGate(show, errorMsg = "") {
     const gate = document.getElementById("authGate");
     if (!gate) return;
@@ -196,12 +243,21 @@
     // Keep the entry password gate strictly in English for international guests
     const en = I18N.en;
     const tr = t();
+    const total = state.photos.length;
     const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
     set("authGateBadge", en.gateBadge);
     set("authGateTitle", en.gateTitle);
     set("authGateSub", en.gateSub);
     set("authSubmitBtn", en.gateBtn);
     set("signOutBtnText", tr.signOut);
+    set("menuPhotosText", total ? `${tr.allPhotosMenu} (${total})` : tr.allPhotosMenu);
+    set("mPhotosText", total ? `${tr.photosTab} ${total}` : tr.photosTab);
+    set("tabPhotosBtn", total ? `${tr.photosTab} (${total})` : tr.photosTab);
+    set("allPhotosModalTitle", tr.allPhotosTitle);
+    const modal = document.getElementById("allPhotosModal");
+    if (modal && modal.classList.contains("open")) {
+      renderAllPhotosModal();
+    }
     const inp = document.getElementById("authPasswordInput");
     if (inp) inp.placeholder = en.gatePlaceholder;
   }
@@ -228,12 +284,12 @@
         state.photos = Array.isArray(data.photos) ? data.photos : [];
         state.counts = data.counts || {};
         if (typeof state.onChange === "function") state.onChange();
+        updateGateCopy();
       }
     } catch (_) {}
   }
 
   async function compressImage(file, maxDim = 1600, quality = 0.82) {
-    // If already small JPEG/WebP under 400KB, skip re-encoding
     if (file.size <= 400 * 1024 && (file.type === "image/jpeg" || file.type === "image/webp")) {
       return file;
     }
@@ -312,6 +368,154 @@
     `;
   }
 
+  // Build unified "All Shared Photos" album view (grouped chronologically by stop, with filter pills)
+  function getGroupedAlbum() {
+    const groupsMap = new Map();
+    for (const p of state.photos) {
+      const plan = p.plan === "rain" ? "rain" : "sunny";
+      const stop = Number(p.stop);
+      const key = `${plan}:${stop}`;
+      if (!groupsMap.has(key)) {
+        groupsMap.set(key, { key, plan, stop, photos: [] });
+      }
+      groupsMap.get(key).photos.push(p);
+    }
+    // Sort: sunny stops 1..N first, then rain stops 1..N
+    return Array.from(groupsMap.values()).sort((a, b) => {
+      if (a.plan !== b.plan) return a.plan === "sunny" ? -1 : 1;
+      return a.stop - b.stop;
+    });
+  }
+
+  function buildAllPhotosHtml() {
+    if (!state.configured) return "";
+    const tr = t();
+    const ctx = typeof state.getContext === "function" ? state.getContext() : { stop: 1, plan: "sunny" };
+    const groups = getGroupedAlbum();
+    const total = state.photos.length;
+
+    // Reset stale filter if that group was deleted
+    if (state.albumFilter !== "all" && !groups.some(g => g.key === state.albumFilter)) {
+      state.albumFilter = "all";
+    }
+
+    const topBar = `
+      <div class="album-toolbar">
+        <span class="album-summary">${tr.albumSummary(total, groups.length)}</span>
+        <button class="moment-add-btn" type="button" onclick="SG_GALLERY.openUpload(${ctx.stop}, '${ctx.plan}')">
+          ${SVG.plus} <span>${tr.addPhotos}</span>
+        </button>
+      </div>
+    `;
+
+    if (total === 0) {
+      return `
+        <div class="album-wrap">
+          ${topBar}
+          <div class="album-empty">
+            <div class="album-empty-ico">${SVG.cam}</div>
+            <div class="album-empty-title">${tr.albumEmptyTitle}</div>
+            <p class="album-empty-sub">${tr.albumEmptySub}</p>
+            <button class="auth-submit" type="button" style="padding:0 18px;height:38px;font-size:13px;" onclick="SG_GALLERY.openUpload(${ctx.stop}, '${ctx.plan}')">
+              ${tr.albumEmptyCta}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    const filterHtml = groups.length > 1
+      ? `<div class="album-filters">
+          <button type="button" class="album-chip ${state.albumFilter === "all" ? "active" : ""}" onclick="SG_GALLERY.setAlbumFilter('all')">${tr.allFilter} (${total})</button>
+          ${groups.map(g => {
+            const meta = getStopMeta(g.plan, g.stop);
+            const prefix = g.plan === "rain" ? `${tr.rainTag} #${g.stop}` : `#${g.stop}`;
+            return `<button type="button" class="album-chip ${state.albumFilter === g.key ? "active" : ""}" onclick="SG_GALLERY.setAlbumFilter('${g.key}')">${prefix} ${escHtml(meta.short)} (${g.photos.length})</button>`;
+          }).join("")}
+        </div>`
+      : "";
+
+    const visibleGroups = state.albumFilter === "all"
+      ? groups
+      : groups.filter(g => g.key === state.albumFilter);
+
+    // Flatten visible photos in display order so Lightbox navigates seamlessly across all visible photos
+    const flatVisible = [];
+    visibleGroups.forEach(g => g.photos.forEach(p => flatVisible.push(p)));
+
+    let globalIdx = 0;
+    const sectionsHtml = visibleGroups.map(g => {
+      const meta = getStopMeta(g.plan, g.stop);
+      const badge = g.plan === "rain" ? `<span class="album-rain-tag">${tr.rainTag}</span>` : "";
+      const tiles = g.photos.map(p => {
+        const idx = globalIdx++;
+        return `
+          <button class="moment-tile" type="button" onclick="SG_GALLERY.openAlbumLightbox(${idx})" aria-label="${escHtml(p.caption || p.author || meta.name)}">
+            <img src="${escHtml(p.url)}" alt="${escHtml(p.caption || meta.name)}" loading="lazy" />
+            ${p.author ? `<span class="moment-badge">${escHtml(p.author)}</span>` : ""}
+          </button>
+        `;
+      }).join("");
+      return `
+        <section class="album-group">
+          <div class="album-group-head">
+            <div class="album-group-title">
+              <span class="album-num">${g.stop}</span>
+              <div>
+                <div class="album-stop-name">${escHtml(meta.name)} ${badge}</div>
+                <div class="album-stop-meta">${escHtml(meta.time)}${meta.time ? " · " : ""}${g.photos.length}</div>
+              </div>
+            </div>
+            <button class="album-mini-add" type="button" onclick="SG_GALLERY.openUpload(${g.stop}, '${g.plan}')" title="${tr.addPhotos}" aria-label="${tr.addPhotos}">
+              ${SVG.plus}
+            </button>
+          </div>
+          <div class="moment-grid">${tiles}</div>
+        </section>
+      `;
+    }).join("");
+
+    state._lastFlatAlbum = flatVisible;
+
+    return `
+      <div class="album-wrap">
+        ${topBar}
+        ${filterHtml}
+        ${sectionsHtml}
+      </div>
+    `;
+  }
+
+  function renderAllPhotosModal() {
+    const body = document.getElementById("allPhotosModalBody");
+    const sub = document.getElementById("allPhotosModalSub");
+    if (!body) return;
+    const tr = t();
+    const groups = getGroupedAlbum();
+    if (sub) sub.textContent = tr.albumSummary(state.photos.length, groups.length);
+    body.innerHTML = buildAllPhotosHtml();
+  }
+
+  function openAllPhotosModal() {
+    if (!state.configured) return;
+    if (!state.token) { showGate(true); return; }
+    document.getElementById("allPhotosModalTitle").textContent = t().allPhotosTitle;
+    renderAllPhotosModal();
+    document.getElementById("allPhotosModal").classList.add("open");
+    refreshPhotos();
+  }
+
+  function closeAllPhotosModal() {
+    document.getElementById("allPhotosModal")?.classList.remove("open");
+  }
+
+  function setAlbumFilter(key) {
+    state.albumFilter = key;
+    if (typeof state.onChange === "function") state.onChange();
+    const modal = document.getElementById("allPhotosModal");
+    if (modal && modal.classList.contains("open")) renderAllPhotosModal();
+  }
+
   function getPeekBadgeHtml(stopNum, plan) {
     if (!state.configured) return "";
     const n = state.counts[`${plan}:${stopNum}`] || 0;
@@ -319,16 +523,29 @@
     return `<span class="peek-photo-pill">${SVG.cam} ${n}</span>`;
   }
 
+  function populateStopSelect(plan, selectedStop) {
+    const sel = document.getElementById("upStopSelect");
+    if (!sel) return;
+    const arr = plan === "rain" ? (window.SG_RAIN_STOPS || []) : (window.SG_STOPS || []);
+    const lang = getLang();
+    sel.innerHTML = arr.map(s => {
+      const si = s.i18n[lang] || s.i18n.en;
+      return `<option value="${s.num}" ${Number(s.num) === Number(selectedStop) ? "selected" : ""}>#${s.num} · ${escHtml(si.name)}</option>`;
+    }).join("");
+  }
+
   function openUpload(stopNum, plan) {
     if (!state.configured) return;
     if (!state.token) { showGate(true); return; }
-    state.uploadTarget = { stop: stopNum, plan };
+    const ctx = typeof state.getContext === "function" ? state.getContext() : { stop: 1, plan: "sunny" };
+    const targetPlan = plan || ctx.plan || "sunny";
+    const targetStop = Number(stopNum) || ctx.stop || 1;
+    state.uploadTarget = { stop: targetStop, plan: targetPlan };
     state.selectedFiles = [];
     const tr = t();
-    const isZh = getLang() === "zh";
-    document.getElementById("upModalTitle").textContent = isZh
-      ? `${tr.uploadTitle} ${stopNum} 站`
-      : `${tr.uploadTitle} ${stopNum}`;
+    document.getElementById("upModalTitle").textContent = tr.uploadTitle;
+    document.getElementById("upStopLabel").textContent = tr.stopLabel;
+    populateStopSelect(targetPlan, targetStop);
     document.getElementById("upAuthorLabel").textContent = tr.authorLabel;
     const authorEl = document.getElementById("upAuthorInput");
     authorEl.placeholder = tr.authorPlaceholder;
@@ -356,6 +573,8 @@
     e.preventDefault();
     if (!state.selectedFiles.length) return;
     const tr = t();
+    const sel = document.getElementById("upStopSelect");
+    const chosenStop = sel ? Number(sel.value) : state.uploadTarget.stop;
     const author = (document.getElementById("upAuthorInput").value || "").trim();
     const caption = (document.getElementById("upCaptionInput").value || "").trim();
     if (author && window.SG_STORAGE) window.SG_STORAGE.set(AUTHOR_KEY, author);
@@ -372,7 +591,7 @@
         const form = new FormData();
         form.append("file", compressed);
         form.append("plan", state.uploadTarget.plan);
-        form.append("stop", String(state.uploadTarget.stop));
+        form.append("stop", String(chosenStop));
         form.append("author", author);
         form.append("caption", caption);
         const res = await apiFetch("/api/photos", { method: "POST", body: form });
@@ -398,12 +617,22 @@
     document.getElementById("photoLightbox").classList.add("open");
   }
 
+  function openAlbumLightbox(idx) {
+    const list = state._lastFlatAlbum && state._lastFlatAlbum.length ? state._lastFlatAlbum : state.photos;
+    if (!list.length) return;
+    state.lightboxList = [...list];
+    state.lightboxIdx = Math.max(0, Math.min(idx, list.length - 1));
+    renderLightbox();
+    document.getElementById("photoLightbox").classList.add("open");
+  }
+
   function renderLightbox() {
     const tr = t();
     const p = state.lightboxList[state.lightboxIdx];
     if (!p) return closeLightbox();
+    const meta = getStopMeta(p.plan, p.stop);
     document.getElementById("lbImg").src = p.url;
-    document.getElementById("lbAuthor").textContent = `${p.author || tr.anonymous} · ${formatTime(p.createdAt)}`;
+    document.getElementById("lbAuthor").textContent = `#${p.stop} ${meta.short} · ${p.author || tr.anonymous} · ${formatTime(p.createdAt)}`;
     document.getElementById("lbCaption").textContent = p.caption || "";
     document.getElementById("lbCaption").style.display = p.caption ? "block" : "none";
     document.getElementById("lbCounter").textContent = `${state.lightboxIdx + 1} / ${state.lightboxList.length}`;
@@ -441,16 +670,19 @@
     state.photos = [];
     state.counts = {};
     if (window.SG_STORAGE) window.SG_STORAGE.set(TOKEN_KEY, "");
+    closeAllPhotosModal();
     if (typeof state.onChange === "function") state.onChange();
     showGate(true);
   }
 
-  function init({ onChange }) {
+  function init({ onChange, getContext }) {
     state.onChange = onChange;
+    state.getContext = getContext;
     const signOutSec = document.getElementById("signOutSec");
     if (signOutSec) signOutSec.style.display = state.configured ? "block" : "none";
+    const menuPhotosSec = document.getElementById("menuPhotosSec");
+    if (menuPhotosSec) menuPhotosSec.style.display = state.configured ? "block" : "none";
 
-    // Gate form submit
     const form = document.getElementById("authGateForm");
     if (form) {
       form.addEventListener("submit", async (e) => {
@@ -491,7 +723,6 @@
       });
     }
 
-    // Upload file picker
     const fileInput = document.getElementById("upFileInput");
     if (fileInput) {
       fileInput.addEventListener("change", () => {
@@ -518,6 +749,11 @@
       if (e.target.id === "uploadModal") closeUpload();
     });
 
+    document.getElementById("closeAllPhotosBtn")?.addEventListener("click", closeAllPhotosModal);
+    document.getElementById("allPhotosModal")?.addEventListener("click", (e) => {
+      if (e.target.id === "allPhotosModal") closeAllPhotosModal();
+    });
+
     document.getElementById("closeLbBtn")?.addEventListener("click", closeLightbox);
     document.getElementById("lbPrevBtn")?.addEventListener("click", () => {
       state.lightboxIdx = (state.lightboxIdx - 1 + state.lightboxList.length) % state.lightboxList.length;
@@ -535,8 +771,9 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        closeLightbox();
-        closeUpload();
+        if (document.getElementById("photoLightbox")?.classList.contains("open")) closeLightbox();
+        else if (document.getElementById("uploadModal")?.classList.contains("open")) closeUpload();
+        else if (document.getElementById("allPhotosModal")?.classList.contains("open")) closeAllPhotosModal();
       } else if (document.getElementById("photoLightbox")?.classList.contains("open")) {
         if (e.key === "ArrowLeft") document.getElementById("lbPrevBtn")?.click();
         if (e.key === "ArrowRight") document.getElementById("lbNextBtn")?.click();
@@ -549,7 +786,6 @@
     if (!state.token) {
       showGate(true);
     } else {
-      // Optimistically stay unlocked while verifying session in background
       apiFetch("/api/auth/verify")
         .then(r => { if (r.ok) refreshPhotos(); })
         .catch(() => {});
@@ -560,9 +796,14 @@
     init,
     refreshPhotos,
     buildStopSection,
+    buildAllPhotosHtml,
+    openAllPhotosModal,
+    closeAllPhotosModal,
+    setAlbumFilter,
     getPeekBadgeHtml,
     openUpload,
     openLightbox,
+    openAlbumLightbox,
     updateCopy: updateGateCopy,
     isConfigured: () => state.configured
   };
